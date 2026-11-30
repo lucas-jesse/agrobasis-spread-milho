@@ -1,5 +1,5 @@
 {
-  "gerado_em_brt": "2026-11-30 17:32",
+  "gerado_em_brt": "2026-11-30 18:25",
   "fonte_cotacoes": "TradingView (atraso de 10 a 15 min)",
   "cbot": {
     "soja": {
@@ -162,10 +162,10 @@
     "usdbrl": {
       "ticker": "FX_IDC:USDBRL",
       "descricao": "U.S. DOLLAR / BRAZILIAN REAL",
-      "preco": 5.5615,
+      "preco": 5.5681,
       "ajuste_anterior": 5.5582,
-      "variacao": 0.0033,
-      "variacao_pct": 0.06,
+      "variacao": 0.0099,
+      "variacao_pct": 0.18,
       "maxima": 5.5908,
       "minima": 5.5027,
       "modo": "streaming",
@@ -174,10 +174,10 @@
     "dxy": {
       "ticker": "TVC:DXY",
       "descricao": "U.S. Dollar Currency Index",
-      "preco": 104.411,
+      "preco": 104.435,
       "ajuste_anterior": 104.035,
-      "variacao": 0.376,
-      "variacao_pct": 0.36,
+      "variacao": 0.4,
+      "variacao_pct": 0.38,
       "maxima": 104.594,
       "minima": 103.988,
       "modo": "streaming",
@@ -198,11 +198,11 @@
     "sp500_fut": {
       "ticker": "CME_MINI:ES1!",
       "descricao": "E-mini S&P 500 Futures",
-      "preco": 7362.75,
+      "preco": 7349.75,
       "ajuste_anterior": 7308.25,
-      "variacao": 54.5,
-      "variacao_pct": 0.75,
-      "maxima": 7379.5,
+      "variacao": 41.5,
+      "variacao_pct": 0.57,
+      "maxima": 7383.75,
       "minima": 7309.25,
       "modo": "delayed_streaming_600",
       "nome": "S&P 500 futuro"
@@ -210,10 +210,10 @@
     "ibov": {
       "ticker": "BMFBOVESPA:IBOV",
       "descricao": "Bovespa Index",
-      "preco": 178270.28,
+      "preco": 178343.17,
       "ajuste_anterior": 176573.35,
-      "variacao": 1696.93,
-      "variacao_pct": 0.96,
+      "variacao": 1769.82,
+      "variacao_pct": 1.0,
       "maxima": 178847.75,
       "minima": 176621.48,
       "modo": "delayed_streaming_900",
