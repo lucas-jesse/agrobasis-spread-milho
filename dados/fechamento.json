@@ -1,51 +1,51 @@
 {
- "data": "2026-11-27",
- "gerado_em_brt": "2026-11-27 23:59",
+ "data": "2026-12-01",
+ "gerado_em_brt": "2026-12-01 06:33",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
    "compl": "jan/27",
-   "preco": 1266.25,
-   "anterior": 1244.0,
+   "preco": 1255.75,
+   "anterior": 1261.0,
    "formato": "usbu",
-   "var_pct": 1.7886,
+   "var_pct": -0.4163,
    "chave": "soja"
   },
   {
    "nome": "Milho",
-   "compl": "dez/26",
-   "preco": 446.75,
-   "anterior": 439.75,
+   "compl": "mar/27",
+   "preco": 457.75,
+   "anterior": 456.75,
    "formato": "usbu",
-   "var_pct": 1.5918,
+   "var_pct": 0.2189,
    "chave": "milho"
   },
   {
    "nome": "Trigo",
-   "compl": "dez/26",
-   "preco": 566.5,
-   "anterior": 565.5,
+   "compl": "mar/27",
+   "preco": 593.75,
+   "anterior": 589.0,
    "formato": "usbu",
-   "var_pct": 0.1768,
+   "var_pct": 0.8065,
    "chave": "trigo"
   },
   {
    "nome": "Farelo de soja",
-   "compl": "dez/26",
-   "preco": 366.3,
-   "anterior": 361.6,
+   "compl": "jan/27",
+   "preco": 361.0,
+   "anterior": 360.7,
    "formato": "ust",
-   "var_pct": 1.2998,
+   "var_pct": 0.0832,
    "chave": "farelo"
   },
   {
    "nome": "Óleo de soja",
-   "compl": "dez/26",
-   "preco": 58.86,
-   "anterior": 58.08,
+   "compl": "jan/27",
+   "preco": 58.76,
+   "anterior": 58.79,
    "formato": "uslb",
-   "var_pct": 1.343,
+   "var_pct": -0.051,
    "chave": "oleo"
   }
  ],
@@ -54,27 +54,27 @@
    "nome": "Milho B3",
    "compl": "jan/27",
    "preco": 70.05,
-   "anterior": 70.04,
+   "anterior": 70.06,
    "formato": "rssc",
-   "var_pct": 0.0143,
+   "var_pct": -0.0143,
    "chave": "milho_b3"
   },
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.5582,
-   "anterior": 5.6513,
+   "preco": 5.5685,
+   "anterior": 5.5723,
    "formato": "rs4",
-   "var_pct": -1.6474,
+   "var_pct": -0.0682,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 176573.35,
-   "anterior": 176799.84,
+   "preco": 178348.24,
+   "anterior": 176573.35,
    "formato": "pts",
-   "var_pct": -0.1281,
+   "var_pct": 1.0052,
    "chave": "ibov"
   }
  ],
@@ -82,19 +82,19 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 104.035,
-   "anterior": 103.777,
+   "preco": 104.196,
+   "anterior": 104.423,
    "formato": "pts2",
-   "var_pct": 0.2486,
+   "var_pct": -0.2174,
    "chave": "dxy"
   },
   {
    "nome": "Petróleo Brent",
    "compl": "US$/barril",
-   "preco": 90.84,
-   "anterior": 91.67,
+   "preco": 90.83,
+   "anterior": 90.44,
    "formato": "usd",
-   "var_pct": -0.9054,
+   "var_pct": 0.4312,
    "chave": "brent"
   }
  ]
