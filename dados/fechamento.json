@@ -1,6 +1,6 @@
 {
  "data": "2026-12-01",
- "gerado_em_brt": "2026-12-01 06:37",
+ "gerado_em_brt": "2026-12-01 06:39",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
@@ -24,28 +24,28 @@
   {
    "nome": "Trigo",
    "compl": "mar/27",
-   "preco": 593.75,
+   "preco": 593.5,
    "anterior": 589.0,
    "formato": "usbu",
-   "var_pct": 0.8065,
+   "var_pct": 0.764,
    "chave": "trigo"
   },
   {
    "nome": "Farelo de soja",
    "compl": "jan/27",
-   "preco": 361.0,
+   "preco": 360.8,
    "anterior": 360.7,
    "formato": "ust",
-   "var_pct": 0.0832,
+   "var_pct": 0.0277,
    "chave": "farelo"
   },
   {
    "nome": "Óleo de soja",
    "compl": "jan/27",
-   "preco": 58.79,
+   "preco": 58.81,
    "anterior": 58.79,
    "formato": "uslb",
-   "var_pct": 0.0,
+   "var_pct": 0.034,
    "chave": "oleo"
   }
  ],
@@ -82,19 +82,19 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 104.193,
+   "preco": 104.197,
    "anterior": 104.423,
    "formato": "pts2",
-   "var_pct": -0.2203,
+   "var_pct": -0.2164,
    "chave": "dxy"
   },
   {
    "nome": "Petróleo Brent",
    "compl": "US$/barril",
-   "preco": 90.97,
+   "preco": 91.11,
    "anterior": 90.44,
    "formato": "usd",
-   "var_pct": 0.586,
+   "var_pct": 0.7408,
    "chave": "brent"
   }
  ]
