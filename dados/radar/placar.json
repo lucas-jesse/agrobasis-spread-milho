@@ -1,7 +1,7 @@
 {
- "atualizado_em": "2026-11-28",
+ "atualizado_em": "2026-11-30",
  "inicio": "2026-11-19",
- "total": 10,
+ "total": 11,
  "resumo": {
   "4s": {
    "avaliados": 0,
@@ -153,6 +153,20 @@
    "percentil": 91.2,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-26",
+   "resultado": {}
+  },
+  {
+   "id": "basis_soja_paranaguá",
+   "nome": "Basis da soja em Paranaguá",
+   "unidade": "c/bu",
+   "casas": 1,
+   "data": "2026-11-27",
+   "valor": 149.5,
+   "alvo": 91.8093,
+   "lado": "alto",
+   "percentil": 91.5,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-11-30",
    "resultado": {}
   }
  ]
