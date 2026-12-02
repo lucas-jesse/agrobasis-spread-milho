@@ -1,15 +1,15 @@
 {
  "data": "2026-12-02",
- "gerado_em_brt": "2026-12-02 13:27",
+ "gerado_em_brt": "2026-12-02 13:29",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
    "compl": "jan/27",
-   "preco": 1276.75,
+   "preco": 1276.0,
    "anterior": 1271.0,
    "formato": "usbu",
-   "var_pct": 0.4524,
+   "var_pct": 0.3934,
    "chave": "soja"
   },
   {
@@ -24,28 +24,28 @@
   {
    "nome": "Trigo",
    "compl": "mar/27",
-   "preco": 596.75,
+   "preco": 596.5,
    "anterior": 591.75,
    "formato": "usbu",
-   "var_pct": 0.845,
+   "var_pct": 0.8027,
    "chave": "trigo"
   },
   {
    "nome": "Farelo de soja",
    "compl": "jan/27",
-   "preco": 363.1,
+   "preco": 362.8,
    "anterior": 363.4,
    "formato": "ust",
-   "var_pct": -0.0826,
+   "var_pct": -0.1651,
    "chave": "farelo"
   },
   {
    "nome": "Óleo de soja",
    "compl": "jan/27",
-   "preco": 60.22,
+   "preco": 60.18,
    "anterior": 59.64,
    "formato": "uslb",
-   "var_pct": 0.9725,
+   "var_pct": 0.9054,
    "chave": "oleo"
   }
  ],
@@ -53,28 +53,28 @@
   {
    "nome": "Milho B3",
    "compl": "jan/27",
-   "preco": 69.93,
+   "preco": 69.96,
    "anterior": 70.31,
    "formato": "rssc",
-   "var_pct": -0.5405,
+   "var_pct": -0.4978,
    "chave": "milho_b3"
   },
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.5846,
+   "preco": 5.5796,
    "anterior": 5.5918,
    "formato": "rs4",
-   "var_pct": -0.1288,
+   "var_pct": -0.2182,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 173991.9,
+   "preco": 174006.56,
    "anterior": 174631.18,
    "formato": "pts",
-   "var_pct": -0.3661,
+   "var_pct": -0.3577,
    "chave": "ibov"
   }
  ],
@@ -82,19 +82,19 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 104.807,
+   "preco": 104.787,
    "anterior": 104.729,
    "formato": "pts2",
-   "var_pct": 0.0745,
+   "var_pct": 0.0554,
    "chave": "dxy"
   },
   {
    "nome": "Petróleo Brent",
    "compl": "US$/barril",
-   "preco": 95.67,
+   "preco": 95.58,
    "anterior": 94.79,
    "formato": "usd",
-   "var_pct": 0.9284,
+   "var_pct": 0.8334,
    "chave": "brent"
   }
  ]
