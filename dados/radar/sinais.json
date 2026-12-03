@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-03 10:32",
+ "gerado_em": "2026-12-03 18:48",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,5912, percentil 82 dos últimos 5 anos, com alta de R$ 0,09 em 4 semanas."
+    "texto": "O dólar está em R$ 5,6065, percentil 83 dos últimos 5 anos, com alta de R$ 0,11 em 4 semanas."
    },
    {
     "tema": "Fundos",
@@ -36,11 +36,13 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,78/sc a mais que o primeiro, contra R$ 2,53 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,08/sc a mais que o primeiro, contra R$ 2,53 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
-  "sairam": []
+  "sairam": [
+   "Carrego do milho B3 (2º menos 1º vencimento): 4,78 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,53); percentil 93 em 5 anos."
+  ]
  },
  "anterior_do_dia": {
   "gerado_em": "2026-12-02 14:51",
@@ -119,14 +121,6 @@
    "data": "2026-11-27",
    "intensidade": 48.4,
    "texto": "Basis do milho fraco para a época em 2 praças, em R$/sc: Itapeva SP -9,1 (média da época -4,9); Rio Verde GO -18,1 (média da época -13,7)."
-  },
-  {
-   "tipo": "serie",
-   "id": "carrego_ccm",
-   "painel": "/dashboards/spread-milho-b3/",
-   "data": "2026-12-02",
-   "intensidade": 47.7,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,78 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,53); percentil 93 em 5 anos."
   },
   {
    "tipo": "razao",
@@ -339,13 +333,13 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-02",
-   "valor": 5.5912,
-   "pct_5a": 82.3,
-   "var_1s": 0.0482,
-   "var_4s": 0.0899,
-   "pct_var_4s": 68.6,
-   "var_4s_recorde_desde": "10/2026",
+   "data": "2026-12-03",
+   "valor": 5.6065,
+   "pct_5a": 82.9,
+   "var_1s": 0.0635,
+   "var_4s": 0.1052,
+   "pct_var_4s": 72.5,
+   "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -356,12 +350,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-02",
-   "valor": 69.95,
-   "pct_5a": 47.8,
-   "var_1s": -0.1,
-   "var_4s": -1.33,
-   "pct_var_4s": 35.9,
+   "data": "2026-12-03",
+   "valor": 69.6,
+   "pct_5a": 46.9,
+   "var_1s": -0.45,
+   "var_4s": -1.68,
+   "pct_var_4s": 32.7,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -373,12 +367,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-02",
-   "valor": 12.51,
-   "pct_5a": 35.6,
-   "var_1s": -0.13,
-   "var_4s": -0.45,
-   "pct_var_4s": 31.1,
+   "data": "2026-12-03",
+   "valor": 12.41,
+   "pct_5a": 33.4,
+   "var_1s": -0.23,
+   "var_4s": -0.55,
+   "pct_var_4s": 28.8,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -390,12 +384,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-02",
-   "valor": 1.59,
-   "pct_5a": 40.2,
-   "var_1s": -0.49,
-   "var_4s": -0.94,
-   "pct_var_4s": 17.8,
+   "data": "2026-12-03",
+   "valor": 1.43,
+   "pct_5a": 36.9,
+   "var_1s": -0.65,
+   "var_4s": -1.1,
+   "pct_var_4s": 16.2,
    "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false
@@ -407,17 +401,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-02",
-   "valor": 4.78,
-   "pct_5a": 93.2,
-   "var_1s": -0.24,
-   "var_4s": 0.55,
-   "pct_var_4s": 62.2,
-   "var_4s_recorde_desde": "09/2026",
+   "data": "2026-12-03",
+   "valor": 4.08,
+   "pct_5a": 84.8,
+   "var_1s": -0.94,
+   "var_4s": -0.15,
+   "pct_var_4s": 44.3,
+   "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 97.7,
-   "media_epoca": 2.5336
+   "pct_epoca": 87.7,
+   "media_epoca": 2.5271
   },
   {
    "id": "basis_soja_santa_rosa",
@@ -1506,7 +1500,7 @@
    "b": "milho_b3",
    "nome": "dólar e milho B3",
    "data": "2026-12-04",
-   "corr_6m": 0.24,
+   "corr_6m": 0.23,
    "corr_3a": 0.17,
    "quebra_corr": false
   },
