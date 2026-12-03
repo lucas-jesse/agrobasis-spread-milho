@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "02/12/2026 13:59",
+  "atualizado_em": "03/12/2026 18:07",
   "fonte": "TradingView (BMFBOVESPA-CCM1!)",
   "curva": {
-    "CCMF27": 69.95,
-    "CCMH27": 74.73,
-    "CCMK27": 74.2,
-    "CCMN27": 73.88,
-    "CCMU27": 74.71,
-    "CCMX27": 77.54,
-    "CCMF28": 79.5
+    "CCMF27": 69.6,
+    "CCMH27": 73.68,
+    "CCMK27": 73.25,
+    "CCMN27": 73.23,
+    "CCMU27": 74.08,
+    "CCMX27": 76.95,
+    "CCMF28": 80.0
   }
 }
