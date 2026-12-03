@@ -1,6 +1,6 @@
 {
  "data": "2026-12-03",
- "gerado_em_brt": "2026-12-03 17:45",
+ "gerado_em_brt": "2026-12-03 17:47",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
@@ -62,19 +62,19 @@
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.6653,
+   "preco": 5.6646,
    "anterior": 5.5924,
    "formato": "rs4",
-   "var_pct": 1.3036,
+   "var_pct": 1.291,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 170568.81,
+   "preco": 170627.82,
    "anterior": 172625.31,
    "formato": "pts",
-   "var_pct": -1.1913,
+   "var_pct": -1.1571,
    "chave": "ibov"
   }
  ],
