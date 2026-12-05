@@ -1,6 +1,6 @@
 {
  "data": "2026-12-04",
- "gerado_em_brt": "2026-12-04 17:36",
+ "gerado_em_brt": "2026-12-04 23:38",
  "fonte": "TradingView (CBOT, B3, câmbio e índices), com 10 a 15 minutos de atraso",
  "cbot": [
   {
@@ -53,28 +53,28 @@
   {
    "nome": "Milho B3",
    "compl": "jan/27",
-   "preco": 69.11,
+   "preco": 69.1,
    "anterior": 69.14,
    "formato": "rssc",
-   "var_pct": -0.0434,
+   "var_pct": -0.0579,
    "chave": "milho_b3"
   },
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.7085,
+   "preco": 5.7034,
    "anterior": 5.6601,
    "formato": "rs4",
-   "var_pct": 0.8551,
+   "var_pct": 0.765,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 170636.75,
+   "preco": 170284.48,
    "anterior": 170703.08,
    "formato": "pts",
-   "var_pct": -0.0389,
+   "var_pct": -0.2452,
    "chave": "ibov"
   }
  ],
@@ -82,10 +82,10 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 104.899,
+   "preco": 104.945,
    "anterior": 105.052,
    "formato": "pts2",
-   "var_pct": -0.1456,
+   "var_pct": -0.1019,
    "chave": "dxy"
   },
   {
