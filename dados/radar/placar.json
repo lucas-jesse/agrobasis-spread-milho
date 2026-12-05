@@ -1,7 +1,7 @@
 {
- "atualizado_em": "2026-12-04",
+ "atualizado_em": "2026-12-05",
  "inicio": "2026-11-19",
- "total": 11,
+ "total": 12,
  "resumo": {
   "4s": {
    "avaliados": 0,
@@ -167,6 +167,20 @@
    "percentil": 91.5,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-30",
+   "resultado": {}
+  },
+  {
+   "id": "cbot_soja/cbot_trigo",
+   "nome": "Relação soja/trigo em Chicago",
+   "unidade": "",
+   "casas": 2,
+   "data": "2026-12-04",
+   "valor": 2.1479,
+   "alvo": 1.9183,
+   "lado": "alto",
+   "percentil": 89.3,
+   "regra": "relação esticada em 5 anos",
+   "registrado_em": "2026-12-05",
    "resultado": {}
   }
  ]
