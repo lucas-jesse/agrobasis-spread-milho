@@ -41,6 +41,7 @@ ALVOS = {
     "basis-balcao-milho": ("basis-balcao-milho.html", "#abbG0", PRACA.format("Rio Verde GO")),
     "posicao-fundos-cftc": ("cot.html", "#abcG0", ""),
     "curva-do-dolar": ("curva-dolar.html", "#abdG0", ""),
+    "copom-e-juros-futuros": ("juros.html", "#jG0", ""),
     "safra-brasil-conab": ("conab.html", "#abcG0", ""),
     "plantio-e-colheita-brasil": ("progresso.html", "#abcG0", ""),
     "relacao-de-troca-fertilizantes": ("troca.html", "#abcG0", ""),
