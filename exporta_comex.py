@@ -130,6 +130,22 @@ def nome_urf(t: str) -> str:
     return " ".join(pal).replace("Alf ", "Alfândega ").replace("Iric ", "IRF ")
 
 
+ACENTOS = {"Sao": "São", "Paranagua": "Paranaguá", "Vitoria": "Vitória", "Luis": "Luís", "Ilheus": "Ilhéus", "Santarem": "Santarém",
+           "Itajai": "Itajaí", "Maceio": "Maceió", "Belem": "Belém", "Corumba": "Corumbá", "Iguacu": "Iguaçu", "Guaira": "Guaíra",
+           "Macapa": "Macapá", "Pecem": "Pecém", "Jaguarao": "Jaguarão", "Sant'ana": "Sant'Ana", "Livramento": "Livramento"}
+APELIDOS = {"São Luís": "São Luís (Itaqui)", "Belém": "Belém (Vila do Conde)", "Santana": "Santana (AP)",
+            "Campos dos Goytacazes": "Campos dos Goytacazes (Açu)", "Manaus": "Porto de Manaus"}
+
+
+def limpa_urf(n: str) -> str:
+    """Nome amigável do porto ou fronteira, com acentos e sem prefixos administrativos."""
+    for pre in ("Alfândega - ", "Alfândega Do ", "Alfândega ", "Irf - ", "Irf ", "Iric "):
+        if n.startswith(pre):
+            n = n[len(pre):]
+    n = " ".join(ACENTOS.get(w, w) for w in n.split())
+    return APELIDOS.get(n, n)
+
+
 def agregar_urf(registros: list[dict]) -> list[list]:
     """Agrega por produto/mês/UF/URF -> [slug, mes, uf, urf, fob, kg]."""
     acc = defaultdict(lambda: [0.0, 0.0])
@@ -186,6 +202,7 @@ def detalhe_mensal(dados: dict, urf: dict, slug: str, meses_pub: dict) -> dict:
             continue
         for s, m, u, r, f, kg in urf[a]:
             if s == slug:
+                r = limpa_urf(r)
                 pt[r][a][m - 1] += kg / 1000.0
                 pf[r][a][m - 1] += f
                 cruz[(r, u, a)] += kg / 1000.0
