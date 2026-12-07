@@ -45,6 +45,8 @@ NOMES = {
     "farelo_trigo": "Farelo de trigo",
 }
 FLUXOS = ("export", "import")
+ANO_URF = 2016          # detalhe por porto (URF) e por estado mês a mês desde este ano
+TOP_URF = 18
 TOP_PAISES = 30
 TOP_SERIE_PAIS = 12
 ANOS_SERIE_PAIS = 6
@@ -71,13 +73,13 @@ def _lista(payload):
     return []
 
 
-def consultar(fluxo: str, ano: int) -> list[dict]:
+def consultar(fluxo: str, ano: int, detalhes=("ncm", "country", "state")) -> list[dict]:
     body = {
         "flow": fluxo,
         "monthDetail": True,
         "period": {"from": f"{ano}-01", "to": f"{ano}-12"},
         "filters": [{"filter": "ncm", "values": sorted(NCM)}],
-        "details": ["ncm", "country", "state"],
+        "details": list(detalhes),
         "metrics": ["metricFOB", "metricKG"],
     }
     espera = [15, 30, 60, 90, 120]
@@ -117,6 +119,106 @@ def agregar(registros: list[dict]) -> list[list]:
     return [[k[0], k[1], k[2], k[3], round(v[0]), round(v[1])] for k, v in sorted(acc.items())]
 
 
+def nome_urf(t: str) -> str:
+    """'0917800 - PORTO DE PARANAGUÁ' -> 'Porto de Paranaguá'."""
+    t = (t or "Não declarada").strip()
+    if " - " in t[:12] and t[:3].isdigit():
+        t = t.split(" - ", 1)[1]
+    pal = []
+    for i, w in enumerate(t.lower().split()):
+        pal.append(w if i and w in ("de", "do", "da", "dos", "das", "e") else w[:1].upper() + w[1:])
+    return " ".join(pal).replace("Alf ", "Alfândega ").replace("Iric ", "IRF ")
+
+
+def agregar_urf(registros: list[dict]) -> list[list]:
+    """Agrega por produto/mês/UF/URF -> [slug, mes, uf, urf, fob, kg]."""
+    acc = defaultdict(lambda: [0.0, 0.0])
+    for r in registros:
+        try:
+            ncm = int(r.get("coNcm") or r.get("co_ncm") or r.get("ncmCode"))
+        except (TypeError, ValueError):
+            continue
+        slug = NCM.get(ncm)
+        mes = int(r.get("monthNumber") or 0)
+        if not slug or not 1 <= mes <= 12:
+            continue
+        uf = (r.get("state") or "Não declarada").strip()
+        urf = nome_urf(r.get("urf") or r.get("noUrf") or "")
+        a = acc[(slug, mes, uf, urf)]
+        a[0] += float(r.get("metricFOB") or 0)
+        a[1] += float(r.get("metricKG") or 0)
+    return [[k[0], k[1], k[2], k[3], round(v[0]), round(v[1])] for k, v in sorted(acc.items())]
+
+
+def carregar_urf(fluxo: str, ano: int, forcar: bool) -> list[list] | None:
+    arq = CACHE / f"{fluxo}_{ano}_urf.json"
+    if arq.exists() and not forcar:
+        return json.loads(arq.read_text())
+    try:
+        regs = consultar(fluxo, ano, ("ncm", "state", "urf"))
+        if regs and ano == ANO_URF and fluxo == "export":
+            print("  exemplo de registro URF:", {k: regs[0].get(k) for k in list(regs[0])[:12]})
+        linhas = agregar_urf(regs)
+    except RuntimeError as e:
+        print("  aviso:", e)
+        return json.loads(arq.read_text()) if arq.exists() else None
+    time.sleep(12)
+    if linhas or not arq.exists():
+        arq.write_text(json.dumps(linhas, ensure_ascii=False, separators=(",", ":")))
+    return linhas
+
+
+def detalhe_mensal(dados: dict, urf: dict, slug: str, meses_pub: dict) -> dict:
+    """Estados e portos mês a mês (ton e US$), e o cruzamento porto x estado por ano."""
+    anos = [a for a in sorted(dados) if a >= ANO_URF]
+    uf_t = defaultdict(lambda: defaultdict(lambda: [0.0] * 12))
+    uf_f = defaultdict(lambda: defaultdict(lambda: [0.0] * 12))
+    for a in anos:
+        for s, m, p, u, f, kg in dados[a]:
+            if s == slug:
+                uf_t[u][a][m - 1] += kg / 1000.0
+                uf_f[u][a][m - 1] += f
+    pt = defaultdict(lambda: defaultdict(lambda: [0.0] * 12))
+    pf = defaultdict(lambda: defaultdict(lambda: [0.0] * 12))
+    cruz = defaultdict(float)
+    for a in sorted(urf):
+        if a < ANO_URF:
+            continue
+        for s, m, u, r, f, kg in urf[a]:
+            if s == slug:
+                pt[r][a][m - 1] += kg / 1000.0
+                pf[r][a][m - 1] += f
+                cruz[(r, u, a)] += kg / 1000.0
+    # portos: os maiores dos últimos 5 anos; o resto vira "Demais portos e fronteiras"
+    tot = {r: sum(sum(v) for a, v in d.items() if a >= max(anos, default=0) - 4) for r, d in pt.items()}
+    top = [r for r, v in sorted(tot.items(), key=lambda kv: -kv[1]) if v > 0][:TOP_URF]
+    resto = "Demais portos e fronteiras"
+    for r in [r for r in list(pt) if r not in top]:
+        for a, v in pt[r].items():
+            for i in range(12):
+                pt[resto][a][i] += v[i]
+                pf[resto][a][i] += pf[r][a][i]
+        del pt[r], pf[r]
+
+    def serie(d, a):
+        pub = meses_pub.get(a, 12)
+        return [round(x) if i < pub else None for i, x in enumerate(d.get(a, [0.0] * 12))]
+
+    def bloco(t, f, ordem):
+        return {k: {"ton": {str(a): serie(t[k], a) for a in anos}, "fob": {str(a): serie(f[k], a) for a in anos}}
+                for k in ordem if any(sum(v) for v in t[k].values())}
+
+    ord_uf = sorted(uf_t, key=lambda u: -sum(sum(v) for v in uf_t[u].values()))
+    ord_pt = [r for r in top if r in pt] + ([resto] if resto in pt else [])
+    porto_uf = [[r if r in top else resto, u, a, round(t)] for (r, u, a), t in cruz.items() if t >= 100]
+    # soma os que caíram em "Demais" para não duplicar linhas
+    agg = defaultdict(float)
+    for r, u, a, t in porto_uf:
+        agg[(r, u, a)] += t
+    return {"anos": anos, "estados": bloco(uf_t, uf_f, ord_uf), "portos": bloco(pt, pf, ord_pt) if pt else {},
+            "porto_uf": [[r, u, a, round(t)] for (r, u, a), t in sorted(agg.items(), key=lambda kv: (kv[0][2], -kv[1]))]}
+
+
 def carregar_ano(fluxo: str, ano: int, forcar: bool) -> list[list] | None:
     arq = CACHE / f"{fluxo}_{ano}.json"
     if arq.exists() and not forcar:
@@ -132,7 +234,7 @@ def carregar_ano(fluxo: str, ano: int, forcar: bool) -> list[list] | None:
     return linhas
 
 
-def montar_fluxo(dados: dict[int, list[list]], slug: str) -> dict | None:
+def montar_fluxo(dados: dict[int, list[list]], slug: str, urf: dict | None = None) -> dict | None:
     anos = sorted(dados)
     # [ano][mes] -> ton, fob ; [ano][pais] ; [ano][uf] ; [ano][pais][mes]
     ton = {a: [None] * 12 for a in anos}
@@ -224,6 +326,7 @@ def montar_fluxo(dados: dict[int, list[list]], slug: str) -> dict | None:
         "estados_ytd": {str(a): top(ytd(a, "uf"), 27) for a in (ultimo_ano, ultimo_ano - 1)},
         "pais_mensal": {p: {str(a): [round(v) for v in pais_mes[p][a]] for a in anos_serie} for p in principais},
         "sankey": sankey,
+        "detalhe": detalhe_mensal(dados, urf or {}, slug, meses_pub),
     }
 
 
@@ -232,7 +335,15 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     hoje = datetime.now(timezone.utc)
     anos = list(range(ANO_INICIAL, hoje.year + 1))
-    brutos = {}
+    brutos, urfs = {}, {}
+    for fluxo in FLUXOS:
+        urfs[fluxo] = {}
+        for ano in range(ANO_URF, hoje.year + 1):
+            forcar = forcar_tudo or ano >= hoje.year - 1
+            print(f"{fluxo} {ano} portos{' (consulta)' if forcar or not (CACHE / f'{fluxo}_{ano}_urf.json').exists() else ''}")
+            linhas = carregar_urf(fluxo, ano, forcar)
+            if linhas:
+                urfs[fluxo][ano] = linhas
     for fluxo in FLUXOS:
         brutos[fluxo] = {}
         for ano in anos:
@@ -248,7 +359,7 @@ def main():
     for slug, nome in NOMES.items():
         saida = {"produto": nome, "slug": slug, "fonte": "Comex Stat / MDIC"}
         for fluxo in FLUXOS:
-            saida[fluxo] = montar_fluxo(brutos[fluxo], slug) if brutos[fluxo] else None
+            saida[fluxo] = montar_fluxo(brutos[fluxo], slug, urfs.get(fluxo)) if brutos[fluxo] else None
         anterior = SAIDA / f"{slug}.json"
         corpo = json.dumps({k: v for k, v in saida.items()}, ensure_ascii=False, separators=(",", ":"))
         manter = None
