@@ -1,0 +1,38 @@
+name: Exporta juros e Copom (painel Copom e Juros Futuros)
+
+on:
+  schedule:
+    # 09:10 de segunda (Focus sai às 8h25), 12:52 e 19:12 de Brasília nos dias úteis
+    - cron: '10 12 * * 1'
+    - cron: '52 15 * * 1-5'
+    - cron: '12 22 * * 1-5'
+  workflow_dispatch:
+  push:
+    paths:
+      - exporta_juros.py
+      - .github/workflows/exporta_juros.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-dados
+  cancel-in-progress: false
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy
+      - name: Coletar e modelar
+        run: python exporta_juros.py
+      - name: Commit
+        run: |
+          git config user.name "AgroBasis Bot"
+          git config user.email "bot@agrobasis.com.br"
+          git add dados/juros.json dados/juros_hist.json
+          git diff --staged --quiet || (git commit -m "Atualiza juros e Copom" && git pull --rebase origin main && git push)
