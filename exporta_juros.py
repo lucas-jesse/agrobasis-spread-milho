@@ -136,8 +136,20 @@ def coletar_di1(hoje):
             continue
         out.append({"contrato": f"DI1{LETRAS[mm - 1]}{str(aa)[-2:]}", "vencimento": venc.isoformat(), "taxa": round(taxa, 3),
                     "volume": v.get("volume"), "em_aberto": v.get("open_interest"),
-                    "var_bp": round(v["change"] * 100, 1) if v.get("change") is not None else None})
-    return sorted(out, key=lambda x: x["vencimento"])
+                    "var_bp": round((taxa - taxa / (1 + v["change"] / 100)) * 100, 1) if v.get("change") is not None else None})
+    out.sort(key=lambda x: x["vencimento"])
+    # contratos sem liquidez às vezes trazem ajuste defasado: descarta o ponto que foge dos vizinhos
+    limpo = []
+    for i, x in enumerate(out):
+        if 0 < i < len(out) - 1 and (x.get("em_aberto") or 0) < 50000:
+            a, b = out[i - 1], out[i + 1]
+            ta, tb, tx = (date.fromisoformat(y["vencimento"]).toordinal() for y in (a, b, x))
+            meio = a["taxa"] + (b["taxa"] - a["taxa"]) * (tx - ta) / (tb - ta)
+            if abs(x["taxa"] - meio) > 0.06:
+                print("descartado", x["contrato"], x["taxa"], round(meio, 3))
+                continue
+        limpo.append(x)
+    return limpo
 
 
 def sgs(serie, ini, fim):
@@ -385,7 +397,7 @@ def main():
     comp = {}
     for nome, dias in (("semana", 7), ("mes", 30)):
         alvo = (hoje - timedelta(days=dias)).isoformat()
-        cands = [d for d in hist if d <= alvo and d >= (hoje - timedelta(days=dias + 6)).isoformat()]
+        cands = [d for d in hist if d <= alvo and d >= (hoje - timedelta(days=dias + 10)).isoformat() and util(date.fromisoformat(d))]
         if cands:
             d = max(cands)
             dd = date.fromisoformat(d)
@@ -398,6 +410,8 @@ def main():
     evol = []
     for d in sorted(hist)[-120:]:
         dd = date.fromisoformat(d)
+        if not util(dd):
+            continue
         try:
             c = caminho(dd, lista_hist(d), cdi_em(dd), selic_em(dd))
         except Exception:  # noqa: BLE001

@@ -1,0 +1,362 @@
+<!-- AgroBasis · Copom e Juros Futuros · painel em HTML
+     Dados: dados/juros.json no GitHub, gerado por exporta_juros.py (DI1 da B3, Selic, CDI e Focus do Banco Central). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+.abd{--vd:#1E4812;--vc:#54931B;--mr:#C0782F;--az:#2F6FB5;--cz:#6E7B8F;--tx:#1d2420;--mt:#6b756d;--ln:#E7ECE8;--bg:#F8FAF8;
+  font-family:Geist,system-ui,sans-serif;color:var(--tx);max-width:1180px;margin:0 auto;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.abd *{box-sizing:border-box}
+.abd-bc{font-size:12.5px;color:var(--mt);margin-bottom:14px;display:flex;gap:6px}
+.abd-bc a{color:var(--mt);text-decoration:none}.abd-bc a:hover{color:var(--vd)}
+.abd-kick{margin:0;font:600 12px/1.3 Geist,sans-serif;letter-spacing:.16em;color:var(--vc);text-transform:uppercase}
+.abd-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:6px 0 16px}
+.abd-tit{font-family:Sora,sans-serif;font-weight:700;font-size:30px;line-height:1.1;color:var(--vd);margin:0 0 4px;letter-spacing:-.01em}
+.abd-meta{font-size:13px;color:var(--mt)}
+.abd-live{display:flex;align-items:baseline;gap:12px}
+.abd-live b{font-family:Sora,sans-serif;font-size:40px;font-weight:700;line-height:1;color:var(--tx)}
+.abd-live span{font-size:14px;font-weight:600}
+.abd-live small{display:block;font-size:12px;color:var(--mt);margin-top:4px;text-align:right}
+.abd-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vc);margin-right:6px;animation:abdp 2s infinite}
+@keyframes abdp{0%,100%{opacity:1}50%{opacity:.25}}
+.up{color:var(--vd)}.dn{color:#8A6A4F}
+.abd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.abd-k{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;min-width:0}
+.abd-k span{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mt);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abd-k b{display:block;font-family:Sora,sans-serif;font-size:24px;font-weight:700;margin-top:6px;line-height:1}
+.abd-k b small{font-size:12.5px;color:var(--mt);font-weight:500;margin-left:3px;font-family:Geist,sans-serif}
+.abd-k em{display:block;font-style:normal;font-size:12.5px;color:var(--mt);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abd-card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 16px 8px;margin-bottom:14px;min-width:0}
+.abd-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.abd-ch h3{font:600 16px Geist,sans-serif;margin:0;color:var(--tx);flex:1;min-width:180px}
+.abd-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.abd-seg{display:inline-flex;background:var(--bg);border:1px solid var(--ln);border-radius:9px;padding:2px}
+.abd-seg button{font:500 12.5px Geist,sans-serif;border:0;background:none;color:var(--mt);padding:6px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.abd-seg button[aria-pressed=true]{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.abd-dl{border:1px solid var(--ln);background:#fff;border-radius:8px;width:32px;height:30px;display:inline-grid;place-items:center;cursor:pointer;color:var(--mt);flex:none}
+.abd-dl:hover{color:var(--vd);border-color:var(--vc)}
+.abd-chart{width:100%;height:430px}
+.abd-chart.sm{height:340px}
+.abd-row{display:grid;grid-template-columns:5fr 6fr;gap:14px}
+/* simulador de trava */
+.abd-sim{display:flex;flex-direction:column;gap:14px;padding:4px 2px 10px}
+.abd-meses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.abd-meses::-webkit-scrollbar{display:none}
+.abd-meses button{flex:none;font:500 13px Geist,sans-serif;border:1px solid var(--ln);background:#fff;color:var(--tx);padding:8px 11px;border-radius:9px;cursor:pointer}
+.abd-meses button[aria-pressed=true]{background:var(--vd);border-color:var(--vd);color:#fff}
+.abd-res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.abd-res div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.abd-res span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mt);font-weight:600}
+.abd-res b{display:block;font-family:Sora,sans-serif;font-size:22px;margin-top:6px}
+.abd-res em{display:block;font-style:normal;font-size:12px;color:var(--mt);margin-top:4px}
+.abd-res .big{grid-column:1/-1;background:#EEF4E7}
+.abd-res .big b{font-size:30px;color:var(--vd)}
+.abd-val{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mt)}
+.abd-val input{font:600 15px Geist,sans-serif;width:150px;border:1px solid #d5ddd7;border-radius:9px;padding:8px 10px;color:var(--tx)}
+.abd-val input:focus{outline:2px solid var(--vc);outline-offset:1px}
+.abd-nota{margin:2px 4px 8px;font-size:12px;line-height:1.5;color:var(--mt)}
+.abd-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mt);margin-top:4px}
+.abd-faq{margin-top:34px;border-top:1px solid var(--ln);padding-top:18px}
+.abd-faq h2{font:600 16px Geist,sans-serif;color:var(--tx);margin:0 0 6px}
+.abd-faq details{border-bottom:1px solid var(--ln)}
+.abd-faq summary{list-style:none;cursor:pointer;padding:14px 28px 14px 0;font-size:14.5px;font-weight:500;position:relative}
+.abd-faq summary::-webkit-details-marker{display:none}
+.abd-faq summary:after{content:"+";position:absolute;right:4px;top:11px;font-size:20px;color:var(--mt);font-weight:400}
+.abd-faq details[open] summary:after{content:"−"}
+.abd-faq p{margin:0 0 14px;font-size:14px;line-height:1.6;color:#4a524c;max-width:760px}
+.abd-mais{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.abd-mais a{font-size:13px;font-weight:500;color:var(--vd);text-decoration:none;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;background:#fff}
+.abd-mais a:hover{border-color:var(--vc)}
+.abd-err{padding:40px;text-align:center;color:var(--mt)}
+@media (max-width:900px){.abd-row{grid-template-columns:1fr}.abd-kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .abd-tit{font-size:24px}.abd-live b{font-size:32px}.abd-live{width:100%;justify-content:space-between}.abd-live small{text-align:left}
+  .abd-k{padding:12px}.abd-k b{font-size:20px}
+  .abd-card{padding:12px 10px 4px;border-radius:14px}
+  .abd-chart{height:340px}.abd-chart.sm{height:320px}
+  .abd-res b{font-size:19px}.abd-res .big b{font-size:26px}
+}
+.abj-prox{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.abj-prox b{font-family:Sora,sans-serif;font-size:30px;font-weight:700;line-height:1.05;color:var(--vd)}
+.abj-pl{font-size:12.5px;color:var(--mt)}
+.abj-tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+.abj-t{width:100%;border-collapse:collapse;font-size:13.5px;white-space:nowrap}
+.abj-t th,.abj-t td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:right}
+.abj-t th:first-child,.abj-t td:first-child{text-align:left}
+.abj-t thead th{font-size:11.5px;color:var(--mt);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.abj-t td b{font-weight:700}
+.abj-t .abj-cen{text-align:left;color:var(--tx);font-size:13px}
+.abj-t tr.abj-prox1 td{background:#F3F7EE}
+.abj-fx{color:var(--tx);font-weight:600}.abj-mt{color:var(--mt)}
+.abj-f td small{display:inline-block;margin-left:6px;font-size:11.5px}
+.abj-row{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.abj-row{grid-template-columns:1fr}}
+@media (max-width:560px){.abj-prox{align-items:flex-start;text-align:left}.abj-prox b{font-size:24px}.abj-t{font-size:12.5px}.abj-t th,.abj-t td{padding:8px 6px}
+  #jTab th:nth-child(2),#jTab td:nth-child(2),#jTab th:nth-child(7),#jTab td:nth-child(7){display:none}}
+</style>
+
+<div class="abd" id="abj">
+  <nav class="abd-bc" aria-label="Navegação"><a href="/">Início</a><span>/</span><a href="/dashboards/">Painéis</a></nav>
+  <h1 class="abd-kick">Juros · Copom · Focus</h1>
+  <div class="abd-hero">
+    <div>
+      <div class="abd-tit">Copom e juros futuros</div>
+      <div class="abd-meta" id="jMeta">&nbsp;</div>
+    </div>
+    <div class="abj-prox" id="jProx" aria-live="polite">&nbsp;</div>
+  </div>
+
+  <div class="abd-kpis">
+    <div class="abd-k"><span>Selic</span><b id="kSel">-</b><em id="kSelS">&nbsp;</em></div>
+    <div class="abd-k"><span id="kProxL">Próximo Copom</span><b id="kProx">-</b><em id="kProxS">&nbsp;</em></div>
+    <div class="abd-k"><span id="kFimL">Selic implícita</span><b id="kFim">-</b><em id="kFimS">&nbsp;</em></div>
+    <div class="abd-k"><span>Juro real (12 meses)</span><b id="kReal">-</b><em id="kRealS">&nbsp;</em></div>
+  </div>
+
+  <div class="abd-card">
+    <div class="abd-ch"><h3>Selic: o que o mercado precifica x o que os economistas esperam</h3>
+      <div class="abd-tools"><div class="abd-seg" id="jJan"><button data-a="1">Desde 2025</button><button data-a="0" aria-pressed="true">Próximos 12 meses</button></div>
+      <button class="abd-dl" data-dl="0" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+    <div class="abd-chart" id="jG0"></div>
+  </div>
+
+  <div class="abd-card">
+    <div class="abd-ch"><h3>Reunião a reunião</h3></div>
+    <div class="abj-tw"><table class="abj-t" id="jTab"></table></div>
+    <p class="abd-nota">Selic implícita: estimada a partir das taxas do DI futuro da B3. Cenários: divisão da variação precificada entre os dois movimentos de 0,25 ponto mais próximos.</p>
+  </div>
+
+  <div class="abd-row abj-row">
+    <div class="abd-card">
+      <div class="abd-ch"><h3>Curva de juros (DI futuro)</h3>
+        <div class="abd-tools"><div class="abd-seg" id="jPrazo"><button data-a="2" aria-pressed="true">2 anos</button><button data-a="10">10 anos</button></div>
+        <button class="abd-dl" data-dl="1" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+      <div class="abd-chart sm" id="jG1"></div>
+    </div>
+    <div class="abd-card">
+      <div class="abd-ch"><h3>Boletim Focus</h3>
+        <div class="abd-tools"><div class="abd-seg" id="jInd"><button data-i="IPCA" aria-pressed="true">IPCA</button><button data-i="Selic">Selic</button><button data-i="Câmbio">Câmbio</button><button data-i="PIB Total">PIB</button></div>
+        <button class="abd-dl" data-dl="2" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+      <div class="abd-chart sm" id="jG2"></div>
+    </div>
+  </div>
+
+  <div class="abd-card">
+    <div class="abd-ch"><h3>Focus: projeções para o fim de cada ano</h3></div>
+    <div class="abj-tw"><table class="abj-t abj-f" id="jFoc"></table></div>
+    <p class="abd-nota" id="jFocN">&nbsp;</p>
+  </div>
+
+  <div class="abd-foot"><span>Fonte: B3 (DI futuro, via TradingView) · Banco Central (Selic, CDI e Boletim Focus) · Elaboração: AgroBasis</span><span id="jAtu"></span></div>
+
+  <section class="abd-faq" aria-label="Perguntas frequentes">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como o painel calcula a Selic implícita?</summary><p>A partir das taxas dos contratos de DI futuro da B3. Cada contrato embute o CDI médio esperado até o seu vencimento. O painel supõe que o CDI só muda nas datas do Copom e encontra, reunião a reunião, o nível de Selic que reproduz as taxas de todos os vencimentos. É o mesmo método usado pelas mesas de juros, com o calendário de dias úteis da ANBIMA.</p></details><details><summary>O que significam os cenários e as porcentagens?</summary><p>Mostram como a variação precificada se divide entre os dois movimentos de 0,25 ponto mais próximos. Se o DI embute uma queda de 0,10 ponto, isso equivale a 40% de chance de corte de 0,25 e 60% de manutenção. É uma leitura do preço, não uma pesquisa de opinião.</p></details><details><summary>Por que o mercado e o Focus podem divergir?</summary><p>O Focus é a mediana das projeções de economistas. O DI futuro é preço: reflete onde o dinheiro está apostado e inclui um prêmio de risco, que cresce nos vencimentos mais longos. Quando o mercado está acima do Focus, os investidores exigem juro mais alto do que os economistas projetam, o que costuma indicar desconfiança com inflação ou contas públicas.</p></details><details><summary>O que é o juro real de 12 meses?</summary><p>É a taxa do DI para um ano descontada da inflação esperada para os próximos 12 meses, segundo o Focus. Indica quanto o juro rende acima da inflação, e por isso mede o quanto a política monetária está apertada.</p></details><details><summary>De onde vêm os dados e quando são atualizados?</summary><p>DI futuro da B3 (com atraso de 10 a 15 minutos) e Selic, CDI e Boletim Focus do Banco Central. O painel é atualizado no meio e no fim de cada pregão, e às segundas-feiras logo após a publicação do Focus.</p></details>
+  </section>
+  <nav class="abd-mais" aria-label="Continue explorando"><a href="/dashboards/curva-do-dolar/">Curva do Dólar</a><a href="/dashboards/milho-b3-x-dolar/">Milho B3 x Dólar</a><a href="/dashboards/spread-milho-b3/">Spread Milho B3</a><a href="/agenda/">Agenda do Agro</a><a href="/dashboards/">Todos os dashboards</a></nav>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como o painel calcula a Selic implícita?", "acceptedAnswer": {"@type": "Answer", "text": "A partir das taxas dos contratos de DI futuro da B3. Cada contrato embute o CDI médio esperado até o seu vencimento. O painel supõe que o CDI só muda nas datas do Copom e encontra, reunião a reunião, o nível de Selic que reproduz as taxas de todos os vencimentos. É o mesmo método usado pelas mesas de juros, com o calendário de dias úteis da ANBIMA."}}, {"@type": "Question", "name": "O que significam os cenários e as porcentagens?", "acceptedAnswer": {"@type": "Answer", "text": "Mostram como a variação precificada se divide entre os dois movimentos de 0,25 ponto mais próximos. Se o DI embute uma queda de 0,10 ponto, isso equivale a 40% de chance de corte de 0,25 e 60% de manutenção. É uma leitura do preço, não uma pesquisa de opinião."}}, {"@type": "Question", "name": "Por que o mercado e o Focus podem divergir?", "acceptedAnswer": {"@type": "Answer", "text": "O Focus é a mediana das projeções de economistas. O DI futuro é preço: reflete onde o dinheiro está apostado e inclui um prêmio de risco, que cresce nos vencimentos mais longos. Quando o mercado está acima do Focus, os investidores exigem juro mais alto do que os economistas projetam, o que costuma indicar desconfiança com inflação ou contas públicas."}}, {"@type": "Question", "name": "O que é o juro real de 12 meses?", "acceptedAnswer": {"@type": "Answer", "text": "É a taxa do DI para um ano descontada da inflação esperada para os próximos 12 meses, segundo o Focus. Indica quanto o juro rende acima da inflação, e por isso mede o quanto a política monetária está apertada."}}, {"@type": "Question", "name": "De onde vêm os dados e quando são atualizados?", "acceptedAnswer": {"@type": "Answer", "text": "DI futuro da B3 (com atraso de 10 a 15 minutos) e Selic, CDI e Boletim Focus do Banco Central. O painel é atualizado no meio e no fim de cada pregão, e às segundas-feiras logo após a publicação do Focus."}}]}, {"@type": "WebApplication", "name": "Copom e Juros Futuros · AgroBasis", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://agrobasis.com.br/dashboards/copom-e-juros-futuros/", "description": "Selic implícita no DI futuro para cada reunião do Copom, probabilidades de corte ou alta, comparação com o Boletim Focus, curva de juros e projeções de IPCA, Selic, câmbio e PIB.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "AgroBasis", "url": "https://agrobasis.com.br"}}]}</script>
+
+<script>
+(function () {
+  "use strict";
+  var REPO = ["https://raw.githubusercontent.com/lucas-jesse/agrobasis-spread-milho/main/", "https://cdn.jsdelivr.net/gh/lucas-jesse/agrobasis-spread-milho@main/"];
+  var LIBS = ["https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js", "https://unpkg.com/echarts@5.5.1/dist/echarts.min.js"];
+  var COR = { vd: "#1E4812", vc: "#54931B", mr: "#C0782F", az: "#2F6FB5", cz: "#6E7B8F", tx: "#1d2420", mt: "#6b756d", ln: "#E7ECE8", grade: "rgba(29,36,32,.07)" };
+  var CORANO = ["#1E4812", "#C0782F", "#2F6FB5"];
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var DIA = 864e5;
+  var $ = function (id) { return document.getElementById(id); };
+  var D, charts = [], st = { hist: 0, prazo: 2, ind: "IPCA" };
+
+  function br(v, c) { if (v == null || isNaN(v)) return "-"; return v.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); }
+  function sinal(v, c) { return v == null || isNaN(v) ? "-" : (v > 0 ? "+" : v < 0 ? "−" : "") + br(Math.abs(v), c); }
+  function mobile() { return window.innerWidth < 560; }
+  function marca() { var m = mobile(); return { type: "text", left: "center", top: "middle", rotation: 0.38, z: -10, silent: true, style: { text: "AgroBasis", fill: "rgba(30,72,18,0.065)", font: "700 " + (m ? 44 : 72) + "px Sora, Geist, sans-serif" } }; }
+  function dt(s) { return Date.parse(s + "T12:00:00Z"); }
+  function dBR(t, ano) { var d = new Date(t); return ("0" + d.getUTCDate()).slice(-2) + "/" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + (ano === false ? "" : "/" + d.getUTCFullYear()); }
+  function rotMes(t) { var d = new Date(t); return MESES[d.getUTCMonth()] + "/" + String(d.getUTCFullYear()).slice(-2); }
+  function interp(p, t) { if (!p.length) return null; if (t <= p[0][0]) return p[0][1]; for (var i = 1; i < p.length; i++) if (t <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
+  function carregarLib(i) { i = i || 0; return new Promise(function (ok, nok) { if (window.echarts) return ok(); var s = document.createElement("script"); s.src = LIBS[i]; s.onload = ok; s.onerror = function () { i + 1 < LIBS.length ? carregarLib(i + 1).then(ok, nok) : nok(); }; document.head.appendChild(s); }); }
+  function json(c, i) { i = i || 0; return fetch(REPO[i] + c + "?v=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { if (i + 1 < REPO.length) return json(c, i + 1); throw new Error("sem dados"); }); }
+  function cenTxt(c, curto) { var v = c[0]; var n = v === 0 ? "Manutenção" : (v > 0 ? (curto ? "Alta " : "Alta de ") : (curto ? "Corte " : "Corte de ")) + br(Math.abs(v) / 100, 2).replace(/0$/, "") + (curto ? "" : " p.p."); return n + " " + c[1] + "%"; }
+  function nomeMov(c) { var v = c[0]; return v === 0 ? "manutenção" : (v > 0 ? "alta de " : "corte de ") + Math.abs(v) + " pb"; }
+
+  var baseOpt = { textStyle: { fontFamily: "Geist, system-ui, sans-serif", color: COR.tx }, animationDuration: 450,
+    tooltip: { confine: true, backgroundColor: "#fff", borderColor: COR.ln, borderWidth: 1, padding: [8, 12], textStyle: { color: COR.tx, fontSize: 12.5 }, extraCssText: "box-shadow:0 6px 20px rgba(0,0,0,.08);border-radius:10px" } };
+  function eixoTempo(min, max, fmt) { return { type: "time", min: min, max: max, axisLabel: { color: COR.mt, fontSize: 11.5, hideOverlap: true, formatter: fmt || function (v) { return rotMes(v); } }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false }, splitLine: { show: false } }; }
+  function eixoY(fmt, extra) { return Object.assign({ type: "value", scale: true, splitNumber: 5, axisLabel: { color: COR.mt, fontSize: 11.5, formatter: fmt }, splitLine: { lineStyle: { color: COR.grade } }, axisLine: { show: false }, axisTick: { show: false } }, extra || {}); }
+  function tip(m, n, v) { return '<div style="display:flex;justify-content:space-between;gap:16px"><span>' + m + n + "</span><b>" + v + "</b></div>"; }
+
+  // ---------- séries da escada ----------
+  function R() { return D.copom.reunioes; }
+  function t0() { return dt(D.copom.ref); }
+  function tFim() { var r = R(); return dt(r[r.length - 1].vigencia) + 45 * DIA; }
+  function escada(vals) { // vals: [[vigência, selic], ...] a partir de hoje
+    var p = [[t0(), D.selic.meta]]; vals.forEach(function (v) { if (v[1] != null) p.push([dt(v[0]), v[1]]); });
+    p.push([tFim(), p[p.length - 1][1]]); return p;
+  }
+  function serieDI() { return escada(R().map(function (r) { return [r.vigencia, r.selic]; })); }
+  function serieFocus() { return escada(R().map(function (r) { return [r.vigencia, r.focus != null ? r.focus : null]; })); }
+  function serieSemana() { var c = D.comparacao && D.comparacao.semana; if (!c) return null; return escada(R().map(function (r) { return [r.vigencia, c.reunioes[r.decisao]]; })); }
+
+  // 0) escada da Selic: histórico, DI, Focus e a curva de uma semana atrás
+  function g0() {
+    var T0 = t0(), fim = tFim(), ini = st.hist ? Date.UTC(2025, 0, 1, 12) : T0 - 20 * DIA;
+    var hist = D.selic_hist.map(function (x) { return [dt(x[0]), x[1]]; }).filter(function (p) { return p[0] >= Date.UTC(2024, 6, 1); });
+    hist.push([T0, D.selic.meta]);
+    var di = serieDI(), fo = serieFocus(), se = serieSemana();
+    var s = [];
+    if (st.hist) s.push({ name: "Selic (histórico)", type: "line", step: "end", data: hist, symbol: "none", lineStyle: { width: 2.4, color: COR.cz }, itemStyle: { color: COR.cz } });
+    if (se) s.push({ name: "Mercado há 1 semana", type: "line", step: "end", data: se, symbol: "none", lineStyle: { width: 1.6, color: "#a7b0ba", type: [5, 4] }, itemStyle: { color: "#a7b0ba" } });
+    s.push({ name: "Focus (economistas)", type: "line", step: "end", data: fo, symbol: "none", lineStyle: { width: 2.4, color: COR.mr }, itemStyle: { color: COR.mr },
+      endLabel: { show: true, formatter: function (q) { return br(q.value[1], 2) + "%"; }, color: COR.mr, fontWeight: 700, fontSize: 11.5 } });
+    s.push({ name: "Mercado (DI futuro)", type: "line", step: "end", data: di, symbol: "none", lineStyle: { width: 3, color: COR.vd }, itemStyle: { color: COR.vd }, z: 5,
+      areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: "rgba(84,147,27,.14)" }, { offset: 1, color: "rgba(84,147,27,0)" }] } },
+      endLabel: { show: true, formatter: function (q) { return br(q.value[1], 2) + "%"; }, color: COR.vd, fontWeight: 700, fontSize: 11.5 },
+      markLine: { silent: true, symbol: "none", lineStyle: { color: "#cfd6d1", type: "dotted", width: 1 }, label: { show: !mobile(), position: "end", formatter: function (q) { return q.name; }, color: COR.mt, fontSize: 10.5 },
+        data: R().map(function (r) { return { name: dBR(dt(r.decisao), false), xAxis: dt(r.decisao) }; }) } });
+    var vals = [].concat(di, fo, st.hist ? hist.filter(function (p) { return p[0] >= ini; }) : []).map(function (p) { return p[1]; });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    return Object.assign({}, baseOpt, {
+      graphic: [marca()],
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 } },
+      grid: { left: 6, right: mobile() ? 50 : 60, top: 50, bottom: 6, containLabel: true },
+      xAxis: eixoTempo(ini, fim, function (v) { return st.hist ? rotMes(v) : rotMes(v); }),
+      yAxis: eixoY(function (v) { return br(v, 2) + "%"; }, { min: Math.floor((mn - 0.25) * 4) / 4, max: Math.ceil((mx + 0.25) * 4) / 4, interval: (mx - mn) > 2 ? 0.5 : 0.25 }),
+      tooltip: Object.assign({}, baseOpt.tooltip, { trigger: "axis", axisPointer: { type: "line", lineStyle: { color: "#b8c2bb", type: "dashed" } }, formatter: function (ps) {
+        var t = ps[0].value[0], h = "<b>" + dBR(t) + "</b>";
+        if (t < T0) return h + tip("", "Selic", br(interp(hist, t), 2) + "%");
+        var r = R().filter(function (x) { return dt(x.vigencia) <= t + DIA; }).pop();
+        var at = function (ser) { var v = D.selic.meta; ser.forEach(function (p) { if (p[0] <= t + DIA / 2) v = p[1]; }); return v; };
+        h += tip("", "Mercado (DI)", br(at(di), 2) + "%") + tip("", "Focus", br(at(fo), 2) + "%");
+        if (se) h += tip("", "Mercado há 1 semana", br(at(se), 2) + "%");
+        if (r) h += '<div style="color:#6b756d;margin-top:2px">Após o Copom de ' + dBR(dt(r.decisao)) + "</div>";
+        return h;
+      } }),
+      series: s
+    });
+  }
+
+  // 1) curva do DI hoje, há 1 semana e há 1 mês
+  function g1() {
+    var T0 = t0(), fim = T0 + (st.prazo === 2 ? 2.15 : 10.2) * 365 * DIA;
+    var venc = {}; D.curva.forEach(function (x) { venc[x.contrato] = x.vencimento; });
+    var hoje = D.curva.map(function (x) { return [dt(x.vencimento), x.taxa]; }).filter(function (p) { return p[0] <= fim; });
+    var s = [];
+    [["mes", "Há 1 mês", "#bcc4cd"], ["semana", "Há 1 semana", "#8a95a4"]].forEach(function (c) {
+      var a = D.comparacao && D.comparacao[c[0]]; if (!a) return;
+      var pts = Object.keys(a.curva).filter(function (k) { return venc[k]; }).map(function (k) { return [dt(venc[k]), a.curva[k]]; }).filter(function (p) { return p[0] <= fim; }).sort(function (x, y) { return x[0] - y[0]; });
+      s.push({ name: c[1] + " (" + dBR(dt(a.data), false) + ")", type: "line", data: pts, symbol: "none", lineStyle: { width: 1.6, color: c[2], type: [5, 4] }, itemStyle: { color: c[2] } });
+    });
+    s.push({ name: "Hoje", type: "line", data: hoje, symbol: "circle", symbolSize: 6, showSymbol: true, lineStyle: { width: 2.8, color: COR.vd }, itemStyle: { color: COR.vd, borderColor: "#fff", borderWidth: 1.5 }, z: 5,
+      markLine: { silent: true, symbol: "none", lineStyle: { color: COR.mr, type: [5, 4], width: 1.3 }, label: { formatter: "Selic " + br(D.selic.meta, 2) + "%", color: COR.mr, fontSize: 11, position: "insideStartTop" }, data: [{ yAxis: D.selic.meta }] } });
+    return Object.assign({}, baseOpt, {
+      graphic: [marca()],
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 } },
+      grid: { left: 6, right: mobile() ? 16 : 18, top: 36, bottom: 6, containLabel: true },
+      xAxis: eixoTempo(T0, fim, function (v) { return st.prazo === 2 ? rotMes(v) : String(new Date(v).getUTCFullYear()); }),
+      yAxis: eixoY(function (v) { return br(v, 2) + "%"; }),
+      tooltip: Object.assign({}, baseOpt.tooltip, { trigger: "item", formatter: function (q) {
+        var t = q.value[0], x = D.curva.filter(function (c) { return dt(c.vencimento) === t; })[0];
+        return "<b>" + (x ? x.contrato + " · " : "") + "vence " + dBR(t) + "</b>" + (q.seriesName !== "Hoje" ? '<div style="color:#6b756d">' + q.seriesName + "</div>" : "") + tip("", "Taxa", br(q.value[1], 3) + "% a.a.") + (x && x.var_bp != null && q.seriesName === "Hoje" ? tip("", "No dia", sinal(x.var_bp, 1) + " pb") : "") + (x && x.em_aberto && q.seriesName === "Hoje" ? tip("", "Contratos em aberto", br(x.em_aberto, 0)) : "");
+      } }),
+      series: s
+    });
+  }
+
+  // 2) Focus: evolução semanal da mediana do indicador escolhido
+  function g2() {
+    var F = D.focus.anuais[st.ind] || {}, anos = Object.keys(F).sort(), dec = st.ind === "Câmbio" ? 2 : 2, suf = st.ind === "Câmbio" ? "" : "%";
+    var s = anos.map(function (a, i) {
+      var p = F[a].datas.map(function (d, j) { return [dt(d), F[a].mediana[j]]; });
+      return { name: a, type: "line", data: p, symbol: "circle", symbolSize: 5, showSymbol: false, lineStyle: { width: 2.4, color: CORANO[i] }, itemStyle: { color: CORANO[i] },
+        endLabel: { show: true, formatter: function (q) { return (st.ind === "Câmbio" ? "R$ " : "") + br(q.value[1], dec) + suf; }, color: CORANO[i], fontWeight: 700, fontSize: 11.5 } };
+    });
+    return Object.assign({}, baseOpt, {
+      graphic: [marca()],
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 }, formatter: function (n) { return "Fim de " + n; } },
+      grid: { left: 6, right: mobile() ? 64 : 70, top: 36, bottom: 6, containLabel: true },
+      xAxis: eixoTempo(null, null, function (v) { return dBR(v, false); }),
+      yAxis: eixoY(function (v) { return br(v, st.ind === "Câmbio" ? 2 : 1) + suf; }),
+      tooltip: Object.assign({}, baseOpt.tooltip, { trigger: "axis", formatter: function (ps) { var h = "<b>Focus de " + dBR(ps[0].value[0]) + "</b>"; ps.forEach(function (p) { h += tip(p.marker, "Fim de " + p.seriesName, (st.ind === "Câmbio" ? "R$ " : "") + br(p.value[1], dec) + suf); }); return h; } }),
+      series: s
+    });
+  }
+
+  // ---------- tabelas ----------
+  function tabela() {
+    var h = "<thead><tr><th>Reunião</th><th>Decisão</th><th>Selic implícita</th><th>Variação</th><th>Cenários precificados</th><th>Focus</th><th>Mercado − Focus</th></tr></thead><tbody>";
+    R().forEach(function (r, i) {
+      var d = r.delta_bp, cl = Math.abs(d) < 5 ? "abj-mt" : "abj-fx";
+      var dif = r.focus != null ? (r.selic - r.focus) : null;
+      h += "<tr" + (i === 0 ? ' class="abj-prox1"' : "") + "><td>" + r.reuniao + "</td><td>" + dBR(dt(r.decisao)) + "</td><td><b>" + br(r.selic, 2) + "%</b></td>" +
+        '<td class="' + cl + '">' + sinal(d, 0) + " pb</td><td class=\"abj-cen\">" + r.cenarios.map(function (c) { return cenTxt(c, true); }).join(" · ") + "</td>" +
+        "<td>" + (r.focus != null ? br(r.focus, 2) + "%" : "-") + "</td><td>" + (dif != null ? sinal(dif, 2) + " p.p." : "-") + "</td></tr>";
+    });
+    $("jTab").innerHTML = h + "</tbody>";
+  }
+  function tabFocus() {
+    var inds = [["IPCA", "IPCA", "%", 2], ["Selic", "Selic", "%", 2], ["Câmbio", "Câmbio (R$/US$)", "", 2], ["PIB Total", "PIB", "%", 2]];
+    var anos = Object.keys(D.focus.anuais.IPCA || {}).sort();
+    var h = "<thead><tr><th>Indicador</th>" + anos.map(function (a) { return "<th>" + a + "</th>"; }).join("") + "</tr></thead><tbody>";
+    inds.forEach(function (x) {
+      var F = D.focus.anuais[x[0]] || {};
+      h += "<tr><td>" + x[1] + "</td>" + anos.map(function (a) {
+        var s = F[a]; if (!s) return "<td>-</td>";
+        var n = s.mediana.length, v = s.mediana[n - 1], ant = n > 4 ? s.mediana[n - 5] : null, dlt = ant != null ? v - ant : null;
+        return "<td><b>" + br(v, x[3]) + x[2] + "</b>" + (dlt != null && Math.abs(dlt) >= 0.005 ? '<small class="abj-fx">' + (dlt > 0 ? "▲ " : "▼ ") + br(Math.abs(dlt), 2) + "</small>" : '<small class="abj-mt">=</small>') + "</td>";
+      }).join("") + "</tr>";
+    });
+    $("jFoc").innerHTML = h + "</tbody>";
+    $("jFocN").textContent = "Mediana das projeções do Boletim Focus de " + dBR(dt(D.focus.data)) + ". As setas mostram a mudança em 4 semanas.";
+  }
+
+  // ---------- topo ----------
+  function topo() {
+    var r0 = R()[0], rN = R()[R().length - 1], T0 = t0();
+    var dias = Math.round((dt(r0.decisao) - T0) / DIA);
+    var c0 = r0.cenarios[0];
+    $("jProx").innerHTML = '<span class="abj-pl">Copom de ' + dBR(dt(r0.decisao), false) + (dias > 0 ? " · em " + dias + (dias === 1 ? " dia" : " dias") : dias === 0 ? " · hoje" : "") + '</span><b>' + (c0[0] === 0 ? "Manutenção" : nomeMov(c0).replace(/^./, function (m) { return m.toUpperCase(); })) + "</b><span class=\"abj-pl\">" + c0[1] + "% de chance, pelo DI futuro</span>";
+    $("kSel").innerHTML = br(D.selic.meta, 2) + "<small>% a.a.</small>";
+    $("kSelS").textContent = "desde " + dBR(dt(D.selic.desde)) + " · CDI " + br(D.selic.cdi, 2) + "%";
+    $("kProxL").textContent = "Copom " + dBR(dt(r0.decisao), false);
+    $("kProx").innerHTML = br(r0.selic, 2) + "<small>%</small>";
+    $("kProxS").textContent = r0.cenarios.map(function (c) { return cenTxt(c, true); }).join(" · ");
+    $("kFimL").textContent = "Selic implícita " + rotMes(dt(rN.decisao));
+    $("kFim").innerHTML = br(rN.selic, 2) + "<small>%</small>";
+    $("kFimS").innerHTML = rN.focus != null ? "Focus: " + br(rN.focus, 2) + "% · " + sinal(rN.selic - rN.focus, 2) + " p.p." : sinal(rN.acum_bp, 0) + " pb até lá";
+    var pts = D.curva.map(function (x) { return [dt(x.vencimento), x.taxa]; }), di12 = interp(pts, T0 + 365 * DIA), ip = D.focus.ipca_12m;
+    if (ip) { var real = ((1 + di12 / 100) / (1 + ip.mediana / 100) - 1) * 100; $("kReal").innerHTML = br(real, 2) + "<small>% a.a.</small>"; $("kRealS").textContent = "DI 1 ano " + br(di12, 2) + "% · IPCA esperado " + br(ip.mediana, 2) + "%"; }
+    $("jMeta").textContent = "DI futuro de " + dBR(T0) + " · Focus de " + dBR(dt(D.focus.data));
+    $("jAtu").textContent = "Atualizado em " + D.atualizado_em;
+  }
+
+  function render() { topo(); tabela(); tabFocus(); charts[0].setOption(g0(), true); charts[1].setOption(g1(), true); charts[2].setOption(g2(), true); }
+
+  function baixar(i) {
+    var tit = ["Selic: mercado (DI futuro) x Focus", "Curva de juros · DI futuro da B3", "Boletim Focus · " + (st.ind === "PIB Total" ? "PIB" : st.ind)][i];
+    var opt = [g0, g1, g2][i](); opt.animation = false;
+    opt.title = { text: tit, subtext: "DI de " + dBR(t0()) + " · Focus de " + dBR(dt(D.focus.data)), left: 8, top: 6, textStyle: { fontFamily: "Sora, Geist, sans-serif", fontSize: 15, fontWeight: 700, color: COR.vd }, subtextStyle: { fontSize: 12, color: COR.mt } };
+    if (opt.legend) opt.legend = Object.assign({}, opt.legend, { top: 54, left: 8 });
+    opt.grid = Object.assign({}, opt.grid, { top: 86, bottom: 30 });
+    opt.graphic = [marca(), { type: "text", right: 12, bottom: 8, style: { text: "agrobasis.com.br · Fonte: B3 e Banco Central", fill: "#9aa39c", font: "11px Geist, sans-serif" } }];
+    charts[i].setOption(opt, true);
+    var url = charts[i].getDataURL({ type: "png", pixelRatio: 2, backgroundColor: "#fff" });
+    render();
+    var a = document.createElement("a"); a.href = url; a.download = "agrobasis-juros-" + ["copom", "curva-di", "focus"][i] + ".png"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function grupo(id, attr, fn) { $(id).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); fn(b.dataset[attr]); }); }
+
+  Promise.all([carregarLib(), json("dados/juros.json")]).then(function (r) {
+    D = r[1];
+    charts = [0, 1, 2].map(function (i) { return echarts.init($("jG" + i), null, { renderer: "canvas" }); });
+    grupo("jJan", "a", function (v) { st.hist = +v; charts[0].setOption(g0(), true); });
+    grupo("jPrazo", "a", function (v) { st.prazo = +v; charts[1].setOption(g1(), true); });
+    grupo("jInd", "i", function (v) { st.ind = v; charts[2].setOption(g2(), true); });
+    document.querySelectorAll("#abj .abd-dl").forEach(function (b) { b.addEventListener("click", function () { baixar(+b.dataset.dl); }); });
+    render();
+    var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(function () { charts.forEach(function (c) { c.resize(); }); render(); }, 150); });
+  }).catch(function () { $("abj").innerHTML = '<div class="abd-err">Não foi possível carregar os dados agora. Tente novamente em instantes.</div>'; });
+})();
+</script>
