@@ -194,7 +194,7 @@
       var d = r.delta_bp, cl = Math.abs(d) < 5 ? "abj-mt" : "abj-fx";
       var dif = r.focus != null ? (r.selic - r.focus) : null;
       h += "<tr" + (i === 0 ? ' class="abj-prox1"' : "") + "><td>" + r.reuniao + "</td><td>" + dBR(dt(r.decisao)) + "</td><td><b>" + br(r.selic, 2) + "%</b></td>" +
-        '<td class="' + cl + '">' + sinal(d, 0) + " pb</td><td class=\"abj-cen\">" + r.cenarios.map(function (c) { return cenTxt(c, true); }).join(" · ") + "</td>" +
+        '<td class="' + cl + '">' + (Math.abs(d) < 0.5 ? "0" : sinal(d, 0)) + " pb</td><td class=\"abj-cen\">" + r.cenarios.map(function (c) { return cenTxt(c, true); }).join(" · ") + "</td>" +
         "<td>" + (r.focus != null ? br(r.focus, 2) + "%" : "-") + "</td><td>" + (dif != null ? sinal(dif, 2) + " p.p." : "-") + "</td></tr>";
     });
     $("jTab").innerHTML = h + "</tbody>";
