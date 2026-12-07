@@ -117,8 +117,9 @@ def scanner(tickers, colunas):
 
 def coletar_di1(hoje):
     meses, a, m = [], hoje.year, hoje.month
-    for _ in range(26):  # mensais por ~2 anos
-        meses.append((a, m))
+    for i in range(26):  # mensais no 1º ano; depois só jan, abr, jul e out (os líquidos)
+        if i < 14 or m in (1, 4, 7, 10):
+            meses.append((a, m))
         m += 1
         if m > 12:
             m, a = 1, a + 1
