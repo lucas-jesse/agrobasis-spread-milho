@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08 19:26",
+ "gerado_em": "2026-12-09 04:08",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,6706, percentil 88 dos últimos 5 anos, com alta de R$ 0,02 em 4 semanas."
+    "texto": "O dólar está em R$ 5,7726, percentil 93 dos últimos 5 anos, com alta de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
    },
    {
     "tema": "Relação entre preços",
@@ -33,15 +33,21 @@
    {
     "tema": "Basis da soja",
     "texto": "O basis da soja está abaixo do normal para a época (no quarto mais fraco dos últimos 5 anos) em 6 de 26 praças acompanhadas, com destaque para Não-Me-Toque RS, Santa Rosa RS, Rio Verde GO. O físico está pagando menos que o normal em relação à bolsa. Se o basis voltar à média, quem pode esperar sai ganhando; para quem compra o grão, é um momento melhor do que a média."
+   },
+   {
+    "tema": "Curva do milho",
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,35/sc a mais que o primeiro, contra R$ 2,57 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
-  "novidades": [],
-  "sairam": [
-   "Basis do milho fraco para a época em 2 praças, em R$/sc: Itapeva SP -9,1 (média da época -4,9); Rio Verde GO -18,1 (média da época -13,7)."
-  ]
+  "novidades": [
+   "Carrego do milho B3 (2º menos 1º vencimento): 4,35 R$/sc, percentil 94 para esta época do ano nos últimos 5 anos (média da época 2,57).",
+   "Dólar (PTAX): 5,7726 R$/US$, percentil 93 em 5 anos.",
+   "Milho B3 em dólar: 11,92 US$/sc, mínima de 52 semanas."
+  ],
+  "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-07 21:34",
+  "gerado_em": "2026-12-08 19:26",
   "destaques": [
    {
     "tipo": "basis",
@@ -50,14 +56,6 @@
     "data": "2026-11-11",
     "intensidade": 51.0,
     "texto": "Basis de balcão da soja fraco para a época em 1 praça, em c/bu: Não-Me-Toque RS -113,1 (média da época -23,9)."
-   },
-   {
-    "tipo": "basis",
-    "id": "/dashboards/basis-milho-brasil/",
-    "painel": "/dashboards/basis-milho-brasil/",
-    "data": "2026-11-27",
-    "intensidade": 48.4,
-    "texto": "Basis do milho fraco para a época em 2 praças, em R$/sc: Itapeva SP -9,1 (média da época -4,9); Rio Verde GO -18,1 (média da época -13,7)."
    },
    {
     "tipo": "razao",
@@ -143,6 +141,22 @@
    "texto": "Posição dos fundos em farelo: 149.044 contratos, percentil 95 em 5 anos."
   },
   {
+   "tipo": "serie",
+   "id": "carrego_ccm",
+   "painel": "/dashboards/spread-milho-b3/",
+   "data": "2026-12-08",
+   "intensidade": 43.8,
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,35 R$/sc, percentil 94 para esta época do ano nos últimos 5 anos (média da época 2,57)."
+  },
+  {
+   "tipo": "serie",
+   "id": "dolar",
+   "painel": "/dashboards/curva-do-dolar/",
+   "data": "2026-12-08",
+   "intensidade": 42.7,
+   "texto": "Dólar (PTAX): 5,7726 R$/US$, percentil 93 em 5 anos."
+  },
+  {
    "tipo": "basis",
    "id": "/dashboards/basis-soja-brasil/",
    "painel": "/dashboards/basis-soja-brasil/",
@@ -157,6 +171,14 @@
    "data": "2026-11-11",
    "intensidade": 42.3,
    "texto": "Basis de balcão do milho fraco para a época em 1 praça, em R$/sc: Maracaju MS -22,8 (média da época -16,0)."
+  },
+  {
+   "tipo": "serie",
+   "id": "milho_b3_usd",
+   "painel": "/dashboards/milho-b3-x-dolar/",
+   "data": "2026-12-08",
+   "intensidade": 42,
+   "texto": "Milho B3 em dólar: 11,92 US$/sc, mínima de 52 semanas."
   },
   {
    "tipo": "razao",
@@ -345,12 +367,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-07",
-   "valor": 5.6706,
-   "pct_5a": 87.5,
-   "var_1s": -0.0228,
-   "var_4s": 0.0188,
-   "pct_var_4s": 52.8,
+   "data": "2026-12-08",
+   "valor": 5.7726,
+   "pct_5a": 92.7,
+   "var_1s": 0.0792,
+   "var_4s": 0.1208,
+   "pct_var_4s": 76.1,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -362,11 +384,11 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-07",
-   "valor": 68.78,
-   "pct_5a": 44.1,
-   "var_1s": -0.32,
-   "var_4s": -1.93,
+   "data": "2026-12-08",
+   "valor": 68.81,
+   "pct_5a": 44.3,
+   "var_1s": -0.29,
+   "var_4s": -1.9,
    "pct_var_4s": 31.7,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
@@ -379,15 +401,15 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-07",
-   "valor": 12.13,
-   "pct_5a": 27.7,
-   "var_1s": -0.01,
-   "var_4s": -0.38,
-   "pct_var_4s": 33.7,
+   "data": "2026-12-08",
+   "valor": 11.92,
+   "pct_5a": 23.3,
+   "var_1s": -0.22,
+   "var_4s": -0.59,
+   "pct_var_4s": 28.8,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
-   "min_52s": false
+   "min_52s": true
   },
   {
    "id": "premio_b3_cbot",
@@ -396,12 +418,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-07",
-   "valor": 1.3,
-   "pct_5a": 33.9,
-   "var_1s": 0.03,
-   "var_4s": -0.69,
-   "pct_var_4s": 25.9,
+   "data": "2026-12-08",
+   "valor": 1.21,
+   "pct_5a": 31.8,
+   "var_1s": -0.06,
+   "var_4s": -0.78,
+   "pct_var_4s": 23.3,
    "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false
@@ -413,17 +435,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-07",
-   "valor": 3.85,
-   "pct_5a": 76.9,
-   "var_1s": -0.2,
-   "var_4s": 0.58,
-   "pct_var_4s": 62.3,
+   "data": "2026-12-08",
+   "valor": 4.35,
+   "pct_5a": 89.3,
+   "var_1s": 0.3,
+   "var_4s": 1.08,
+   "pct_var_4s": 72.9,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 69.0,
-   "media_epoca": 2.5585
+   "pct_epoca": 93.8,
+   "media_epoca": 2.5661
   },
   {
    "id": "basis_soja_santa_rosa",
