@@ -837,6 +837,7 @@
     if (hch.length < 4) hch = hch.slice(0, 3).concat([echarts.init($("tpG11"))]);
     hch[0].setOption(h7(), true); hch[1].setOption(h8(), true); hch[2].setOption(h9(), true); hch[3].setOption(h11(), true);
     histKpis(); histTabela(); lavRender();
+    setTimeout(function () { hch.forEach(function (c) { c.resize(); }); if (abCh) abCh.resize(); }, 80);
   }
   function ligarHist() {
     $("hAno").addEventListener("change", function () { HS.ano = +this.value; hch[0].setOption(h7(), true); });
@@ -930,7 +931,7 @@
       ]
     });
   }
-  function abRender(cfg) { if (!HD || !dados) return; if (!abCh) abCh = echarts.init($("tpG10")); abCh.setOption(h10(), true); }
+  function abRender(cfg) { if (!HD || !dados) return; if (!abCh) abCh = echarts.init($("tpG10")); abCh.setOption(h10(), true); setTimeout(function () { abCh.resize(); }, 80); }
   function h11() {
     var ANAL = [[1997, "#C9B49F"], [2015, COR.mr], [2023, COR.vd]], MJ = [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5], N = normMes();
     var ser = ANAL.map(function (x) { var a = x[0]; return { name: a + "/" + String(a + 1).slice(-2), type: "bar", barGap: "8%", data: MJ.map(function (mm) { var ano = mm >= 6 ? a : a + 1; return HD.ch[ano] ? HD.ch[ano][mm] : null; }), itemStyle: { color: x[1], borderRadius: [2, 2, 0, 0] } }; });

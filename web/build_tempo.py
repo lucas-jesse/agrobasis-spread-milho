@@ -22,7 +22,7 @@ extra = """.tp-lavrow{margin-top:2px}
 .tp-hmd{padding-top:12px!important;padding-bottom:12px!important}
 .tp-hmd summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
 .tp-hmd summary::-webkit-details-marker{display:none}
-.tp-hmd summary h3{margin:0}.tp-hmv{font:600 13px Geist,sans-serif;color:var(--vd);white-space:nowrap}
+.tp-hmd summary h3{margin:0;font:600 16px Geist,sans-serif;color:var(--tx)}.tp-hmd summary h3 small{font-size:12px;font-weight:500;color:var(--mt);margin-left:6px}.tp-hmv{font:600 13px Geist,sans-serif;color:var(--vd);white-space:nowrap}
 .tp-hmd[open] .tp-hmv{visibility:hidden}.tp-hmd[open] summary{margin-bottom:10px}
 .tp-pin{background:#fff;color:var(--vd)}.tp-pin:hover{background:#F3F7EF}
 .tp-prop{margin:0 0 16px}.tp-x{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:6px 12px;font:500 13px Geist,sans-serif;color:var(--mt);cursor:pointer}
