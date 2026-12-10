@@ -39,6 +39,29 @@
       <div class="abc-k"><span>Próxima janela de pulverização</span><b id="kJ">-</b><em id="kJs">&nbsp;</em></div>
     </div>
 
+    <div class="abc-row tp-lavrow">
+      <div class="abc-card tp-lav" id="tpLav">
+        <div class="abc-ch"><h3>Sua lavoura <small id="lvS">fase estimada e alertas para os próximos 16 dias</small></h3><span role="button" tabindex="0" class="tp-x" id="lvEd" hidden>Editar</span></div>
+        <div class="lv-form" id="lvForm">
+          <select id="lvC" aria-label="Cultura"><option value="soja">Soja</option><option value="milho">Milho verão</option><option value="safrinha">Milho safrinha</option><option value="trigo">Trigo</option></select>
+          <input type="date" id="lvD" aria-label="Data de plantio">
+          <select id="lvK" aria-label="Ciclo"><option value="precoce">Ciclo precoce</option><option value="medio" selected>Ciclo médio</option><option value="tardio">Ciclo tardio</option></select>
+          <button type="button" class="tp-gps" id="lvOk">Acompanhar</button>
+        </div>
+        <div id="lvOut" hidden>
+          <div class="lv-fase"><b id="lvFase">-</b><span id="lvInfo">&nbsp;</span></div>
+          <div class="lv-bar" id="lvBar"></div>
+          <ul class="lv-al" id="lvAl"></ul>
+        </div>
+        <p class="abc-nota" id="lvN">Informe a cultura e a data de plantio para ver a fase estimada da lavoura e os riscos do clima em cada fase.</p>
+      </div>
+      <div class="abc-card">
+        <div class="abc-ch"><h3>Água na lavoura <small id="abS">chuva menos evapotranspiração, acumulado</small></h3><button class="abc-dl" data-dl="10" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div>
+        <div class="abc-chart tp-sm" id="tpG10"></div>
+        <p class="abc-nota" id="abN">Saldo positivo: choveu mais do que a lavoura e o solo perderam por evaporação. Negativo: déficit de água.</p>
+      </div>
+    </div>
+
     <div class="abc-card tp-dias-card">
       <div class="abc-ch"><h3>Previsão dia a dia <small>toque no dia para ver vento, umidade e chuva por período</small></h3></div>
       <div class="tp-dias" id="tpDias"></div>
@@ -107,14 +130,21 @@
           <p class="abc-nota">Verão: out a mar · Safrinha: fev a jun · Inverno: mai a out. Verde: acima da média de 1991 a 2020; marrom: abaixo; cinza: safra em andamento.</p>
         </div>
       </div>
-      <div class="abc-card">
-        <div class="abc-ch"><h3>Geada e calor <small id="hExtS">dias por ano com mínima até 2 °C</small></h3><div class="abc-tools"><div class="abc-seg" id="hExt"><button data-e="geada" aria-pressed="true">Geada</button><button data-e="calor">Calor na safra de verão</button></div><button class="abc-dl" data-dl="9" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
-        <div class="abc-chart tp-sm" id="tpG9"></div>
+      <div class="abc-row">
+        <div class="abc-card">
+          <div class="abc-ch"><h3>Chuva nos últimos El Niño fortes <small>mm por mês, de julho a junho</small></h3><button class="abc-dl" data-dl="11" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div>
+          <div class="abc-chart tp-sm" id="tpG11"></div>
+          <p class="abc-nota">Cada El Niño é diferente: serve de referência para esta área, não de previsão.</p>
+        </div>
+        <div class="abc-card">
+          <div class="abc-ch"><h3>Geada e calor <small id="hExtS">dias por ano com mínima até 2 °C</small></h3><div class="abc-tools"><div class="abc-seg" id="hExt"><button data-e="geada" aria-pressed="true">Geada</button><button data-e="calor">Calor na safra de verão</button></div><button class="abc-dl" data-dl="9" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+          <div class="abc-chart tp-sm" id="tpG9"></div>
+        </div>
       </div>
-      <div class="abc-card">
-        <div class="abc-ch"><h3>Chuva mês a mês, todos os anos <small>mm · azul: acima do normal do mês; marrom: abaixo</small></h3></div>
+      <details class="abc-card tp-hmd">
+        <summary><h3>Chuva mês a mês, todos os anos <small>mm · azul: acima do normal do mês; marrom: abaixo</small></h3><span class="tp-hmv">Ver tabela</span></summary>
         <div class="tp-hmw"><table class="tp-hm" id="hTab"></table></div>
-      </div>
+      </details>
       <p class="abc-nota">Reanálise ERA5 (Copernicus/ECMWF), via Open-Meteo, com grade de cerca de 10 a 25 km: representa a região do ponto, não um pluviômetro na lavoura, e tende a suavizar extremos de chuva e de temperatura.</p>
     </div>
   </div>
@@ -123,11 +153,6 @@
     <div class="abc-ch"><h3>Chuva prevista nos polos produtores <small>próximos 15 dias, % do normal</small></h3><button class="abc-dl" data-dl="3" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div>
     <div class="tp-polos"><div class="abc-chart tp-mapa" id="tpG3"></div><div class="abc-chart tp-rank" id="tpG4"></div></div>
     <p class="abc-nota" id="tpN3">Clique num polo, no mapa ou na lista, para abrir a previsão completa. Azul: chuva acima do normal; marrom: abaixo. O efeito do El Niño sobre a safra está no painel <a href="/dashboards/clima-el-nino/">Clima e El Niño</a>.</p>
-  </div>
-
-  <div class="abc-card" id="tpSeca" hidden>
-    <div class="abc-ch"><h3>Seca no Brasil <small id="tpSecaS"></small></h3><a class="cl-lk" href="/dashboards/clima-el-nino/#seca">Seca nos EUA e no Brasil</a></div>
-    <div class="cl-brw"><img id="tpSecaImg" alt="Mapa do Monitor de Secas do Brasil" loading="lazy"><div class="cl-brt"><p>Mapa oficial da seca no Brasil, feito todo mês pela ANA com os órgãos de meteorologia e recursos hídricos dos estados. Vai de S0 (seca fraca) a S4 (seca excepcional) e mostra a seca acumulada, de curto e de longo prazo.</p><p>Para a seca no cinturão de milho e soja dos Estados Unidos, semana a semana, veja o painel <a href="/dashboards/clima-el-nino/#seca">Clima e El Niño</a>.</p><p class="cl-src">Fonte: ANA, Monitor de Secas do Brasil.</p></div></div>
   </div>
 
   <div class="abc-card" id="ao-vivo">
@@ -256,13 +281,13 @@
       var b = e.target.closest("[data-s]"); if (b) return abrir(porSlug(b.dataset.s));
       var c = e.target.closest("[data-p]"); if (c) { var q = (ler("ab_tempo_props") || []).filter(function (q) { return !(atual && atual.prop && slug(atual) === slug({ prop: 1, lat: q.lat, lon: q.lon })); })[+c.dataset.p]; if (q) abrir(ponto(q.lat, q.lon, q.n)); }
     });
-    ligarPropriedade(); ligarHist();
+    ligarPropriedade(); ligarHist(); ligarLavoura();
   }
 
   // ---------- dados ----------
   function previsao(m) {
     var u = API + "?latitude=" + m.lat + "&longitude=" + m.lon + "&timezone=America%2FSao_Paulo&past_days=30&forecast_days=16" +
-      "&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant" +
+      "&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration,weather_code,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant" +
       "&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,precipitation,precipitation_probability,weather_code";
     return fetch(u).then(function (r) { if (!r.ok) throw new Error("previsão"); return r.json(); });
   }
@@ -573,13 +598,8 @@
       tooltip: { trigger: "axis", confine: true, order: "valueDesc", backgroundColor: "#fff", borderColor: COR.ln, textStyle: { color: COR.tx, fontSize: 12.5 }, valueFormatter: function (v) { return v == null ? "-" : br(v, 0) + " mm"; } },
       series: ser };
   }
-  function secaBrasil(S) {
-    if (!S || !S.brasil) return;
-    $("tpSecaS").textContent = "mapa de " + S.brasil.rotulo;
-    $("tpSecaImg").src = REPO[1] + "dados/clima/seca_brasil.jpg?v=" + S.brasil.ano + S.brasil.mes;
-    $("tpSeca").hidden = false;
-  }
-  var FN = [g0, g1, g2, g3, null, g5, g6, h7, h8, h9];
+
+  var FN = [g0, g1, g2, g3, null, g5, g6, h7, h8, h9, h10, h11];
 
   // ---------- montagem ----------
   function render() {
@@ -683,9 +703,9 @@
     var id = ++hReq; HD = null;
     $("tpHS").textContent = "carregando a série desde 1991…";
     var k = "ab_hist_" + slug(m), c = ler(k);
-    var pr = (c && c.v === 2 && c.em === hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b")) ? Promise.resolve(c.d) :
-      fetch(ARQ + "?latitude=" + m.lat + "&longitude=" + m.lon + "&start_date=1991-01-01&end_date=" + addD(hoje(), -6) + "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=America%2FSao_Paulo")
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { var d = agregar(j.daily); guardar(k, { v: 2, em: hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b"), d: d }); return d; });
+    var pr = (c && c.v === 3 && c.em === hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b")) ? Promise.resolve(c.d) :
+      fetch(ARQ + "?latitude=" + m.lat + "&longitude=" + m.lon + "&start_date=1991-01-01&end_date=" + addD(hoje(), -6) + "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&timezone=America%2FSao_Paulo")
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { var d = agregar(j.daily); guardar(k, { v: 3, em: hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b"), d: d }); return d; });
     pr.then(function (d) { if (id !== hReq) return; HD = d; if (!HS.ano || d.anos.indexOf(HS.ano) < 0) HS.ano = d.anos[d.anos.length - 1]; histRender(); })
       .catch(function () { if (id === hReq) $("tpHS").textContent = "não foi possível carregar o histórico agora"; });
   }
@@ -701,7 +721,15 @@
     });
     var anos = Object.keys(ch).map(Number).sort(), fa = +fim.slice(0, 4), fm = +fim.slice(5, 7) - 1;
     anos.forEach(function (a) { for (var mm = 0; mm < 12; mm++) { ch[a][mm] = (a > fa || (a === fa && mm > fm)) ? null : Math.round(ch[a][mm] * 10) / 10; if (ch[a][mm] == null) { ge[a][mm] = null; ca[a][mm] = null; } } });
-    return { fim: fim, anos: anos, ch: ch, ge: ge, ca: ca, ult: ult, ultT: ultT };
+    // normais diárias (1991 a 2020) por dia do ano e os últimos 400 dias, para o balanço hídrico e a fase da lavoura
+    var np = {}, ne = {}, nt = {}, nn = {}, r = function (x) { return Math.round(x * 100) / 100; }, n0 = Math.max(0, D.time.length - 400), d4 = { ini: D.time[n0], p: [], et: [], tx: [], tn: [] };
+    D.time.forEach(function (t, i) {
+      var a = +t.slice(0, 4), md = t.slice(5) === "02-29" ? "02-28" : t.slice(5);
+      if (a >= 1991 && a <= 2020) { np[md] = (np[md] || 0) + (D.precipitation_sum[i] || 0); ne[md] = (ne[md] || 0) + (D.et0_fao_evapotranspiration[i] || 0); nt[md] = (nt[md] || 0) + ((D.temperature_2m_max[i] + D.temperature_2m_min[i]) / 2 || 0); nn[md] = (nn[md] || 0) + 1; }
+      if (i >= n0) { d4.p.push(r(D.precipitation_sum[i] || 0)); d4.et.push(r(D.et0_fao_evapotranspiration[i] || 0)); d4.tx.push(D.temperature_2m_max[i]); d4.tn.push(D.temperature_2m_min[i]); }
+    });
+    var nd2 = {}; Object.keys(nn).forEach(function (md) { nd2[md] = [r(np[md] / nn[md]), r(ne[md] / nn[md]), r(nt[md] / nn[md])]; });
+    return { fim: fim, anos: anos, ch: ch, ge: ge, ca: ca, ult: ult, ultT: ultT, nd: nd2, d4: d4 };
   }
   function normMes() { // média, P10 e P90 de 1991 a 2020 por mês
     var out = [];
@@ -804,16 +832,124 @@
     if (!HD) return;
     $("tpHS").textContent = "1991 a " + dlab(HD.fim) + "/" + HD.fim.slice(0, 4) + " · " + rot(atual);
     var sel = $("hAno"); sel.innerHTML = HD.anos.slice().reverse().map(function (a) { return "<option" + (a === HS.ano ? " selected" : "") + ">" + a + "</option>"; }).join("");
-    if (!hch.length) hch = ["tpG7", "tpG8", "tpG9"].map(function (id) { return echarts.init($(id)); });
+    if (!hch.length) hch = ["tpG7", "tpG8", "tpG9", "tpG11"].map(function (id) { return echarts.init($(id)); });
     else hch.forEach(function (c) { c.resize(); });
-    hch[0].setOption(h7(), true); hch[1].setOption(h8(), true); hch[2].setOption(h9(), true);
-    histKpis(); histTabela();
+    if (hch.length < 4) hch = hch.slice(0, 3).concat([echarts.init($("tpG11"))]);
+    hch[0].setOption(h7(), true); hch[1].setOption(h8(), true); hch[2].setOption(h9(), true); hch[3].setOption(h11(), true);
+    histKpis(); histTabela(); lavRender();
   }
   function ligarHist() {
     $("hAno").addEventListener("change", function () { HS.ano = +this.value; hch[0].setOption(h7(), true); });
     [["hJan", "j", "jan", 1, h8], ["hExt", "e", "ext", 2, h9]].forEach(function (g) {
       $(g[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); HS[g[2]] = b.dataset[g[1]]; if (g[2] === "ext") $("hExtS").textContent = HS.ext === "geada" ? "dias por ano com mínima até 2 °C" : "dias com máxima de 35 °C ou mais, de outubro a março"; if (HD) hch[g[3]].setOption(g[4](), true); });
     });
+  }
+
+
+  // ---------- sua lavoura: fase estimada, alertas e balanço hídrico ----------
+  var CULT = {
+    soja: { nome: "Soja", tb: 10, cap: 35, f: [["Emergência", 90], ["Vegetativo", 750], ["Floração", 1000], ["Enchimento de grãos", 1650], ["Maturação", 1950]], seca: [2, 3], calor: [2, 3], geada: [0, 1, 2, 3], col: [4] },
+    milho: { nome: "Milho verão", tb: 10, cap: 30, f: [["Emergência", 80], ["Vegetativo", 780], ["Pendoamento e floração", 950], ["Enchimento de grãos", 1450], ["Maturação", 1650]], seca: [2, 3], calor: [2], geada: [0, 1, 2, 3], col: [4] },
+    safrinha: { nome: "Milho safrinha", tb: 10, cap: 30, f: [["Emergência", 80], ["Vegetativo", 780], ["Pendoamento e floração", 950], ["Enchimento de grãos", 1450], ["Maturação", 1650]], seca: [2, 3], calor: [2], geada: [1, 2, 3], col: [4] },
+    trigo: { nome: "Trigo", tb: 0, cap: 30, f: [["Emergência", 120], ["Perfilhamento", 700], ["Alongamento", 1000], ["Espigamento e floração", 1250], ["Enchimento de grãos", 1750], ["Maturação", 2000]], seca: [3, 4], calor: [3, 4], geada: [3, 4], col: [5] }
+  };
+  var CICLO = { precoce: 0.88, medio: 1, tardio: 1.12 }, abCh = null;
+  function lavKey() { return "ab_lav_" + slug(atual); }
+  function serieDia() { // diário: histórico (ERA5) + previsão (passado recente e 16 dias)
+    var out = {}, d4 = HD && HD.d4;
+    if (d4) d4.p.forEach(function (p, i) { var t = addD(d4.ini, i); out[t] = { p: p, et: d4.et[i], tx: d4.tx[i], tn: d4.tn[i], f: false }; });
+    if (dados) { var D = dados.daily, h = hoje(); D.time.forEach(function (t, i) { out[t] = { p: D.precipitation_sum[i] || 0, et: D.et0_fao_evapotranspiration ? D.et0_fao_evapotranspiration[i] || 0 : 0, tx: D.temperature_2m_max[i], tn: D.temperature_2m_min[i], f: t >= h }; }); }
+    return out;
+  }
+  function ndia(t) { var md = t.slice(5) === "02-29" ? "02-28" : t.slice(5); return HD && HD.nd[md] || [0, 0, 20]; }
+  function gdd(C, tx, tn) { var a = Math.min(tx, C.cap), b = Math.min(tn, C.cap); return Math.max(0, (a + b) / 2 - C.tb); }
+  function fases(cfg) { // datas de início de cada fase, com previsão e depois o clima normal
+    var C = CULT[cfg.c], k = CICLO[cfg.k] || 1, S = serieDia(), lim = C.f.map(function (x) { return x[1] * k; }), t = cfg.d, acc = 0, ini = [cfg.d], hj = hoje(), accHoje = null, fim = addD(hj, 260);
+    while (t <= fim && ini.length <= lim.length) {
+      var x = S[t], g = x && x.tx != null ? gdd(C, x.tx, x.tn) : Math.max(0, Math.min(ndia(t)[2], C.cap) - C.tb);
+      if (t === hj) accHoje = acc;
+      acc += g; t = addD(t, 1);
+      while (ini.length <= lim.length && acc >= lim[ini.length - 1]) ini.push(t);
+    }
+    if (accHoje == null) accHoje = acc;
+    return { C: C, ini: ini, lim: lim, gHoje: accHoje };
+  }
+  function faseEm(F, t) { var k = 0; for (var i = 1; i < F.ini.length; i++) if (t >= F.ini[i]) k = i; return k; } // k = índice da fase (f.length = pronta)
+  function lavRender() {
+    var cfg = atual ? ler(lavKey()) : null;
+    $("lvForm").hidden = !!cfg; $("lvOut").hidden = !cfg; $("lvEd").hidden = !cfg;
+    if (!cfg) { if (!$("lvD").value) $("lvD").value = addD(hoje(), -30); $("lvN").hidden = false; abRender(null); return; }
+    $("lvN").hidden = true;
+    if (!HD || !dados) { $("lvFase").textContent = "Calculando…"; return; }
+    var F = fases(cfg), C = F.C, hj = hoje(), k = faseEm(F, hj), nf = C.f.length, dap = Math.round((Date.parse(hj) - Date.parse(cfg.d)) / 864e5);
+    var colh = F.ini[nf] ? addD(F.ini[nf], cfg.c === "trigo" ? 10 : 15) : null;
+    $("lvS").textContent = C.nome + " plantada em " + dlab(cfg.d) + " · ciclo " + { precoce: "precoce", medio: "médio", tardio: "tardio" }[cfg.k];
+    $("lvFase").textContent = dap < 0 ? "Plantio em " + dlab(cfg.d) : k >= nf ? "Pronta para colher" : C.f[k][0];
+    $("lvInfo").textContent = (dap >= 0 ? dap + " dias após o plantio · " : "") + (colh ? (colh <= hj ? "colheita já na janela" : "colheita estimada a partir de " + dlab(colh)) : "colheita fora do horizonte");
+    var tot = Date.parse(F.ini[nf] || addD(cfg.d, 150)) - Date.parse(cfg.d), pos = Math.max(0, Math.min(1, (Date.parse(hj) - Date.parse(cfg.d)) / tot));
+    $("lvBar").innerHTML = C.f.map(function (f, i) { var a = F.ini[i], b = F.ini[i + 1] || F.ini[i]; var w = a && b ? (Date.parse(b) - Date.parse(a)) / tot * 100 : 0; return '<i class="' + (i < k ? "ok" : i === k ? "at" : "") + '" style="width:' + w.toFixed(1) + '%" title="' + f[0] + (a ? " a partir de " + dlab(a) : "") + '"><span>' + f[0].split(" ")[0] + "</span></i>"; }).join("") + '<b style="left:' + (pos * 100).toFixed(1) + '%"></b>';
+    // alertas nos próximos 16 dias
+    var S = serieDia(), prox = Object.keys(S).filter(function (t) { return S[t].f; }).sort().slice(0, 16), al = [];
+    var em = function (lista, t) { return lista.indexOf(faseEm(F, t)) >= 0 && faseEm(F, t) < nf; };
+    var ge = prox.filter(function (t) { return S[t].tn != null && S[t].tn <= 2 && em(C.geada, t); });
+    if (ge.length) al.push(["r", "Risco de geada", "mínima de " + br(Math.min.apply(null, ge.map(function (t) { return S[t].tn; })), 1) + " °C em " + ge.map(function (t) { return dlab(t); }).slice(0, 3).join(", ") + ", com a lavoura em " + C.f[faseEm(F, ge[0])][0].toLowerCase() + "."]);
+    var ca = prox.filter(function (t) { return S[t].tx != null && S[t].tx >= 35 && em(C.calor, t); });
+    if (ca.length) al.push(["a", "Calor na fase sensível", ca.length + (ca.length > 1 ? " dias" : " dia") + " com máxima de 35 °C ou mais, durante " + C.f[faseEm(F, ca[0])][0].toLowerCase() + "."]);
+    var p15 = soma(prox.slice(0, 15).map(function (t) { return S[t].p; })), n15 = soma(prox.slice(0, 15).map(function (t) { return ndia(t)[0]; })), e15 = soma(prox.slice(0, 15).map(function (t) { return S[t].et; }));
+    var crit = prox.slice(0, 15).some(function (t) { return em(C.seca, t); });
+    if (crit && n15 > 10 && p15 < 0.5 * n15) al.push(["r", "Pouca chuva na fase crítica", "previsão de " + br(p15, 0) + " mm em 15 dias (" + br(p15 / n15 * 100, 0) + "% do normal), com perda de cerca de " + br(e15, 0) + " mm por evapotranspiração."]);
+    var col = prox.slice(0, 10).filter(function (t) { return faseEm(F, t) >= C.col[0]; });
+    if (col.length) { var pc = soma(col.map(function (t) { return S[t].p; })), dc = col.filter(function (t) { return S[t].p >= 5; }).length; if (pc >= 25 || dc >= 3) al.push(["a", "Chuva na colheita", br(pc, 0) + " mm previstos em " + dc + " dias de chuva nos próximos 10 dias, com a lavoura perto da colheita."]); }
+    $("lvAl").innerHTML = al.length ? al.map(function (x) { return '<li class="' + x[0] + '"><b>' + x[1] + "</b> " + x[2] + "</li>"; }).join("") : '<li class="ok"><b>Sem alerta</b> nenhum risco de geada, calor, seca ou chuva na colheita para a fase prevista nos próximos 16 dias.</li>';
+    abRender(cfg);
+  }
+  function abSerie(cfg) {
+    if (!HD || !dados) return null;
+    var S = serieDia(), hj = hoje(), ini = cfg && cfg.d && cfg.d <= hj ? cfg.d : (hj.slice(5) >= "10-01" ? hj.slice(0, 4) : (+hj.slice(0, 4) - 1)) + "-10-01";
+    if (ini < HD.d4.ini) ini = HD.d4.ini;
+    var t = ini, a = 0, n = 0, out = { ini: ini, real: [], prev: [], norm: [], dados: [] };
+    while (S[t]) { a += S[t].p - S[t].et; n += ndia(t)[0] - ndia(t)[1]; var pt = [Date.parse(t + "T12:00:00"), Math.round(a)]; (S[t].f ? out.prev : out.real).push(pt); if (!S[t].f && S[addD(t, 1)] && S[addD(t, 1)].f) out.prev.push(pt); out.norm.push([pt[0], Math.round(n)]); out.dados.push([t, S[t].p, S[t].et]); t = addD(t, 1); }
+    return out;
+  }
+  function h10() {
+    var cfg = atual ? ler(lavKey()) : null, B = abSerie(cfg); if (!B) return {};
+    var hjT = Date.parse(hoje() + "T12:00:00"), ult = B.real[B.real.length - 1], nh = B.norm.filter(function (p) { return p[0] <= hjT; }).pop();
+    $("abS").textContent = "chuva menos evapotranspiração, desde " + (cfg && cfg.d <= hoje() ? "o plantio (" + dlab(B.ini) + ")" : dlab(B.ini));
+    if (ult && nh) $("abN").innerHTML = "Saldo até hoje: <b>" + (ult[1] > 0 ? "+" : "") + br(ult[1], 0) + " mm</b> (normal no período: " + (nh[1] > 0 ? "+" : "") + br(nh[1], 0) + " mm). Positivo: choveu mais do que a lavoura e o solo perderam; negativo: déficit de água.";
+    return Object.assign({}, base, {
+      graphic: [marca()], legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 } },
+      grid: { left: 6, right: 10, top: 34, bottom: 6, containLabel: true },
+      xAxis: { type: "time", axisLabel: { color: COR.mt, fontSize: 11, formatter: function (v) { var d = new Date(v); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2); }, hideOverlap: true }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false }, splitLine: { show: false } },
+      yAxis: eixoY(function (v) { return v + " mm"; }),
+      tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var t = new Date(ps[0].value[0]).toISOString().slice(0, 10), h = "<b>" + dlab(t) + "</b>"; ps.forEach(function (q) { h += tl(q.marker, q.seriesName, (q.value[1] > 0 ? "+" : "") + br(q.value[1], 0) + " mm"); }); return h; } }),
+      series: [
+        { name: "Saldo", type: "line", data: B.real, symbol: "none", lineStyle: { width: 2.6, color: COR.az }, itemStyle: { color: COR.az }, areaStyle: { color: "rgba(47,109,181,.10)" }, z: 3,
+          markLine: { silent: true, symbol: "none", lineStyle: { color: COR.mt, width: 1 }, label: { show: false }, data: [{ yAxis: 0 }] } },
+        { name: "Previsão", type: "line", data: B.prev, symbol: "none", lineStyle: { width: 2.4, color: COR.az, type: [5, 4] }, itemStyle: { color: COR.az } },
+        { name: "Normal", type: "line", data: B.norm, symbol: "none", lineStyle: { width: 1.8, color: COR.mr }, itemStyle: { color: COR.mr } }
+      ]
+    });
+  }
+  function abRender(cfg) { if (!HD || !dados) return; if (!abCh) abCh = echarts.init($("tpG10")); abCh.setOption(h10(), true); }
+  function h11() {
+    var ANAL = [[1997, "#C9B49F"], [2015, COR.mr], [2023, COR.vd]], MJ = [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5], N = normMes();
+    var ser = ANAL.map(function (x) { var a = x[0]; return { name: a + "/" + String(a + 1).slice(-2), type: "bar", barGap: "8%", data: MJ.map(function (mm) { var ano = mm >= 6 ? a : a + 1; return HD.ch[ano] ? HD.ch[ano][mm] : null; }), itemStyle: { color: x[1], borderRadius: [2, 2, 0, 0] } }; });
+    ser.push({ name: "Normal", type: "line", data: MJ.map(function (mm) { return Math.round(N[mm].m); }), symbol: "circle", symbolSize: 5, lineStyle: { color: COR.tx, width: 1.6, type: [5, 4] }, itemStyle: { color: COR.tx } });
+    return Object.assign({}, base, {
+      graphic: [marca()], legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 } },
+      grid: { left: 6, right: 8, top: 34, bottom: 6, containLabel: true },
+      xAxis: { type: "category", data: MJ.map(function (mm) { return MESC[mm]; }), axisLabel: { color: COR.mt, fontSize: 11.5 }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false } },
+      yAxis: eixoY(),
+      tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var i = ps[0].dataIndex, nm = N[MJ[i]].m, h = "<b>" + MESC[MJ[i]] + "</b>"; ps.forEach(function (q) { if (q.value != null) h += tl(q.marker, q.seriesName, br(q.value, 0) + " mm" + (q.seriesName !== "Normal" ? " (" + br(q.value / nm * 100, 0) + "%)" : "")); }); return h; } }),
+      series: ser
+    });
+  }
+  function ligarLavoura() {
+    $("lvOk").addEventListener("click", function () {
+      var d = $("lvD").value; if (!d) { $("lvN").textContent = "Informe a data de plantio."; return; }
+      guardar(lavKey(), { c: $("lvC").value, d: d, k: $("lvK").value }); lavRender();
+    });
+    $("lvEd").addEventListener("click", function () { var c = ler(lavKey()); if (c) { $("lvC").value = c.c; $("lvD").value = c.d; $("lvK").value = c.k; } $("lvForm").hidden = false; $("lvOut").hidden = true; this.hidden = true; });
   }
 
   function abrir(m, inicial) {
@@ -823,21 +959,22 @@
     $("tpTit").textContent = rot(m); $("tpMeta").textContent = "Carregando a previsão…";
     try { history.replaceState(null, "", location.pathname + (m.prop ? "?lat=" + m.lat.toFixed(4) + "&lon=" + m.lon.toFixed(4) + "&nome=" + encodeURIComponent(m.n) : "?cidade=" + slug(m))); } catch (e) {}
     if (!m.prop) { var rec = (ler("ab_tempo_rec") || []).filter(function (s) { return s !== slug(m); }); rec.unshift(slug(m)); guardar("ab_tempo_rec", rec.slice(0, 4)); }
-    desenharChips(); historicoAbrir(m);
+    desenharChips(); lavRender(); historicoAbrir(m);
     MD = null; $("tpMod").hidden = true;
     var pm = modelos(m).catch(function () { return null; });
     Promise.all([previsao(m), normal(m)]).then(function (r) {
       if (atual !== m) return;
-      dados = r[0]; dados.normal = r[1]; render(); if (HD) histKpis();
+      dados = r[0]; dados.normal = r[1]; render(); if (HD) { histKpis(); lavRender(); }
       pm.then(function (j) { if (atual !== m || !j) return; MD = resumoMod(j, dados.normal); renderMod(); });
       if (!inicial && window.innerWidth < 900) $("tpConteudo").scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function () { $("tpMeta").textContent = "Não foi possível carregar a previsão agora. Tente novamente em instantes."; });
   }
   function baixar(i) {
-    var tit = ["Chuva dia a dia", "Chuva acumulada: previsão x normal", "Temperatura prevista", "Chuva prevista nos polos produtores (15 dias, % do normal)", "", "Chuva prevista por modelo, 7 dias", "Chuva acumulada por modelo, 15 dias", "Chuva por mês em " + HS.ano + " x normal", "Chuva por safra · " + { verao: "verão (out a mar)", safrinha: "safrinha (fev a jun)", trigo: "inverno (mai a out)" }[HS.jan], HS.ext === "geada" ? "Dias com geada por ano (mín. até 2 °C)" : "Dias com máxima de 35 °C ou mais na safra de verão"][i];
+    var tit = ["Chuva dia a dia", "Chuva acumulada: previsão x normal", "Temperatura prevista", "Chuva prevista nos polos produtores (15 dias, % do normal)", "", "Chuva prevista por modelo, 7 dias", "Chuva acumulada por modelo, 15 dias", "Chuva por mês em " + HS.ano + " x normal", "Chuva por safra · " + { verao: "verão (out a mar)", safrinha: "safrinha (fev a jun)", trigo: "inverno (mai a out)" }[HS.jan], HS.ext === "geada" ? "Dias com geada por ano (mín. até 2 °C)" : "Dias com máxima de 35 °C ou mais na safra de verão", "Água na lavoura: chuva menos evapotranspiração", "Chuva nos últimos El Niño fortes"][i];
     if (i >= 5 && i <= 6 && !MD) return;
     if (i >= 7 && !HD) return;
-    var ch = i === 3 ? mapa : i >= 7 ? hch[i - 7] : i >= 5 ? chm[i - 5] : charts[i], opt = FN[i](); opt.animation = false;
+    if (i === 10 && !abCh) return;
+    var ch = i === 3 ? mapa : i === 10 ? abCh : i === 11 ? hch[3] : i >= 7 ? hch[i - 7] : i >= 5 ? chm[i - 5] : charts[i], opt = FN[i](); opt.animation = false;
     opt.title = { text: tit, subtext: (i === 3 ? "Brasil" : rot(atual)) + " · AgroBasis", left: 8, top: 6, textStyle: { fontFamily: "Sora, Geist, sans-serif", fontSize: 15, fontWeight: 700, color: COR.vd }, subtextStyle: { fontSize: 12, color: COR.mt } };
     if (opt.legend) opt.legend = Object.assign({}, opt.legend, { top: 54, left: 8 });
     if (opt.grid) opt.grid = Object.assign({}, opt.grid, { top: 84, bottom: 30 });
@@ -848,9 +985,9 @@
     var a = document.createElement("a"); a.href = url; a.download = "agrobasis-tempo-" + (i === 3 ? "polos" : slug(atual)) + ".png"; document.body.appendChild(a); a.click(); a.remove();
   }
   var mapa, rank;
-  Promise.all([carregarLib(), json("dados/geo/municipios.json"), json("dados/clima/clima.json"), json("dados/conab/br_uf.json"), json("dados/clima/seca.json").catch(function () { return null; })]).then(function (r) {
+  Promise.all([carregarLib(), json("dados/geo/municipios.json"), json("dados/clima/clima.json"), json("dados/conab/br_uf.json")]).then(function (r) {
     MUN = r[1].municipios.map(function (m) { return { n: m[0], uf: m[1], lat: m[2], lon: m[3], k: norm(m[0]) }; });
-    CLIMA = r[2]; echarts.registerMap("BR", r[3]); secaBrasil(r[4]);
+    CLIMA = r[2]; echarts.registerMap("BR", r[3]);
     ligarBusca();
     mapa = echarts.init($("tpG3")); mapa.setOption(g3());
     mapa.on("click", function (p) { if (p.data) abrir(porNome(p.data.name, p.data.uf)); });
@@ -863,7 +1000,7 @@
     var ql = location.search.match(/[?&]lat=(-?[0-9.]+)&lon=(-?[0-9.]+)(?:&nome=([^&]*))?/), props = ler("ab_tempo_props") || [];
     var m = ql ? ponto(+ql[1], +ql[2], ql[3] ? decodeURIComponent(ql[3]) : "Ponto marcado") : (q && porSlug(q)) || (!q && props[0] && ponto(props[0].lat, props[0].lon, props[0].n)) || (rec[0] && porSlug(rec[0])) || porNome("Sorriso", "MT");
     abrir(m, true);
-    var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(function () { charts.forEach(function (c) { c.resize(); }); mapa.resize(); rank.resize(); if (MD) renderMod(); if (HD) histRender(); }, 150); });
+    var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(function () { charts.forEach(function (c) { c.resize(); }); mapa.resize(); rank.resize(); if (MD) renderMod(); if (HD) histRender(); if (abCh) abCh.resize(); }, 150); });
   }).catch(function (e) {
     if (window.console) console.error("AgroBasis Tempo:", e);
     $("tpMeta").textContent = "Não foi possível carregar a página agora. Tente novamente em instantes.";

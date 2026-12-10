@@ -4,7 +4,25 @@ from pathlib import Path
 cot = Path("cot-template.html").read_text().split("\n")
 ini = next(i for i, l in enumerate(cot) if l.startswith("<link"))
 fim = next(i for i, l in enumerate(cot) if l.startswith("</style>"))
-extra = """.tp-pin{background:#fff;color:var(--vd)}.tp-pin:hover{background:#F3F7EF}
+extra = """.tp-lavrow{margin-top:2px}
+.lv-form{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.lv-form select,.lv-form input{flex:1 1 130px;border:1.5px solid var(--ln);border-radius:10px;padding:10px 10px;font:500 14px Geist,sans-serif;color:var(--tx);background:#fff;min-width:0}
+.lv-form .tp-gps{flex:1 1 120px;min-height:44px;justify-content:center}
+.lv-fase{display:flex;flex-direction:column;gap:2px;margin:4px 0 12px}.lv-fase b{font:700 24px Sora,sans-serif;color:var(--vd)}.lv-fase span{font-size:13px;color:var(--mt)}
+.lv-bar{position:relative;display:flex;height:30px;border-radius:8px;overflow:hidden;background:#EEF2EE;margin:0 0 14px}
+.lv-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;color:var(--mt);border-right:1px solid #fff;overflow:hidden;white-space:nowrap;background:#E6EDE5}
+.lv-bar i.ok{background:#CFE3C2;color:#2c4a20}.lv-bar i.at{background:var(--vc);color:#fff;font-weight:600}
+.lv-bar b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--tx);border-radius:2px}
+.lv-al{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lv-al li{font-size:13.5px;line-height:1.45;padding:9px 12px;border-radius:10px;border-left:4px solid;background:#F8FAF8}
+.lv-al li b{display:block;font-size:13.5px}
+.lv-al li.r{border-color:#C0502E;background:#FBF1EC}.lv-al li.a{border-color:#D49A2A;background:#FBF6EA}.lv-al li.ok{border-color:var(--vc)}
+.tp-hmd{padding-top:12px!important;padding-bottom:12px!important}
+.tp-hmd summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.tp-hmd summary::-webkit-details-marker{display:none}
+.tp-hmd summary h3{margin:0}.tp-hmv{font:600 13px Geist,sans-serif;color:var(--vd);white-space:nowrap}
+.tp-hmd[open] .tp-hmv{visibility:hidden}.tp-hmd[open] summary{margin-bottom:10px}
+.tp-pin{background:#fff;color:var(--vd)}.tp-pin:hover{background:#F3F7EF}
 .tp-prop{margin:0 0 16px}.tp-x{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:6px 12px;font:500 13px Geist,sans-serif;color:var(--mt);cursor:pointer}
 .tp-pmap{height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:#e9eee9}
 .tp-pform{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
@@ -99,7 +117,9 @@ extra = """.tp-pin{background:#fff;color:var(--vd)}.tp-pin:hover{background:#F3F
 css = "\n".join(cot[ini:fim]) + "\n" + extra + "\n</style>"
 cab = ("<!-- AgroBasis · Previsão do tempo por município · página /clima/\n"
        "     Previsão no navegador via Open-Meteo (CC BY 4.0). Municípios: dados/geo/municipios.json. Polos: dados/clima/clima.json. -->\n")
-faq = [("Como vejo o clima da minha propriedade, e não da cidade?", "Toque em Marcar minha propriedade e marque a lavoura no mapa de satélite, ou cole as coordenadas copiadas do Google Maps. A previsão, o histórico de chuva, a geada e a janela de pulverização passam a ser calculados para aquele ponto. Ele fica salvo só no seu aparelho, e você pode guardar até 4 áreas."),
+faq = [("Como o painel estima a fase da minha lavoura?", "Pela soma térmica, os graus-dia acumulados desde o plantio, com as temperaturas do ponto escolhido: as já observadas, as da previsão de 16 dias e, depois disso, as do clima normal. Cada cultura tem uma temperatura base e uma soma de graus-dia para cada fase, ajustada pelo ciclo precoce, médio ou tardio. É uma estimativa: a cultivar, o manejo e o fotoperíodo mudam o ciclo, então confira sempre a lavoura no campo. Os alertas cruzam a fase prevista com a previsão de geada, calor acima de 35 °C, chuva abaixo da metade do normal e chuva na colheita."),
+       ("O que é a água na lavoura?", "É o saldo entre a chuva e a evapotranspiração de referência (FAO), a água que o solo e as plantas perdem para a atmosfera, acumulado desde o plantio ou, sem lavoura informada, desde 1º de outubro. Saldo negativo e caindo indica déficit hídrico. A linha marrom mostra o mesmo saldo num ano normal, para comparar."),
+       ("Como vejo o clima da minha propriedade, e não da cidade?", "Toque em Marcar minha propriedade e marque a lavoura no mapa de satélite, ou cole as coordenadas copiadas do Google Maps. A previsão, o histórico de chuva, a geada e a janela de pulverização passam a ser calculados para aquele ponto. Ele fica salvo só no seu aparelho, e você pode guardar até 4 áreas."),
        ("De onde vem o histórico do clima e quão preciso ele é?", "Da reanálise ERA5, do programa Copernicus da União Europeia, que reconstrói o clima do mundo inteiro dia a dia desde 1940 com observações de satélite, estações e modelos. A página usa os dados desde 1991. A grade tem cerca de 10 a 25 km, então o número representa a região do ponto e não um pluviômetro na lavoura, e tende a suavizar chuvas muito fortes e geadas localizadas."),
        ("De onde vem a previsão do tempo desta página?", "Da plataforma Open-Meteo, que combina os principais modelos meteorológicos do mundo, como o europeu ECMWF e o americano GFS, e escolhe a melhor combinação para cada ponto. A previsão é calculada para a coordenada da sede de cada município ou, se você marcar a sua propriedade, para o ponto exato da lavoura, com dados publicados sob a licença CC BY 4.0."),
        ("O que é o normal de chuva usado na comparação?", "É a média de chuva de cada dia do ano entre 1991 e 2020, no mesmo ponto do município, calculada com a reanálise ERA5 do Copernicus. Para não comparar a previsão com um único dia histórico, a página usa a média móvel de 15 dias em torno de cada data. Assim dá para saber se a previsão está acima ou abaixo do que costuma chover na época."),
