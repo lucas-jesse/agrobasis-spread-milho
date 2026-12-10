@@ -274,16 +274,16 @@
         <div class="abc-card">
           <div class="abc-ch"><h3>Chuva por mês <small>mm, ano escolhido x normal</small></h3><div class="abc-tools"><select class="tp-sel" id="hAno" aria-label="Escolher o ano"></select><button class="abc-dl" data-dl="7" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
           <div class="abc-chart tp-sm" id="tpG7"></div>
-          <p class="abc-nota">Faixa: 8 em cada 10 anos ficaram dentro dela (1991 a 2020).</p>
+          <p class="abc-nota">Faixa usual (tracejado): 8 em cada 10 anos de 1991 a 2020 ficaram entre as duas linhas.</p>
         </div>
         <div class="abc-card">
-          <div class="abc-ch"><h3>Chuva por safra <small>mm no período</small></h3><div class="abc-tools"><div class="abc-seg" id="hJan"><button data-j="verao" aria-pressed="true">Verão (out a mar)</button><button data-j="safrinha">Safrinha (fev a jun)</button><button data-j="trigo">Inverno (mai a out)</button></div><button class="abc-dl" data-dl="8" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+          <div class="abc-ch"><h3>Chuva por safra <small>mm no período</small></h3><div class="abc-tools"><div class="abc-seg" id="hJan"><button data-j="verao" aria-pressed="true">Verão</button><button data-j="safrinha">Safrinha</button><button data-j="trigo">Inverno</button></div><button class="abc-dl" data-dl="8" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
           <div class="abc-chart tp-sm" id="tpG8"></div>
-          <p class="abc-nota">Verde: acima da média de 1991 a 2020; marrom: abaixo. A última barra é a safra em andamento.</p>
+          <p class="abc-nota">Verão: out a mar · Safrinha: fev a jun · Inverno: mai a out. Verde: acima da média de 1991 a 2020; marrom: abaixo; cinza: safra em andamento.</p>
         </div>
       </div>
       <div class="abc-card">
-        <div class="abc-ch"><h3>Geada e calor <small>dias por ano</small></h3><div class="abc-tools"><div class="abc-seg" id="hExt"><button data-e="geada" aria-pressed="true">Geada (mín. até 2 °C)</button><button data-e="calor">Calor na safra de verão (máx. 35 °C ou mais)</button></div><button class="abc-dl" data-dl="9" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+        <div class="abc-ch"><h3>Geada e calor <small id="hExtS">dias por ano com mínima até 2 °C</small></h3><div class="abc-tools"><div class="abc-seg" id="hExt"><button data-e="geada" aria-pressed="true">Geada</button><button data-e="calor">Calor na safra de verão</button></div><button class="abc-dl" data-dl="9" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
         <div class="abc-chart tp-sm" id="tpG9"></div>
       </div>
       <div class="abc-card">
@@ -910,14 +910,14 @@
   function h7() {
     var N = normMes(), a = HS.ano, v = HD.ch[a] || [];
     return Object.assign({}, base, {
-      graphic: [marca()], legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 }, data: [String(a), "Normal 1991 a 2020"] },
+      graphic: [marca()], legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 }, data: [String(a), "Normal 1991 a 2020", "Faixa usual"] },
       grid: { left: 6, right: 8, top: 34, bottom: 6, containLabel: true },
       xAxis: { type: "category", data: MESC, axisLabel: { color: COR.mt, fontSize: 11.5 }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false } },
       yAxis: eixoY(),
       tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var i = ps[0].dataIndex, x = v[i]; return "<b>" + MESC[i] + "/" + a + "</b>" + tl(bola(COR.az), String(a), x == null ? "-" : br(x, 0) + " mm") + tl(bola(COR.mr), "Normal", br(N[i].m, 0) + " mm") + (x != null ? tl("", "Diferença", (x >= N[i].m ? "+" : "") + br(x - N[i].m, 0) + " mm (" + br(x / N[i].m * 100, 0) + "%)") : "") + tl("", "Faixa usual", br(N[i].p10, 0) + " a " + br(N[i].p90, 0) + " mm"); } }),
       series: [
-        { name: "b0", type: "line", stack: "fx", data: N.map(function (n) { return n.p10; }), symbol: "none", lineStyle: { opacity: 0 }, silent: true, tooltip: { show: false } },
-        { name: "Faixa", type: "line", stack: "fx", data: N.map(function (n) { return n.p90 - n.p10; }), symbol: "none", lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(161,113,73,.13)" }, silent: true },
+        { name: "Faixa usual", type: "line", data: N.map(function (n) { return Math.round(n.p90); }), symbol: "none", lineStyle: { color: "#C9B49F", width: 1.2, type: [4, 4] }, itemStyle: { color: "#C9B49F" }, z: 1 },
+        { name: "Faixa usual ", type: "line", data: N.map(function (n) { return Math.round(n.p10); }), symbol: "none", lineStyle: { color: "#C9B49F", width: 1.2, type: [4, 4] }, itemStyle: { color: "#C9B49F" }, z: 1 },
         { name: String(a), type: "bar", data: v.map(function (x, i) { return x == null ? null : { value: x, itemStyle: { color: x >= N[i].m ? COR.az : COR.azc, borderRadius: [3, 3, 0, 0] } }; }), barWidth: "56%", itemStyle: { color: COR.az } },
         { name: "Normal 1991 a 2020", type: "line", data: N.map(function (n) { return Math.round(n.m); }), symbol: "circle", symbolSize: 5, lineStyle: { color: COR.mr, width: 2.2 }, itemStyle: { color: COR.mr } }
       ]
@@ -987,7 +987,7 @@
   function ligarHist() {
     $("hAno").addEventListener("change", function () { HS.ano = +this.value; hch[0].setOption(h7(), true); });
     [["hJan", "j", "jan", 1, h8], ["hExt", "e", "ext", 2, h9]].forEach(function (g) {
-      $(g[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); HS[g[2]] = b.dataset[g[1]]; if (HD) hch[g[3]].setOption(g[4](), true); });
+      $(g[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); HS[g[2]] = b.dataset[g[1]]; if (g[2] === "ext") $("hExtS").textContent = HS.ext === "geada" ? "dias por ano com mínima até 2 °C" : "dias com máxima de 35 °C ou mais, de outubro a março"; if (HD) hch[g[3]].setOption(g[4](), true); });
     });
   }
 
