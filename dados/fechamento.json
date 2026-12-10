@@ -1,15 +1,15 @@
 {
  "data": "2026-12-10",
- "gerado_em_brt": "2026-12-10 06:04",
+ "gerado_em_brt": "2026-12-10 06:06",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
    "compl": "jan/27",
-   "preco": 1271.25,
+   "preco": 1271.75,
    "anterior": 1269.5,
    "formato": "usbu",
-   "var_pct": 0.1378,
+   "var_pct": 0.1772,
    "chave": "soja"
   },
   {
@@ -42,10 +42,10 @@
   {
    "nome": "Óleo de soja",
    "compl": "jan/27",
-   "preco": 57.96,
+   "preco": 57.97,
    "anterior": 57.78,
    "formato": "uslb",
-   "var_pct": 0.3115,
+   "var_pct": 0.3288,
    "chave": "oleo"
   }
  ],
@@ -82,19 +82,19 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 104.911,
+   "preco": 104.899,
    "anterior": 104.583,
    "formato": "pts2",
-   "var_pct": 0.3136,
+   "var_pct": 0.3022,
    "chave": "dxy"
   },
   {
    "nome": "Petróleo Brent",
    "compl": "US$/barril",
-   "preco": 89.52,
+   "preco": 89.67,
    "anterior": 89.7,
    "formato": "usd",
-   "var_pct": -0.2007,
+   "var_pct": -0.0334,
    "chave": "brent"
   }
  ]
