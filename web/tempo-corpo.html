@@ -18,7 +18,7 @@
     <button type="button" class="tp-gps tp-pin" id="tpProp" title="Marcar a minha propriedade no mapa" aria-label="Marcar a minha propriedade no mapa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Marcar minha propriedade</span></button>
   </div>
   <div class="abc-card tp-prop" id="tpPropBox" hidden>
-    <div class="abc-ch"><h3>Marque a sua propriedade <small>toque no mapa ou arraste o marcador até a lavoura</small></h3><span role="button" tabindex="0" class="tp-x" id="tpPropX">Fechar</span></div>
+    <div class="abc-ch"><h3>Marque a sua propriedade <small>toque no mapa ou arraste o marcador até a lavoura</small></h3><span tabindex="0" class="tp-x" id="tpPropX">Fechar</span></div>
     <div class="tp-pmap" id="tpPMap"></div>
     <div class="tp-pform">
       <input type="text" id="tpPNome" maxlength="40" placeholder="Nome da área, ex.: Lavoura da sede" aria-label="Nome da área">
@@ -41,7 +41,7 @@
 
     <div class="abc-row tp-lavrow">
       <div class="abc-card tp-lav" id="tpLav">
-        <div class="abc-ch"><h3>Sua lavoura <small id="lvS">fase estimada e alertas para os próximos 16 dias</small></h3><span role="button" tabindex="0" class="tp-x" id="lvEd" hidden>Editar</span></div>
+        <div class="abc-ch"><h3>Sua lavoura <small id="lvS">fase estimada e alertas para os próximos 16 dias</small></h3><span tabindex="0" class="tp-x" id="lvEd" hidden>Editar</span></div>
         <div class="lv-form" id="lvForm">
           <select id="lvC" aria-label="Cultura"><option value="soja">Soja</option><option value="milho">Milho verão</option><option value="safrinha">Milho safrinha</option><option value="trigo">Trigo</option></select>
           <input type="date" id="lvD" aria-label="Data de plantio">
@@ -882,12 +882,12 @@
     $("lvN").hidden = true;
     if (!HD || !dados) { $("lvFase").textContent = "Calculando…"; return; }
     var F = fases(cfg), C = F.C, hj = hoje(), k = faseEm(F, hj), nf = C.f.length, dap = Math.round((Date.parse(hj) - Date.parse(cfg.d)) / 864e5);
-    var colh = F.ini[nf] ? addD(F.ini[nf], cfg.c === "trigo" ? 10 : 15) : null;
+    var colh = F.ini[nf] || null;
     $("lvS").textContent = C.nome + " plantada em " + dlab(cfg.d) + " · ciclo " + { precoce: "precoce", medio: "médio", tardio: "tardio" }[cfg.k];
     $("lvFase").textContent = dap < 0 ? "Plantio em " + dlab(cfg.d) : k >= nf ? "Pronta para colher" : C.f[k][0];
     $("lvInfo").textContent = (dap >= 0 ? dap + " dias após o plantio · " : "") + (colh ? (colh <= hj ? "colheita já na janela" : "colheita estimada a partir de " + dlab(colh)) : "colheita fora do horizonte");
     var tot = Date.parse(F.ini[nf] || addD(cfg.d, 150)) - Date.parse(cfg.d), pos = Math.max(0, Math.min(1, (Date.parse(hj) - Date.parse(cfg.d)) / tot));
-    $("lvBar").innerHTML = C.f.map(function (f, i) { var a = F.ini[i], b = F.ini[i + 1] || F.ini[i]; var w = a && b ? (Date.parse(b) - Date.parse(a)) / tot * 100 : 0; return '<i class="' + (i < k ? "ok" : i === k ? "at" : "") + '" style="width:' + w.toFixed(1) + '%" title="' + f[0] + (a ? " a partir de " + dlab(a) : "") + '"><span>' + f[0].split(" ")[0] + "</span></i>"; }).join("") + '<b style="left:' + (pos * 100).toFixed(1) + '%"></b>';
+    $("lvBar").innerHTML = C.f.map(function (f, i) { var a = F.ini[i], b = F.ini[i + 1] || F.ini[i]; var w = a && b ? (Date.parse(b) - Date.parse(a)) / tot * 100 : 0; var CUR = { "Emergência": "Emerg.", "Vegetativo": "Vegetativo", "Perfilhamento": "Perfilh.", "Alongamento": "Along.", "Floração": "Floração", "Pendoamento e floração": "Floração", "Espigamento e floração": "Espigam.", "Enchimento de grãos": "Enchimento", "Maturação": "Maturação" }; return '<i class="' + (i < k ? "ok" : i === k ? "at" : "") + '" style="width:' + w.toFixed(1) + '%" title="' + f[0] + (a ? " a partir de " + dlab(a) : "") + '"><span>' + (w >= 7 ? CUR[f[0]] || f[0] : "") + "</span></i>"; }).join("") + '<b style="left:' + (pos * 100).toFixed(1) + '%"></b>';
     // alertas nos próximos 16 dias
     var S = serieDia(), prox = Object.keys(S).filter(function (t) { return S[t].f; }).sort().slice(0, 16), al = [];
     var em = function (lista, t) { return lista.indexOf(faseEm(F, t)) >= 0 && faseEm(F, t) < nf; };

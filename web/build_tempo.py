@@ -5,6 +5,8 @@ cot = Path("cot-template.html").read_text().split("\n")
 ini = next(i for i, l in enumerate(cot) if l.startswith("<link"))
 fim = next(i for i, l in enumerate(cot) if l.startswith("</style>"))
 extra = """.tp-lavrow{margin-top:2px}
+.lv-form[hidden],#lvOut[hidden],.tp-x[hidden],#lvN[hidden]{display:none!important}
+.tp-x::before,.tp-x::after{content:none!important;display:none!important}
 .lv-form{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .lv-form select,.lv-form input{flex:1 1 130px;border:1.5px solid var(--ln);border-radius:10px;padding:10px 10px;font:500 14px Geist,sans-serif;color:var(--tx);background:#fff;min-width:0}
 .lv-form .tp-gps{flex:1 1 120px;min-height:44px;justify-content:center}
