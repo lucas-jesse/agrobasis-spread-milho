@@ -1,0 +1,398 @@
+<!--
+============================================================
+AGROBASIS · ANÁLISE: RELATÓRIO USDA (WASDE) DE DEZEMBRO DE 2026
+============================================================
+URL: /analises/usda-dezembro-2026-wasde-milho-soja-trigo/
+
+CONFIGURAÇÃO NO PLUGIN DE SEO:
+  Title (SEO): USDA dezembro 2026: EUA exportam menos milho e estoque sobe | AgroBasis
+  Meta description: WASDE de dezembro/2026: USDA corta 100 milhões de bushels da exportação de milho dos EUA e eleva o estoque. Soja neutra, trigo com mais oferta. Os impactos no Brasil.
+  Slug: usda-dezembro-2026-wasde-milho-soja-trigo
+  Frase-chave de foco: relatório USDA dezembro 2026
+
+NOTA DE DADOS (conferidos em 10/12/2026):
+  Balanços por país: USDA PSD de dezembro e novembro de 2026 (dados/usda/*.json, os mesmos dos dashboards).
+  Estoque sobre uso EUA = estoque final / (consumo doméstico + exportação). Mundo sem China = (estoque mundo - China) / (consumo mundo - China).
+  Exportadores de milho = EUA, Brasil, Argentina e Ucrânia.
+  Exportação de milho 3,175 bi bu, estoque 1,858 bi bu, preço médio US$ 4,60 e 12,10: USDA via RFD-TV, Farm Progress, TipRanks.
+  Expectativas: pesquisa Dow Jones (DTN, 08/12/2026). Conversões: milho 1 bu = 25,4012 kg; soja 27,2155 kg; trigo 27,2155 kg.
+============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest" defer></script>
+
+<style>
+  .abp-article {
+    font-family:'Geist', Arial, sans-serif;
+    color:#222222;
+    padding:36px 0 56px 0;
+    box-sizing:border-box;
+    background:#ffffff;
+  }
+  .abp-narrow { max-width:800px; margin:0 auto; padding:0 20px; box-sizing:border-box; }
+
+  .abp-breadcrumb { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#7a7a7a; margin-bottom:16px; }
+  .abp-breadcrumb a { color:#1E4812; text-decoration:none; font-weight:600; }
+  .abp-breadcrumb a:hover { text-decoration:underline; }
+
+  .abp-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Sora', Arial, sans-serif;
+    background:#EEF4E7; color:#1E4812; border:1px solid #d7e6c9;
+    border-radius:999px; padding:6px 14px 6px 10px;
+    font-size:12px; font-weight:700; letter-spacing:.2px;
+    margin-bottom:18px;
+  }
+  .abp-badge svg { width:13px; height:13px; stroke-width:2.2; }
+
+  .abp-h1 { font-size:35px; line-height:1.22; color:#222222; font-weight:800; margin:0 0 14px 0; }
+  .abp-lead { font-size:17px; line-height:1.7; color:#4a4a4a; margin:0 0 8px 0; }
+  .abp-meta { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#9a9a9a; margin:14px 0 30px 0; padding-bottom:20px; border-bottom:1px solid #eef1ed; }
+
+  .abp-h2 {
+    font-size:24px; color:#222222; font-weight:800;
+    margin:44px 0 14px 0; padding-left:12px; border-left:4px solid #1E4812;
+  }
+  .abp-h3 { font-size:17px; color:#222222; font-weight:700; margin:26px 0 10px 0; }
+  .abp-p { font-size:15.5px; line-height:1.8; color:#333333; margin:0 0 16px 0; }
+  .abp-p b { color:#1E4812; font-weight:700; }
+  .abp-list { margin:0 0 18px 0; padding-left:22px; }
+  .abp-list li { font-size:15.5px; line-height:1.8; color:#333333; margin-bottom:8px; }
+  .abp-list b { color:#222222; }
+
+  .abp-pullquote {
+    background:#fafbf9; border-left:3px solid #A17149; border-radius:0 14px 14px 0;
+    padding:18px 22px; margin:24px 0; font-family:'Sora', Arial, sans-serif;
+    font-size:16px; line-height:1.6; color:#3f3f3f; font-style:italic;
+  }
+
+  .abp-note {
+    background:#fdf8f4; border:1px solid #ecdccb; border-radius:14px;
+    padding:18px 20px; font-size:14px; line-height:1.65; color:#5b4636; margin:20px 0;
+  }
+  .abp-note b { color:#8a5a34; }
+
+  .abp-table {
+    width:100%; border-collapse:separate; border-spacing:0;
+    margin:14px 0 20px 0; font-size:14px;
+    border:1px solid #e5e7eb; border-radius:14px; overflow:hidden;
+  }
+  .abp-table th, .abp-table td {
+    padding:11px 14px; text-align:left; border-bottom:1px solid #eef1ed;
+  }
+  .abp-table tr:last-child td { border-bottom:none; }
+  .abp-table th {
+    background:#1E4812; color:#ffffff; font-weight:700;
+    font-family:'Sora', Arial, sans-serif; font-size:11.5px;
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .abp-table td { color:#3f3f3f; }
+  .abp-table tr:nth-child(even) td { background:#fafbf9; }
+
+  .abp-formula-box {
+    background:#fafbf9; border:1px solid #e5e7eb; border-left:3px solid #A17149;
+    border-radius:12px; padding:18px 20px; margin:18px 0 22px 0;
+  }
+  .abp-formula-code {
+    font-family:"Courier New", monospace; font-size:14.5px; color:#1E4812;
+    background:#EEF4E7; border-radius:8px; padding:12px 16px; display:block; margin-bottom:4px;
+    text-align:center; font-weight:600;
+  }
+
+  .abp-chart-card {
+    background:#ffffff; border:1px solid #e5e7eb; border-radius:18px;
+    padding:22px; margin:22px 0; box-shadow:0 8px 24px rgba(30,72,18,0.05);
+  }
+  .abp-chart-title { font-family:'Geist', Arial, sans-serif; font-size:15px; font-weight:700; color:#222222; margin-bottom:2px; }
+  .abp-chart-sub { font-family:'Sora', Arial, sans-serif; font-size:12px; color:#8a8a8a; margin-bottom:14px; }
+  .abp-chart-caption { font-family:'Sora', Arial, sans-serif; font-size:11px; color:#9a9a9a; text-align:right; margin-top:8px; }
+  .abp-legend { display:flex; gap:18px; flex-wrap:wrap; font-family:'Sora', Arial, sans-serif; font-size:12px; color:#5b5b5b; margin-bottom:10px; }
+  .abp-legend-item { display:flex; align-items:center; gap:6px; }
+  .abp-legend-dot { width:14px; height:3px; border-radius:2px; display:inline-block; }
+
+  .abp-toc {
+    background:#fafbf9; border:1px solid #e5e7eb; border-radius:14px;
+    padding:18px 22px; margin:24px 0 8px 0;
+  }
+  .abp-toc-title { font-family:'Sora', Arial, sans-serif; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#7a7a7a; margin-bottom:10px; }
+  .abp-toc ol { margin:0; padding-left:20px; }
+  .abp-toc li { font-size:14px; line-height:1.9; }
+  .abp-toc a { color:#1E4812; text-decoration:none; font-weight:600; }
+  .abp-toc a:hover { text-decoration:underline; }
+
+  .abp-cta-box {
+    background:#1E4812; border-radius:20px; padding:32px 28px; margin:36px 0;
+    text-align:center;
+  }
+  .abp-cta-box h3 { color:#ffffff; font-size:20px; font-weight:800; margin:0 0 8px 0; }
+  .abp-cta-box p { color:#d7e6c9; font-size:14.5px; line-height:1.6; margin:0 0 20px 0; max-width:480px; margin-left:auto; margin-right:auto; }
+  .abp-cta-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#ffffff; color:#1E4812 !important; font-family:'Geist', Arial, sans-serif;
+    font-size:14.5px; font-weight:700; padding:13px 24px; border-radius:10px;
+    text-decoration:none !important; transition:background .15s ease;
+  }
+  .abp-cta-btn:hover { background:#EEF4E7; }
+  .abp-cta-btn svg { width:16px; height:16px; stroke-width:2.2; }
+
+  .abp-faq-item {
+    background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;
+    margin-bottom:10px; overflow:hidden;
+  }
+  .abp-faq-item summary {
+    list-style:none; cursor:pointer; padding:16px 18px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-size:15px; font-weight:700; color:#222222;
+  }
+  .abp-faq-item summary::-webkit-details-marker { display:none; }
+  .abp-faq-item summary svg { width:16px; height:16px; color:#A17149; stroke-width:2.2; flex-shrink:0; transition:transform .2s ease; }
+  .abp-faq-item[open] summary svg { transform:rotate(180deg); }
+  .abp-faq-a { padding:0 18px 16px 18px; font-size:14px; line-height:1.65; color:#5b5b5b; margin:0; }
+
+  .abp-sources {
+    background:#fafbf9; border:1px solid #eef1ed; border-radius:14px;
+    padding:16px 20px; margin:30px 0; font-family:'Sora', Arial, sans-serif;
+    font-size:12.5px; line-height:1.8; color:#7a7a7a;
+  }
+  .abp-sources b { color:#5b5b5b; }
+
+  .abp-disclaimer {
+    margin-top:30px; padding-top:14px; border-top:1px solid #f0f0f0;
+    font-family:'Sora', Arial, sans-serif;
+    font-size:11px; color:#a3a3a3; text-align:center; line-height:1.6;
+  }
+
+  .abp-author-box {
+    display:flex; align-items:center; gap:12px; margin:30px 0;
+    background:#fafbf9; border:1px solid #eef1ed; border-radius:14px; padding:16px 18px;
+  }
+  .abp-author-icon { width:38px; height:38px; border-radius:50%; background:#EEF4E7; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .abp-author-icon svg { width:19px; height:19px; color:#1E4812; }
+  .abp-author-text { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#7a7a7a; line-height:1.5; }
+  .abp-author-text b { color:#222222; }
+
+  @media (max-width:768px) {
+    .abp-h1 { font-size:25px; }
+    .abp-lead { font-size:15px; }
+    .abp-h2 { font-size:20px; }
+    .abp-narrow { padding:0 14px; }
+    .abp-chart-card { padding:14px; }
+    .abp-cta-box { padding:24px 18px; }
+    .abp-table { font-size:12.5px; }
+    .abp-table th, .abp-table td { padding:8px 10px; }
+  }
+</style>
+
+
+<div class="abp-article">
+<div class="abp-narrow">
+
+  <div class="abp-breadcrumb">
+    <a href="/">Início</a> &nbsp;›&nbsp;
+    <a href="/analises/">Análises</a> &nbsp;›&nbsp;
+    USDA de dezembro de 2026
+  </div>
+
+  <div class="abp-badge"><i data-lucide="bar-chart-3"></i> WASDE · Milho, Soja e Trigo</div>
+  <h1 class="abp-h1">Relatório USDA de dezembro de 2026: EUA exportam menos milho, mas o mundo segue apertado</h1>
+  <p class="abp-lead">O USDA cortou a exportação de milho dos Estados Unidos e elevou o estoque americano acima do que o mercado esperava. No mundo, a produção de milho também caiu e o estoque global ficou abaixo das estimativas. Soja sem surpresas, trigo com mais oferta. Veja os números, os gráficos e o que muda para o Brasil.</p>
+  <div class="abp-meta">Por Lucas Jesse · Publicado em 10 de dezembro de 2026 · Leitura de 9 min</div>
+
+  <div class="abp-toc">
+    <div class="abp-toc-title">Neste artigo</div>
+    <ol>
+      <li><a href="#resumo">O relatório em 7 números</a></li>
+      <li><a href="#milho-eua">Milho nos EUA: exportação menor, estoque maior</a></li>
+      <li><a href="#milho-mundo">Milho no mundo: produção cai e o balanço segue justo</a></li>
+      <li><a href="#soja">Soja: um relatório neutro</a></li>
+      <li><a href="#trigo">Trigo: mais oferta no mundo, menos no Brasil</a></li>
+      <li><a href="#reacao">A reação de Chicago</a></li>
+      <li><a href="#brasil">O que muda para o Brasil</a></li>
+      <li><a href="#faq">Perguntas frequentes</a></li>
+    </ol>
+  </div>
+
+  <h2 class="abp-h2" id="resumo">O relatório em 7 números</h2>
+  <p class="abp-p">O USDA publicou nesta quinta-feira, 10 de dezembro de 2026, às 14h de Brasília, o relatório mensal de oferta e demanda (WASDE). Dezembro costuma ser um relatório de demanda: a produção americana fica como estava em novembro e as revisões aparecem na exportação, no consumo e nos números dos outros países. Foi o que aconteceu.</p>
+  <table class="abp-table">
+    <thead><tr><th>Safra 2026/27 (mi t)</th><th>Novembro</th><th>Dezembro</th><th>Mercado esperava</th></tr></thead>
+    <tbody>
+      <tr><td>Milho EUA: exportação</td><td>83,2</td><td><b>80,6</b></td><td>corte menor</td></tr>
+      <tr><td>Milho EUA: estoque final</td><td>44,7</td><td><b>47,2</b></td><td>45,3</td></tr>
+      <tr><td>Milho mundo: estoque final</td><td>281,9</td><td><b>281,4</b></td><td>282,4</td></tr>
+      <tr><td>Soja EUA: estoque final</td><td>8,16</td><td><b>8,17</b></td><td>8,11</td></tr>
+      <tr><td>Soja mundo: estoque final</td><td>123,5</td><td><b>124,1</b></td><td>123,7</td></tr>
+      <tr><td>Trigo EUA: estoque final</td><td>20,2</td><td><b>20,4</b></td><td>20,3</td></tr>
+      <tr><td>Trigo mundo: estoque final</td><td>280,8</td><td><b>282,9</b></td><td>281,5</td></tr>
+    </tbody>
+  </table>
+  <p class="abp-p">A leitura geral: <b>baixista para o milho americano</b>, neutra para a soja e levemente baixista para o trigo no mundo. O detalhe que muda a interpretação está no milho: os EUA vão vender menos, mas o mundo também vai produzir menos, e o estoque global ficou abaixo do esperado.</p>
+
+  <h2 class="abp-h2" id="milho-eua">Milho nos EUA: exportação menor, estoque maior</h2>
+  <p class="abp-p">A principal mudança do relatório foi o corte de <b>100 milhões de bushels</b> na exportação de milho americano, que passou para 3,175 bilhões de bushels, ou <b>80,6 milhões de toneladas</b>. Segundo o USDA, as inspeções de exportação de novembro não acompanharam o ritmo do ano anterior. O mercado esperava um ajuste menor, de cerca de 27 milhões de bushels.</p>
+  <p class="abp-p">É preciso colocar o número em perspectiva. Mesmo com o corte, a exportação projetada é a segunda maior da história, atrás apenas do recorde de 87,1 milhões de toneladas de 2025/26. O que mudou foi o ritmo: depois de um ano excepcional, o milho americano volta a dividir o mercado com Brasil e Argentina.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Milho: exportação dos EUA</div>
+<div class="abp-chart-sub">Milhões de toneladas por safra · 2026/27 com o corte de dezembro</div>
+<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Exportação de milho dos EUA"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0</text><line x1="48" x2="624" y1="227.6" y2="227.6" stroke="#EEF1ED"/><text x="42" y="231.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">20</text><line x1="48" x2="624" y1="175.2" y2="175.2" stroke="#EEF1ED"/><text x="42" y="179.2" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">40</text><line x1="48" x2="624" y1="122.8" y2="122.8" stroke="#EEF1ED"/><text x="42" y="126.8" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">60</text><line x1="48" x2="624" y1="70.4" y2="70.4" stroke="#EEF1ED"/><text x="42" y="74.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">80</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">100</text><rect x="56.9" y="127.2" width="34.6" height="152.8" rx="3" fill="#A9C79A"/><text x="74.2" y="122.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">58,3</text><text x="74.2" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">16/17</text><rect x="109.3" y="117.8" width="34.6" height="162.2" rx="3" fill="#A9C79A"/><text x="126.5" y="112.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">61,9</text><text x="126.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">17/18</text><rect x="161.6" y="142.4" width="34.6" height="137.6" rx="3" fill="#A9C79A"/><text x="178.9" y="137.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">52,5</text><text x="178.9" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">18/19</text><rect x="214.0" y="161.6" width="34.6" height="118.4" rx="3" fill="#A9C79A"/><text x="231.3" y="156.6" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">45,2</text><text x="231.3" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">19/20</text><rect x="266.4" y="97.2" width="34.6" height="182.8" rx="3" fill="#A9C79A"/><text x="283.6" y="92.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">69,8</text><text x="283.6" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">20/21</text><rect x="318.7" y="115.5" width="34.6" height="164.5" rx="3" fill="#A9C79A"/><text x="336.0" y="110.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">62,8</text><text x="336.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">21/22</text><rect x="371.1" y="169.4" width="34.6" height="110.6" rx="3" fill="#A9C79A"/><text x="388.4" y="164.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">42,2</text><text x="388.4" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">22/23</text><rect x="423.4" y="129.9" width="34.6" height="150.1" rx="3" fill="#A9C79A"/><text x="440.7" y="124.9" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">57,3</text><text x="440.7" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">23/24</text><rect x="475.8" y="88.8" width="34.6" height="191.2" rx="3" fill="#A9C79A"/><text x="493.1" y="83.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">73,0</text><text x="493.1" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">24/25</text><rect x="528.2" y="51.8" width="34.6" height="228.2" rx="3" fill="#A9C79A"/><text x="545.5" y="46.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">87,1</text><text x="545.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">25/26</text><rect x="580.5" y="68.7" width="34.6" height="211.3" rx="3" fill="#1E4812"/><text x="597.8" y="63.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">80,6</text><text x="597.8" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">26/27</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <p class="abp-p">Com a produção mantida em 403,7 milhões de toneladas, todo o milho que deixa de ser exportado vai para o estoque. O estoque final subiu de 1,758 para <b>1,858 bilhão de bushels</b> (de 44,7 para 47,2 milhões de toneladas), 73 milhões de bushels acima da média das estimativas e perto do topo do intervalo pesquisado (1,710 a 1,883 bilhão).</p>
+  <p class="abp-p">Na relação estoque sobre uso, o indicador que o mercado precifica, o milho americano passa de 10,8% para <b>11,5%</b>, acima da média dos 5 anos anteriores (10,8%). O relatório de novembro tinha deixado o balanço justo, com o corte de produtividade. O de dezembro devolve parte dessa folga.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Milho nos EUA: estoque final sobre o uso</div>
+<div class="abp-chart-sub">% · estoque final dividido por consumo doméstico mais exportação, safras 2014/15 a 2026/27</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;height:10px;"></span> Safra 2026/27</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#A17149;"></span> Média dos 5 anos anteriores: 10,8%</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Estoque final sobre uso do milho nos EUA"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0%</text><line x1="48" x2="624" y1="236.3" y2="236.3" stroke="#EEF1ED"/><text x="42" y="240.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3%</text><line x1="48" x2="624" y1="192.7" y2="192.7" stroke="#EEF1ED"/><text x="42" y="196.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">6%</text><line x1="48" x2="624" y1="149.0" y2="149.0" stroke="#EEF1ED"/><text x="42" y="153.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">9%</text><line x1="48" x2="624" y1="105.3" y2="105.3" stroke="#EEF1ED"/><text x="42" y="109.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">12%</text><line x1="48" x2="624" y1="61.7" y2="61.7" stroke="#EEF1ED"/><text x="42" y="65.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">15%</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">18%</text><rect x="55.5" y="96.7" width="29.2" height="183.3" rx="3" fill="#A9C79A"/><text x="70.2" y="91.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">12,6</text><text x="70.2" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">14/15</text><rect x="99.8" y="95.0" width="29.2" height="185.0" rx="3" fill="#A9C79A"/><text x="114.5" y="90.0" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">12,7</text><text x="114.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">15/16</text><rect x="144.1" y="52.1" width="29.2" height="227.9" rx="3" fill="#A9C79A"/><text x="158.8" y="47.1" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">15,7</text><text x="158.8" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">16/17</text><rect x="188.5" y="69.5" width="29.2" height="210.5" rx="3" fill="#A9C79A"/><text x="203.1" y="64.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">14,5</text><text x="203.1" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">17/18</text><rect x="232.8" y="51.5" width="29.2" height="228.5" rx="3" fill="#A9C79A"/><text x="247.4" y="46.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">15,7</text><text x="247.4" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">18/19</text><rect x="277.1" y="69.2" width="29.2" height="210.8" rx="3" fill="#A9C79A"/><text x="291.7" y="64.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">14,5</text><text x="291.7" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">19/20</text><rect x="321.4" y="159.2" width="29.2" height="120.8" rx="3" fill="#A9C79A"/><text x="336.0" y="154.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">8,3</text><text x="336.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">20/21</text><rect x="365.7" y="145.5" width="29.2" height="134.5" rx="3" fill="#A9C79A"/><text x="380.3" y="140.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">9,2</text><text x="380.3" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">21/22</text><rect x="410.0" y="135.5" width="29.2" height="144.5" rx="3" fill="#A9C79A"/><text x="424.6" y="130.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">9,9</text><text x="424.6" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">22/23</text><rect x="454.3" y="108.5" width="29.2" height="171.5" rx="3" fill="#A9C79A"/><text x="468.9" y="103.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">11,8</text><text x="468.9" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">23/24</text><rect x="498.6" y="130.7" width="29.2" height="149.3" rx="3" fill="#A9C79A"/><text x="513.2" y="125.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">10,3</text><text x="513.2" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">24/25</text><rect x="542.9" y="94.6" width="29.2" height="185.4" rx="3" fill="#A9C79A"/><text x="557.5" y="89.6" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">12,7</text><text x="557.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">25/26</text><rect x="587.2" y="112.6" width="29.2" height="167.4" rx="3" fill="#1E4812"/><text x="601.8" y="107.6" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">11,5</text><text x="601.8" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">26/27</text><line x1="48" x2="624" y1="123.0" y2="123.0" stroke="#A17149" stroke-dasharray="6 5" stroke-width="1.6"/></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <p class="abp-p">O USDA manteve o preço médio projetado ao produtor americano em <b>US$ 4,60 por bushel</b> no milho e US$ 12,10 na soja.</p>
+
+  <div class="abp-cta-box">
+<h3>Oferta e demanda de milho de todos os países</h3>
+<p>Produção, consumo, exportação e estoques, atualizados automaticamente a cada relatório do USDA.</p>
+<a href="/dashboards/usda-milho/" class="abp-cta-btn">Acessar o dashboard <i data-lucide="arrow-right"></i></a>
+</div>
+
+  <h2 class="abp-h2" id="milho-mundo">Milho no mundo: produção cai e o balanço segue justo</h2>
+  <p class="abp-p">Fora dos EUA, o relatório foi na direção oposta. O USDA cortou a produção mundial de milho em <b>9,5 milhões de toneladas</b>, para 1.282,1 milhões. O maior corte veio da Índia, seguida por Etiópia, Ucrânia e União Europeia.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Milho: revisão da produção 2026/27 por país</div>
+<div class="abp-chart-sub">Milhões de toneladas · diferença entre o relatório de dezembro e o de novembro</div>
+<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Revisão da produção de milho por país"><line x1="440" x2="440" y1="6" y2="306" stroke="#cfd6cf"/><rect x="212.7" y="8.0" width="227.3" height="31.0" rx="4" fill="#A17149"/><text x="204.7" y="28.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−4,0</text><text x="450" y="28.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">Índia</text><rect x="326.4" y="58.0" width="113.6" height="31.0" rx="4" fill="#A17149"/><text x="318.4" y="78.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−2,0</text><text x="450" y="78.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">Etiópia</text><rect x="377.5" y="108.0" width="62.5" height="31.0" rx="4" fill="#A17149"/><text x="369.5" y="128.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−1,1</text><text x="450" y="128.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">Ucrânia</text><rect x="383.2" y="158.0" width="56.8" height="31.0" rx="4" fill="#A17149"/><text x="375.2" y="178.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−1,0</text><text x="450" y="178.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">União Europeia</text><rect x="417.3" y="208.0" width="22.7" height="31.0" rx="4" fill="#A17149"/><text x="409.3" y="228.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−0,4</text><text x="450" y="228.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">Nigéria</text><rect x="423.0" y="258.0" width="17.0" height="31.0" rx="4" fill="#A17149"/><text x="415.0" y="278.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−0,3</text><text x="450" y="278.0" font-size="13" font-weight="600" fill="#222" font-family="Geist,Arial">Turquia</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <p class="abp-p">O consumo mundial também caiu, 5,9 milhões de toneladas, para 1.304,1 milhões. Como a produção caiu mais que o consumo, o estoque mundial recuou para <b>281,4 milhões de toneladas</b>, cerca de 1 milhão abaixo do que o mercado esperava. A relação entre estoque e consumo fica em 21,6%, o menor nível desde a safra 2012/13.</p>
+  <p class="abp-p">O número que mais interessa a quem exporta é o estoque fora da China. A China detém 167 milhões de toneladas, 59% do estoque mundial, e esse milho não chega ao mercado internacional. Fora dela, a relação estoque sobre consumo cai de 13,4% em 2025/26 para <b>11,6%</b> em 2026/27.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Milho: estoque final sobre o consumo</div>
+<div class="abp-chart-sub">% · mundo e mundo sem a China, safras 2012/13 a 2026/27</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;"></span> Mundo</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#A17149;"></span> Mundo sem a China</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Estoque de milho sobre consumo, mundo e fora da China"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0%</text><line x1="48" x2="624" y1="242.6" y2="242.6" stroke="#EEF1ED"/><text x="42" y="246.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">5%</text><line x1="48" x2="624" y1="205.1" y2="205.1" stroke="#EEF1ED"/><text x="42" y="209.1" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">10%</text><line x1="48" x2="624" y1="167.7" y2="167.7" stroke="#EEF1ED"/><text x="42" y="171.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">15%</text><line x1="48" x2="624" y1="130.3" y2="130.3" stroke="#EEF1ED"/><text x="42" y="134.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">20%</text><line x1="48" x2="624" y1="92.9" y2="92.9" stroke="#EEF1ED"/><text x="42" y="96.9" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">25%</text><line x1="48" x2="624" y1="55.4" y2="55.4" stroke="#EEF1ED"/><text x="42" y="59.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">30%</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">35%</text><polyline fill="none" stroke="#1E4812" stroke-width="3" points="68.0,156.9 104.1,111.0 140.3,66.1 176.4,47.6 212.6,37.1 248.7,47.3 284.9,62.5 321.0,72.4 357.1,87.4 393.3,81.6 429.4,85.4 465.6,88.5 501.7,102.9 537.9,102.8 574.0,118.5"/><circle cx="574.0" cy="118.5" r="4.5" fill="#fff" stroke="#1E4812" stroke-width="2.4"/><text x="583.0" y="122.5" font-size="12.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">21,6%</text><polyline fill="none" stroke="#A17149" stroke-width="3" points="68.0,208.6 104.1,187.5 140.3,176.4 176.4,183.1 212.6,165.8 248.7,173.8 284.9,176.8 321.0,180.1 357.1,201.4 393.3,192.5 429.4,195.8 465.6,196.4 501.7,196.5 537.9,179.6 574.0,192.9"/><circle cx="574.0" cy="192.9" r="4.5" fill="#fff" stroke="#A17149" stroke-width="2.4"/><text x="583.0" y="196.9" font-size="12.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">11,6%</text><text x="68.0" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">12/13</text><text x="140.3" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">14/15</text><text x="212.6" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">16/17</text><text x="284.9" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">18/19</text><text x="357.1" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">20/21</text><text x="429.4" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">22/23</text><text x="501.7" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">24/25</text><text x="574.0" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">26/27</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <h3 class="abp-h3">O comércio mundial encolhe</h3>
+  <p class="abp-p">O comércio mundial de milho foi reduzido em 4,6 milhões de toneladas, para 204,8 milhões. Além dos EUA, a Ucrânia perdeu 1,0 milhão de toneladas de exportação, e a China deve importar 1,0 milhão a menos, apenas 4,0 milhões de toneladas. Brasil (43 milhões) e Argentina (40 milhões) foram mantidos.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Milho: exportação dos principais países</div>
+<div class="abp-chart-sub">Milhões de toneladas · safras 2024/25 a 2026/27</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#2F6FB5;height:10px;"></span> EUA</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;height:10px;"></span> Brasil</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#A17149;height:10px;"></span> Argentina</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#9C8A1E;height:10px;"></span> Ucrânia</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Exportação de milho dos principais exportadores"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0</text><line x1="48" x2="624" y1="227.6" y2="227.6" stroke="#EEF1ED"/><text x="42" y="231.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">20</text><line x1="48" x2="624" y1="175.2" y2="175.2" stroke="#EEF1ED"/><text x="42" y="179.2" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">40</text><line x1="48" x2="624" y1="122.8" y2="122.8" stroke="#EEF1ED"/><text x="42" y="126.8" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">60</text><line x1="48" x2="624" y1="70.4" y2="70.4" stroke="#EEF1ED"/><text x="42" y="74.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">80</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">100</text><rect x="67.2" y="88.8" width="36.4" height="191.2" rx="3" fill="#2F6FB5"/><text x="85.4" y="83.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">73,0</text><rect x="105.6" y="169.9" width="36.4" height="110.1" rx="3" fill="#1E4812"/><text x="123.8" y="164.9" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">42,0</text><rect x="144.0" y="203.8" width="36.4" height="76.2" rx="3" fill="#A17149"/><text x="162.2" y="198.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">29,1</text><rect x="182.4" y="227.6" width="36.4" height="52.4" rx="3" fill="#9C8A1E"/><text x="200.6" y="222.6" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">20,0</text><text x="144.0" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">24/25</text><rect x="259.2" y="51.8" width="36.4" height="228.2" rx="3" fill="#2F6FB5"/><text x="277.4" y="46.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">87,1</text><rect x="297.6" y="180.4" width="36.4" height="99.6" rx="3" fill="#1E4812"/><text x="315.8" y="175.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">38,0</text><rect x="336.0" y="159.5" width="36.4" height="120.5" rx="3" fill="#A17149"/><text x="354.2" y="154.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">46,0</text><rect x="374.4" y="221.7" width="36.4" height="58.3" rx="3" fill="#9C8A1E"/><text x="392.6" y="216.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">22,2</text><text x="336.0" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">25/26</text><rect x="451.2" y="68.7" width="36.4" height="211.3" rx="3" fill="#2F6FB5"/><text x="469.4" y="63.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">80,6</text><rect x="489.6" y="167.3" width="36.4" height="112.7" rx="3" fill="#1E4812"/><text x="507.8" y="162.3" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">43,0</text><rect x="528.0" y="175.2" width="36.4" height="104.8" rx="3" fill="#A17149"/><text x="546.2" y="170.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">40,0</text><rect x="566.4" y="230.2" width="36.4" height="49.8" rx="3" fill="#9C8A1E"/><text x="584.6" y="225.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">19,0</text><text x="528.0" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">26/27</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <p class="abp-p">Somando os quatro grandes exportadores, a relação estoque sobre uso fica em 11,0%, acima dos 10,6% de novembro, mas abaixo dos 11,8% de 2025/26. Em resumo: há mais milho parado nos EUA, mas o mundo continua consumindo mais do que produz, pela quarta vez em sete safras.</p>
+
+  <h2 class="abp-h2" id="soja">Soja: um relatório neutro</h2>
+  <p class="abp-p">Na soja, o USDA elevou a exportação americana em 20 milhões de bushels, para 1,74 bilhão (<b>47,4 milhões de toneladas</b>), e cortou o esmagamento no mesmo volume. O estoque final ficou praticamente igual, em 300 milhões de bushels (8,17 milhões de toneladas), em linha com a expectativa de 298 milhões.</p>
+  <p class="abp-p">A América do Sul também ficou como estava: o Brasil segue com <b>186 milhões de toneladas</b> e exportação de 118 milhões, e a Argentina com 50 milhões. O estoque mundial subiu 0,6 milhão de toneladas, para 124,1 milhões, e a China continua com importação projetada de 115 milhões de toneladas.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Soja: exportação do Brasil e dos EUA</div>
+<div class="abp-chart-sub">Milhões de toneladas · safras 2016/17 a 2026/27</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;"></span> Brasil</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#2F6FB5;"></span> EUA</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Exportação de soja do Brasil e dos EUA"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0</text><line x1="48" x2="624" y1="242.6" y2="242.6" stroke="#EEF1ED"/><text x="42" y="246.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">20</text><line x1="48" x2="624" y1="205.1" y2="205.1" stroke="#EEF1ED"/><text x="42" y="209.1" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">40</text><line x1="48" x2="624" y1="167.7" y2="167.7" stroke="#EEF1ED"/><text x="42" y="171.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">60</text><line x1="48" x2="624" y1="130.3" y2="130.3" stroke="#EEF1ED"/><text x="42" y="134.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">80</text><line x1="48" x2="624" y1="92.9" y2="92.9" stroke="#EEF1ED"/><text x="42" y="96.9" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">100</text><line x1="48" x2="624" y1="55.4" y2="55.4" stroke="#EEF1ED"/><text x="42" y="59.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">120</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">140</text><polyline fill="none" stroke="#1E4812" stroke-width="3" points="68.0,161.8 118.6,137.5 169.2,139.9 219.8,107.6 270.4,127.2 321.0,132.0 371.6,101.3 422.2,85.1 472.8,87.0 523.4,65.8 574.0,59.2"/><circle cx="574.0" cy="59.2" r="4.5" fill="#fff" stroke="#1E4812" stroke-width="2.4"/><text x="583.0" y="63.2" font-size="12.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">118,0</text><polyline fill="none" stroke="#2F6FB5" stroke-width="3" points="68.0,169.7 118.6,171.3 169.2,190.7 219.8,194.3 270.4,164.6 321.0,170.4 371.6,179.2 422.2,193.3 472.8,183.6 523.4,202.8 574.0,191.4"/><circle cx="574.0" cy="191.4" r="4.5" fill="#fff" stroke="#2F6FB5" stroke-width="2.4"/><text x="583.0" y="195.4" font-size="12.5" font-weight="700" fill="#2F6FB5" font-family="Sora, Arial, sans-serif">47,4</text><text x="68.0" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">16/17</text><text x="118.6" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">17/18</text><text x="169.2" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">18/19</text><text x="219.8" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">19/20</text><text x="270.4" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">20/21</text><text x="321.0" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">21/22</text><text x="371.6" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">22/23</text><text x="422.2" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">23/24</text><text x="472.8" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">24/25</text><text x="523.4" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">25/26</text><text x="574.0" y="296" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">26/27</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+  <p class="abp-p">O gráfico resume por que o relatório americano perdeu peso para a soja nesta época do ano. O Brasil deve responder por 61% da exportação mundial de 193,1 milhões de toneladas. A partir de agora, o que mexe no preço é a confirmação da safra brasileira e o ritmo de compras da China, não o balanço dos EUA.</p>
+
+  <div class="abp-cta-box">
+<h3>Complexo soja: grão, farelo e óleo</h3>
+<p>O balanço de oferta e demanda de cada país, com o histórico de todas as safras desde 2000.</p>
+<a href="/dashboards/usda-complexo-soja/" class="abp-cta-btn">Acessar o dashboard <i data-lucide="arrow-right"></i></a>
+</div>
+
+  <h2 class="abp-h2" id="trigo">Trigo: mais oferta no mundo, menos no Brasil</h2>
+  <p class="abp-p">A produção mundial de trigo subiu 1,7 milhão de toneladas, para 829,2 milhões, com aumentos na Índia, na União Europeia, no Canadá e na Argentina. O estoque mundial foi para <b>282,9 milhões de toneladas</b>, acima dos 281,5 milhões esperados. O balanço americano praticamente não mudou.</p>
+  <p class="abp-p">Para o Brasil, o relatório traz duas notícias. A primeira é a safra brasileira, que o USDA cortou de 5,8 para <b>5,0 milhões de toneladas</b>, com importação elevada para 8,0 milhões, a maior da série recente. A segunda é a Argentina, que teve a produção elevada para 24,0 milhões de toneladas e deve exportar 17,5 milhões. Ou seja, o Brasil vai importar mais, e o fornecedor mais próximo tem trigo de sobra.</p>
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Trigo no Brasil: produção e importação</div>
+<div class="abp-chart-sub">Milhões de toneladas por ano-safra, segundo o USDA</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;height:10px;"></span> Produção</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#A17149;height:10px;"></span> Importação</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Trigo no Brasil: produção e importação"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0</text><line x1="48" x2="624" y1="214.5" y2="214.5" stroke="#EEF1ED"/><text x="42" y="218.5" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3</text><line x1="48" x2="624" y1="149.0" y2="149.0" stroke="#EEF1ED"/><text x="42" y="153.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">6</text><line x1="48" x2="624" y1="83.5" y2="83.5" stroke="#EEF1ED"/><text x="42" y="87.5" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">9</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">12</text><rect x="53.8" y="186.9" width="21.0" height="93.1" rx="3" fill="#1E4812"/><text x="64.3" y="181.9" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">4,3</text><rect x="76.8" y="126.7" width="21.0" height="153.3" rx="3" fill="#A17149"/><text x="87.3" y="121.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,0</text><text x="76.8" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2017</text><rect x="111.4" y="161.5" width="21.0" height="118.5" rx="3" fill="#1E4812"/><text x="121.9" y="156.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">5,4</text><rect x="134.4" y="126.7" width="21.0" height="153.3" rx="3" fill="#A17149"/><text x="144.9" y="121.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,0</text><text x="134.4" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2018</text><rect x="169.0" y="167.4" width="21.0" height="112.6" rx="3" fill="#1E4812"/><text x="179.5" y="162.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">5,2</text><rect x="192.0" y="126.5" width="21.0" height="153.5" rx="3" fill="#A17149"/><text x="202.5" y="121.5" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,0</text><text x="192.0" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2019</text><rect x="226.6" y="143.9" width="21.0" height="136.1" rx="3" fill="#1E4812"/><text x="237.1" y="138.9" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">6,2</text><rect x="249.6" y="140.4" width="21.0" height="139.6" rx="3" fill="#A17149"/><text x="260.1" y="135.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">6,4</text><text x="249.6" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2020</text><rect x="284.2" y="112.3" width="21.0" height="167.7" rx="3" fill="#1E4812"/><text x="294.7" y="107.3" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,7</text><rect x="307.2" y="140.4" width="21.0" height="139.6" rx="3" fill="#A17149"/><text x="317.7" y="135.4" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">6,4</text><text x="307.2" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2021</text><rect x="341.8" y="49.6" width="21.0" height="230.4" rx="3" fill="#1E4812"/><text x="352.3" y="44.6" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">10,6</text><rect x="364.8" y="177.9" width="21.0" height="102.1" rx="3" fill="#A17149"/><text x="375.3" y="172.9" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">4,7</text><text x="364.8" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2022</text><rect x="399.4" y="103.2" width="21.0" height="176.8" rx="3" fill="#1E4812"/><text x="409.9" y="98.2" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">8,1</text><rect x="422.4" y="135.7" width="21.0" height="144.3" rx="3" fill="#A17149"/><text x="432.9" y="130.7" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">6,6</text><text x="422.4" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2023</text><rect x="457.0" y="107.8" width="21.0" height="172.2" rx="3" fill="#1E4812"/><text x="467.5" y="102.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,9</text><rect x="480.0" y="122.8" width="21.0" height="157.2" rx="3" fill="#A17149"/><text x="490.5" y="117.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,2</text><text x="480.0" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2024</text><rect x="514.6" y="108.1" width="21.0" height="171.9" rx="3" fill="#1E4812"/><text x="525.1" y="103.1" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">7,9</text><rect x="537.6" y="140.1" width="21.0" height="139.9" rx="3" fill="#A17149"/><text x="548.1" y="135.1" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">6,4</text><text x="537.6" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2025</text><rect x="572.2" y="170.8" width="21.0" height="109.2" rx="3" fill="#1E4812"/><text x="582.7" y="165.8" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">5,0</text><rect x="595.2" y="105.3" width="21.0" height="174.7" rx="3" fill="#A17149"/><text x="605.7" y="100.3" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">8,0</text><text x="595.2" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#222" font-family="Sora, Arial, sans-serif">2026</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (dezembro/2026) · Elaboração: AgroBasis</div>
+</div>
+
+    <h2 class="abp-h2" id="reacao">A reação de Chicago</h2>
+  <p class="abp-p">A reação foi contida, como costuma acontecer em dezembro. Logo após a divulgação, o milho março recuava cerca de 4,75 centavos, para perto de <b>US$ 4,51 por bushel</b>, a mínima em mais de duas semanas. A soja janeiro subia cerca de 14 centavos, para perto de <b>US$ 12,84</b>, mantendo a alta da manhã, já que o relatório trouxe poucas surpresas para a oleaginosa. O trigo operava em leve alta.</p>
+  <p class="abp-p">O posicionamento ajuda a entender por que o milho não desabou. Na última leitura da CFTC, de 1º de dezembro, os fundos estavam <b>vendidos em 85,4 mil contratos de milho</b> e comprados em 146,3 mil contratos de soja. Quem já está vendido tem menos espaço para vender mais, e qualquer notícia de demanda ou de clima na América do Sul pode forçar recompras.</p>
+
+  <div class="abp-cta-box">
+    <h3>Acompanhe a posição dos fundos toda semana</h3>
+    <p>Relatório COT da CFTC para soja, milho, trigo e derivados, com histórico desde 2006.</p>
+    <a href="/dashboards/posicao-fundos-cftc/" class="abp-cta-btn">Acessar o dashboard <i data-lucide="arrow-right"></i></a>
+  </div>
+
+
+  <h2 class="abp-h2" id="brasil">O que muda para o Brasil</h2>
+  <h3 class="abp-h3">Milho: Chicago perde suporte, mas a B3 depende de outros fatores</h3>
+  <p class="abp-p">Para o milho em Chicago, o relatório tira parte do suporte construído em novembro. Um estoque americano de 47 milhões de toneladas e uma relação estoque sobre uso de 11,5% não sustentam, sozinhos, uma alta prolongada.</p>
+  <p class="abp-p">O efeito na B3 tende a ser menor. O preço do milho brasileiro depende mais do dólar, do prêmio de exportação nos portos e da expectativa para a safrinha do que de 100 milhões de bushels nos EUA. O ponto de atenção está no segundo semestre de 2027: com mais milho americano disponível e comércio mundial menor, a janela de exportação da safrinha pode ter mais concorrência.</p>
+  <p class="abp-p">Por outro lado, o balanço mundial sem a China continua justo, e a Argentina deve produzir 57 milhões de toneladas, contra 64 milhões em 2025/26. Uma quebra na América do Sul teria efeito maior em um mundo com pouca folga.</p>
+  <h3 class="abp-h3">Soja: o foco passa para a safra brasileira</h3>
+  <p class="abp-p">Sem mudança nos números, a soja volta a depender do clima no Brasil e na Argentina entre dezembro e fevereiro e do ritmo de compras da China. Com 186 milhões de toneladas no preço, o risco para o produtor brasileiro está mais no basis da colheita do que em Chicago.</p>
+  <h3 class="abp-h3">Trigo: a paridade de importação manda</h3>
+  <p class="abp-p">Com produção menor e importação de 8 milhões de toneladas, o preço interno do trigo passa a seguir a paridade de importação. Uma Argentina com 24 milhões de toneladas e estoque mundial maior pesam sobre essa paridade no início da entressafra.</p>
+
+  <div class="abp-pullquote">Em resumo: os EUA têm mais milho do que se imaginava, o mundo continua com pouco. Para o Brasil, o que decide 2027 é o clima na América do Sul e o dólar, não o estoque americano.</div>
+
+  <h3 class="abp-h3">O que acompanhar até janeiro</h3>
+  <ul class="abp-list">
+    <li><b>Vendas semanais de exportação dos EUA:</b> toda quinta-feira. Se o ritmo do milho melhorar, o corte de dezembro pode ser revertido.</li>
+    <li><b>Clima no Sul do Brasil e na Argentina:</b> o período crítico da soja e do milho de verão vai até fevereiro.</li>
+    <li><b>Posição dos fundos:</b> o relatório da CFTC, toda sexta-feira, mostra se o mercado está montando ou desmontando apostas.</li>
+    <li><b>WASDE de 12 de janeiro:</b> traz a safra final dos EUA e os estoques trimestrais, e costuma mexer mais no milho do que o de dezembro.</li>
+  </ul>
+
+  <div class="abp-cta-box">
+<h3>Vendas de exportação dos EUA, toda semana</h3>
+<p>Vendas e embarques de milho, soja e trigo por destino, contra o ritmo necessário para bater a projeção do USDA.</p>
+<a href="/dashboards/exportacoes-eua-usda/" class="abp-cta-btn">Acessar o dashboard <i data-lucide="arrow-right"></i></a>
+</div>
+
+  <p class="abp-p">Para comparar com o mês anterior, veja a <a href="/analises/usda-novembro-2026-wasde-soja-milho/" style="color:#1E4812;font-weight:600;">análise do relatório USDA de novembro de 2026</a>. O balanço de trigo de todos os países está no <a href="/dashboards/usda-trigo/" style="color:#1E4812;font-weight:600;">dashboard USDA Trigo</a>.</p>
+
+  <h2 class="abp-h2" id="faq">Perguntas frequentes</h2>
+  <details class="abp-faq-item">
+    <summary>O que mudou no relatório do USDA de dezembro de 2026? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">O USDA cortou a exportação de milho dos EUA em 100 milhões de bushels, para 3,175 bilhões (80,6 milhões de toneladas), e elevou o estoque final americano de 44,7 para 47,2 milhões de toneladas. Na soja, subiu a exportação em 20 milhões de bushels e cortou o esmagamento no mesmo volume. No trigo, a produção mundial subiu 1,7 milhão de toneladas.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>O relatório foi baixista para o milho? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Para o balanço americano, sim: o estoque final de 1,858 bilhão de bushels ficou 73 milhões acima da média esperada pelo mercado (1,785 bilhão). No mundo, porém, o estoque de 281,4 milhões de toneladas veio 1 milhão abaixo do esperado, e o estoque sobre consumo, de 21,6%, segue no menor nível desde 2012/13.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>O USDA mudou a safra do Brasil? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Não. O USDA manteve o Brasil com 186 milhões de toneladas de soja e 141 milhões de milho, com exportação de 118 e 43 milhões de toneladas. No trigo, cortou a produção brasileira de 5,8 para 5,0 milhões de toneladas e elevou a importação para 8,0 milhões.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Por que o USDA reduziu a exportação de milho americano? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Porque as inspeções de exportação de novembro não acompanharam o ritmo do ano anterior. Mesmo com o corte, a projeção de 80,6 milhões de toneladas é a segunda maior da série, atrás apenas do recorde de 87,1 milhões de 2025/26.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Quando sai o próximo WASDE? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Em 12 de janeiro de 2027, junto com a estimativa final da safra americana de 2026 e os estoques trimestrais do USDA. Costuma ser o relatório de inverno com maior impacto sobre o milho.</p>
+  </details>
+
+  <div class="abp-sources">
+    <b>Fontes consultadas para este artigo:</b> USDA WASDE (10/12/2026 e 10/11/2026); USDA PSD Online (dados dos dashboards AgroBasis); expectativas de mercado: pesquisa Dow Jones via DTN; CME Group/CBOT; RFD-TV; Farm Progress; ADM Investor Services.
+  </div>
+
+  <div class="abp-author-box">
+    <div class="abp-author-icon"><i data-lucide="pen-line"></i></div>
+    <div class="abp-author-text"><b>Lucas Jesse · CNPI-P | CFP® | Ancord Agro 100</b><br>Analista de commodities agrícolas e fundador do AgroBasis.</div>
+  </div>
+
+  <div class="abp-disclaimer">
+    Fonte dos dados: USDA e CME Group. Conteúdo referencial para acompanhamento de mercado. Não constitui recomendação de investimento, compra ou venda.
+  </div>
+
+</div>
+</div>
+
+<script>
+  if (window.lucide) { lucide.createIcons(); } else { window.addEventListener('load', () => lucide.createIcons()); }
+</script>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Relatório USDA de dezembro de 2026: EUA exportam menos milho, mas o mundo segue apertado", "description": "WASDE de dezembro/2026: USDA corta 100 milhões de bushels da exportação de milho dos EUA e eleva o estoque. Soja neutra, trigo com mais oferta. Os impactos no Brasil.", "author": {"@type": "Person", "name": "Lucas Jesse"}, "publisher": {"@type": "Organization", "name": "AgroBasis"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": "https://agrobasis.com.br/analises/usda-dezembro-2026-wasde-milho-soja-trigo/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que mudou no relatório do USDA de dezembro de 2026?", "acceptedAnswer": {"@type": "Answer", "text": "O USDA cortou a exportação de milho dos EUA em 100 milhões de bushels, para 3,175 bilhões (80,6 milhões de toneladas), e elevou o estoque final americano de 44,7 para 47,2 milhões de toneladas. Na soja, subiu a exportação em 20 milhões de bushels e cortou o esmagamento no mesmo volume. No trigo, a produção mundial subiu 1,7 milhão de toneladas."}}, {"@type": "Question", "name": "O relatório foi baixista para o milho?", "acceptedAnswer": {"@type": "Answer", "text": "Para o balanço americano, sim: o estoque final de 1,858 bilhão de bushels ficou 73 milhões acima da média esperada pelo mercado (1,785 bilhão). No mundo, porém, o estoque de 281,4 milhões de toneladas veio 1 milhão abaixo do esperado, e o estoque sobre consumo, de 21,6%, segue no menor nível desde 2012/13."}}, {"@type": "Question", "name": "O USDA mudou a safra do Brasil?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O USDA manteve o Brasil com 186 milhões de toneladas de soja e 141 milhões de milho, com exportação de 118 e 43 milhões de toneladas. No trigo, cortou a produção brasileira de 5,8 para 5,0 milhões de toneladas e elevou a importação para 8,0 milhões."}}, {"@type": "Question", "name": "Por que o USDA reduziu a exportação de milho americano?", "acceptedAnswer": {"@type": "Answer", "text": "Porque as inspeções de exportação de novembro não acompanharam o ritmo do ano anterior. Mesmo com o corte, a projeção de 80,6 milhões de toneladas é a segunda maior da série, atrás apenas do recorde de 87,1 milhões de 2025/26."}}, {"@type": "Question", "name": "Quando sai o próximo WASDE?", "acceptedAnswer": {"@type": "Answer", "text": "Em 12 de janeiro de 2027, junto com a estimativa final da safra americana de 2026 e os estoques trimestrais do USDA. Costuma ser o relatório de inverno com maior impacto sobre o milho."}}]}
+</script>
