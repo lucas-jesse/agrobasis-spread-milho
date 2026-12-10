@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09 22:32",
+ "gerado_em": "2026-12-10 07:47",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,7726, percentil 93 dos últimos 5 anos, com alta de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
+    "texto": "O dólar está em R$ 5,6853, percentil 88 dos últimos 5 anos, com alta de R$ 0,03 em 4 semanas."
    },
    {
     "tema": "Relação entre preços",
@@ -36,18 +36,17 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,35/sc a mais que o primeiro, contra R$ 2,57 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,04/sc a mais que o primeiro, contra R$ 2,58 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
-  "novidades": [
-   "Carrego do milho B3 (2º menos 1º vencimento): 4,35 R$/sc, percentil 94 para esta época do ano nos últimos 5 anos (média da época 2,57).",
+  "novidades": [],
+  "sairam": [
    "Dólar (PTAX): 5,7726 R$/US$, percentil 93 em 5 anos.",
    "Milho B3 em dólar: 11,92 US$/sc, mínima de 52 semanas."
-  ],
-  "sairam": []
+  ]
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-08 19:26",
+  "gerado_em": "2026-12-09 22:32",
   "destaques": [
    {
     "tipo": "basis",
@@ -82,6 +81,22 @@
     "texto": "Posição dos fundos em farelo: 149.044 contratos, percentil 95 em 5 anos."
    },
    {
+    "tipo": "serie",
+    "id": "carrego_ccm",
+    "painel": "/dashboards/spread-milho-b3/",
+    "data": "2026-12-08",
+    "intensidade": 43.8,
+    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,35 R$/sc, percentil 94 para esta época do ano nos últimos 5 anos (média da época 2,57)."
+   },
+   {
+    "tipo": "serie",
+    "id": "dolar",
+    "painel": "/dashboards/curva-do-dolar/",
+    "data": "2026-12-08",
+    "intensidade": 42.7,
+    "texto": "Dólar (PTAX): 5,7726 R$/US$, percentil 93 em 5 anos."
+   },
+   {
     "tipo": "basis",
     "id": "/dashboards/basis-soja-brasil/",
     "painel": "/dashboards/basis-soja-brasil/",
@@ -96,6 +111,14 @@
     "data": "2026-11-11",
     "intensidade": 42.3,
     "texto": "Basis de balcão do milho fraco para a época em 1 praça, em R$/sc: Maracaju MS -22,8 (média da época -16,0)."
+   },
+   {
+    "tipo": "serie",
+    "id": "milho_b3_usd",
+    "painel": "/dashboards/milho-b3-x-dolar/",
+    "data": "2026-12-08",
+    "intensidade": 42,
+    "texto": "Milho B3 em dólar: 11,92 US$/sc, mínima de 52 semanas."
    },
    {
     "tipo": "razao",
@@ -115,6 +138,14 @@
    "data": "2026-11-11",
    "intensidade": 51.0,
    "texto": "Basis de balcão da soja fraco para a época em 1 praça, em c/bu: Não-Me-Toque RS -113,1 (média da época -23,9)."
+  },
+  {
+   "tipo": "serie",
+   "id": "carrego_ccm",
+   "painel": "/dashboards/spread-milho-b3/",
+   "data": "2026-12-09",
+   "intensidade": 50.0,
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,04 R$/sc, percentil 100 para esta época do ano nos últimos 5 anos (média da época 2,58); percentil 95 em 5 anos."
   },
   {
    "tipo": "razao",
@@ -141,22 +172,6 @@
    "texto": "Posição dos fundos em farelo: 149.044 contratos, percentil 95 em 5 anos."
   },
   {
-   "tipo": "serie",
-   "id": "carrego_ccm",
-   "painel": "/dashboards/spread-milho-b3/",
-   "data": "2026-12-08",
-   "intensidade": 43.8,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,35 R$/sc, percentil 94 para esta época do ano nos últimos 5 anos (média da época 2,57)."
-  },
-  {
-   "tipo": "serie",
-   "id": "dolar",
-   "painel": "/dashboards/curva-do-dolar/",
-   "data": "2026-12-08",
-   "intensidade": 42.7,
-   "texto": "Dólar (PTAX): 5,7726 R$/US$, percentil 93 em 5 anos."
-  },
-  {
    "tipo": "basis",
    "id": "/dashboards/basis-soja-brasil/",
    "painel": "/dashboards/basis-soja-brasil/",
@@ -171,14 +186,6 @@
    "data": "2026-11-11",
    "intensidade": 42.3,
    "texto": "Basis de balcão do milho fraco para a época em 1 praça, em R$/sc: Maracaju MS -22,8 (média da época -16,0)."
-  },
-  {
-   "tipo": "serie",
-   "id": "milho_b3_usd",
-   "painel": "/dashboards/milho-b3-x-dolar/",
-   "data": "2026-12-08",
-   "intensidade": 42,
-   "texto": "Milho B3 em dólar: 11,92 US$/sc, mínima de 52 semanas."
   },
   {
    "tipo": "razao",
@@ -367,12 +374,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-08",
-   "valor": 5.7726,
-   "pct_5a": 92.7,
-   "var_1s": 0.0792,
-   "var_4s": 0.1208,
-   "pct_var_4s": 76.1,
+   "data": "2026-12-09",
+   "valor": 5.6853,
+   "pct_5a": 88.1,
+   "var_1s": -0.0081,
+   "var_4s": 0.0335,
+   "pct_var_4s": 55.3,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -384,12 +391,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 68.81,
-   "pct_5a": 44.3,
-   "var_1s": -0.29,
-   "var_4s": -1.9,
-   "pct_var_4s": 31.7,
+   "data": "2026-12-09",
+   "valor": 68.45,
+   "pct_5a": 42.9,
+   "var_1s": -0.65,
+   "var_4s": -2.26,
+   "pct_var_4s": 29.1,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -401,15 +408,15 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 11.92,
-   "pct_5a": 23.3,
-   "var_1s": -0.22,
-   "var_4s": -0.59,
-   "pct_var_4s": 28.8,
+   "data": "2026-12-09",
+   "valor": 12.04,
+   "pct_5a": 25.9,
+   "var_1s": -0.1,
+   "var_4s": -0.47,
+   "pct_var_4s": 30.1,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
-   "min_52s": true
+   "min_52s": false
   },
   {
    "id": "premio_b3_cbot",
@@ -418,12 +425,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 1.21,
-   "pct_5a": 31.8,
-   "var_1s": -0.06,
-   "var_4s": -0.78,
-   "pct_var_4s": 23.3,
+   "data": "2026-12-09",
+   "valor": 1.28,
+   "pct_5a": 33.5,
+   "var_1s": 0.01,
+   "var_4s": -0.71,
+   "pct_var_4s": 25.6,
    "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false
@@ -435,17 +442,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 4.35,
-   "pct_5a": 89.3,
-   "var_1s": 0.3,
-   "var_4s": 1.08,
-   "pct_var_4s": 72.9,
-   "var_4s_recorde_desde": "09/2026",
+   "data": "2026-12-09",
+   "valor": 5.04,
+   "pct_5a": 95.3,
+   "var_1s": 0.99,
+   "var_4s": 1.77,
+   "pct_var_4s": 81.3,
+   "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 93.8,
-   "media_epoca": 2.5661
+   "pct_epoca": 100.0,
+   "media_epoca": 2.5776
   },
   {
    "id": "basis_soja_santa_rosa",
