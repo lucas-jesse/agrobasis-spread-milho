@@ -883,7 +883,7 @@
     if (!HD || !dados) { $("lvFase").textContent = "Calculando…"; return; }
     var F = fases(cfg), C = F.C, hj = hoje(), k = faseEm(F, hj), nf = C.f.length, dap = Math.round((Date.parse(hj) - Date.parse(cfg.d)) / 864e5);
     var colh = F.ini[nf] || null;
-    $("lvS").textContent = C.nome + " plantada em " + dlab(cfg.d) + " · ciclo " + { precoce: "precoce", medio: "médio", tardio: "tardio" }[cfg.k];
+    $("lvS").textContent = C.nome + (cfg.c === "soja" ? " plantada em " : " plantado em ") + dlab(cfg.d) + " · ciclo " + { precoce: "precoce", medio: "médio", tardio: "tardio" }[cfg.k];
     $("lvFase").textContent = dap < 0 ? "Plantio em " + dlab(cfg.d) : k >= nf ? "Pronta para colher" : C.f[k][0];
     $("lvInfo").textContent = (dap >= 0 ? dap + " dias após o plantio · " : "") + (colh ? (colh <= hj ? "colheita já na janela" : "colheita estimada a partir de " + dlab(colh)) : "colheita fora do horizonte");
     var tot = Date.parse(F.ini[nf] || addD(cfg.d, 150)) - Date.parse(cfg.d), pos = Math.max(0, Math.min(1, (Date.parse(hj) - Date.parse(cfg.d)) / tot));
