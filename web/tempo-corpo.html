@@ -15,6 +15,17 @@
       <div class="tp-sug" id="tpSug"></div>
     </div>
     <button type="button" class="tp-gps" id="tpGps" title="Usar minha localização" aria-label="Usar minha localização"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span>Usar minha localização</span></button>
+    <button type="button" class="tp-gps tp-pin" id="tpProp" title="Marcar a minha propriedade no mapa" aria-label="Marcar a minha propriedade no mapa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Marcar minha propriedade</span></button>
+  </div>
+  <div class="abc-card tp-prop" id="tpPropBox" hidden>
+    <div class="abc-ch"><h3>Marque a sua propriedade <small>toque no mapa ou arraste o marcador até a lavoura</small></h3><button type="button" class="tp-x" id="tpPropX" aria-label="Fechar">Fechar</button></div>
+    <div class="tp-pmap" id="tpPMap"></div>
+    <div class="tp-pform">
+      <input type="text" id="tpPNome" maxlength="40" placeholder="Nome da área, ex.: Lavoura da sede" aria-label="Nome da área">
+      <input type="text" id="tpPCoord" placeholder="Ou cole as coordenadas, ex.: -27.86, -54.48" aria-label="Coordenadas">
+      <button type="button" class="tp-gps" id="tpPOk">Ver o clima deste ponto</button>
+    </div>
+    <p class="abc-nota" id="tpPInfo">O ponto fica salvo só neste aparelho. Dica: no Google Maps, toque e segure na lavoura para copiar as coordenadas.</p>
   </div>
   <div class="tp-chips" id="tpChips"></div>
 
@@ -75,6 +86,37 @@
       <div class="tp-jan" id="tpJan"></div>
       <p class="abc-nota">Boa: vento entre 3 e 10 km/h, umidade a partir de 55%, temperatura até 30 °C e sem chuva prevista. Atenção: uma condição no limite. São referências gerais de boas práticas; siga sempre a bula do produto e a orientação do agrônomo.</p>
     </div>
+
+    <div class="tp-hist" id="tpHist">
+      <div class="tp-hh"><h2>Histórico do clima nesta área</h2><span id="tpHS">desde 1991</span></div>
+      <div class="abc-kpis">
+        <div class="abc-k"><span>Chuva média por ano</span><b id="hK1">-</b><em id="hK1s">&nbsp;</em></div>
+        <div class="abc-k"><span id="hK2l">Chuva no ano</span><b id="hK2">-</b><em id="hK2s">&nbsp;</em></div>
+        <div class="abc-k"><span id="hK3l">Safra de verão</span><b id="hK3">-</b><em id="hK3s">&nbsp;</em></div>
+        <div class="abc-k"><span>Última geada</span><b id="hK4">-</b><em id="hK4s">&nbsp;</em></div>
+      </div>
+      <div class="abc-row">
+        <div class="abc-card">
+          <div class="abc-ch"><h3>Chuva por mês <small>mm, ano escolhido x normal</small></h3><div class="abc-tools"><select class="tp-sel" id="hAno" aria-label="Escolher o ano"></select><button class="abc-dl" data-dl="7" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+          <div class="abc-chart tp-sm" id="tpG7"></div>
+          <p class="abc-nota">Faixa: 8 em cada 10 anos ficaram dentro dela (1991 a 2020).</p>
+        </div>
+        <div class="abc-card">
+          <div class="abc-ch"><h3>Chuva por safra <small>mm no período</small></h3><div class="abc-tools"><div class="abc-seg" id="hJan"><button data-j="verao" aria-pressed="true">Verão (out a mar)</button><button data-j="safrinha">Safrinha (fev a jun)</button><button data-j="trigo">Inverno (mai a out)</button></div><button class="abc-dl" data-dl="8" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+          <div class="abc-chart tp-sm" id="tpG8"></div>
+          <p class="abc-nota">Verde: acima da média de 1991 a 2020; marrom: abaixo. A última barra é a safra em andamento.</p>
+        </div>
+      </div>
+      <div class="abc-card">
+        <div class="abc-ch"><h3>Geada e calor <small>dias por ano</small></h3><div class="abc-tools"><div class="abc-seg" id="hExt"><button data-e="geada" aria-pressed="true">Geada (mín. até 2 °C)</button><button data-e="calor">Calor na safra de verão (máx. 35 °C ou mais)</button></div><button class="abc-dl" data-dl="9" aria-label="Baixar gráfico em PNG"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></div></div>
+        <div class="abc-chart tp-sm" id="tpG9"></div>
+      </div>
+      <div class="abc-card">
+        <div class="abc-ch"><h3>Chuva mês a mês, todos os anos <small>mm · azul: acima do normal do mês; marrom: abaixo</small></h3></div>
+        <div class="tp-hmw"><table class="tp-hm" id="hTab"></table></div>
+      </div>
+      <p class="abc-nota">Reanálise ERA5 (Copernicus/ECMWF), via Open-Meteo, com grade de cerca de 10 a 25 km: representa a região do ponto, não um pluviômetro na lavoura, e tende a suavizar extremos de chuva e de temperatura.</p>
+    </div>
   </div>
 
   <div class="abc-card">
@@ -126,8 +168,8 @@
   // ---------- utilidades ----------
   function br(v, c) { if (v == null || isNaN(v)) return "-"; return v.toLocaleString("pt-BR", { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }); }
   function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
-  function slug(m) { return norm(m.n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + m.uf.toLowerCase(); }
-  function rot(m) { return m.n + " (" + m.uf + ")"; }
+  function slug(m) { if (m.prop) return "p" + m.lat.toFixed(4) + "_" + m.lon.toFixed(4); return norm(m.n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + m.uf.toLowerCase(); }
+  function rot(m) { return m.prop ? m.n + (m.ref ? " · perto de " + m.ref : "") : m.n + " (" + m.uf + ")"; }
   function mobile() { return window.innerWidth < 560; }
   var DS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   function dlab(s, comDia) { var d = new Date(s + "T12:00:00"); return (comDia ? DS[d.getDay()] + " " : "") + s.slice(8, 10) + "/" + s.slice(5, 7); }
@@ -182,7 +224,9 @@
     var salvos = (ler("ab_tempo_rec") || []).map(function (s) { return porSlug(s); }).filter(Boolean);
     var chips = salvos.concat(POLOS.map(function (p) { var a = p.split("|"); return porNome(a[0], a[1]); }).filter(function (m) { return m && salvos.indexOf(m) < 0; }))
       .filter(function (m) { return m !== atual; }).slice(0, 7);
-    $("tpChips").innerHTML = chips.map(function (m) { return '<button type="button" data-s="' + slug(m) + '">' + rot(m) + "</button>"; }).join("");
+    var props = (ler("ab_tempo_props") || []).filter(function (q) { return !(atual && atual.prop && slug(atual) === slug({ prop: 1, lat: q.lat, lon: q.lon })); });
+    $("tpChips").innerHTML = props.map(function (q, i) { return '<button type="button" class="tp-cp" data-p="' + i + '">' + q.n.replace(/</g, "") + "</button>"; }).join("") +
+      chips.slice(0, Math.max(3, 7 - props.length)).map(function (m) { return '<button type="button" data-s="' + slug(m) + '">' + rot(m) + "</button>"; }).join("");
   }
   function ligarBusca() {
     var inp = $("tpCidade"), caixa = $("tpSug"), lista = [], ativo = -1;
@@ -204,11 +248,15 @@
     $("tpGps").addEventListener("click", function () {
       if (!navigator.geolocation) return;
       $("tpGps").classList.add("on");
-      navigator.geolocation.getCurrentPosition(function (p) { $("tpGps").classList.remove("on"); abrir(maisPerto(p.coords.latitude, p.coords.longitude)); },
+      navigator.geolocation.getCurrentPosition(function (p) { $("tpGps").classList.remove("on"); abrir(ponto(p.coords.latitude, p.coords.longitude, "Sua localização")); },
         function () { $("tpGps").classList.remove("on"); $("tpGps").textContent = "Localização não autorizada"; }, { timeout: 10000, maximumAge: 6e5 });
     });
     desenharChips();
-    $("tpChips").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) abrir(porSlug(b.dataset.s)); });
+    $("tpChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-s]"); if (b) return abrir(porSlug(b.dataset.s));
+      var c = e.target.closest("[data-p]"); if (c) { var q = (ler("ab_tempo_props") || []).filter(function (q) { return !(atual && atual.prop && slug(atual) === slug({ prop: 1, lat: q.lat, lon: q.lon })); })[+c.dataset.p]; if (q) abrir(ponto(q.lat, q.lon, q.n)); }
+    });
+    ligarPropriedade(); ligarHist();
   }
 
   // ---------- dados ----------
@@ -531,7 +579,7 @@
     $("tpSecaImg").src = REPO[1] + "dados/clima/seca_brasil.jpg?v=" + S.brasil.ano + S.brasil.mes;
     $("tpSeca").hidden = false;
   }
-  var FN = [g0, g1, g2, g3, null, g5, g6];
+  var FN = [g0, g1, g2, g3, null, g5, g6, h7, h8, h9];
 
   // ---------- montagem ----------
   function render() {
@@ -564,30 +612,236 @@
     if (!charts.length) charts = [0, 1, 2].map(function (i) { return echarts.init($("tpG" + i)); });
     charts.forEach(function (c, i) { c.resize(); c.setOption(FN[i](), true); });
   }
+
+  // ---------- propriedade: ponto exato ----------
+  function ponto(lat, lon, nome) {
+    var r = MUN ? maisPerto(lat, lon) : null;
+    return { prop: 1, n: nome || "Minha propriedade", lat: Math.round(lat * 1e4) / 1e4, lon: Math.round(lon * 1e4) / 1e4, uf: r ? r.uf : "", ref: r ? r.n + " (" + r.uf + ")" : "" };
+  }
+  function lerCoord(t) {
+    var g = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || t.match(/(-?\d{1,2}[.,]\d+)\s*[,;\s]\s*(-?\d{1,3}[.,]\d+)/);
+    if (!g) return null;
+    var la = +String(g[1]).replace(",", "."), lo = +String(g[2]).replace(",", ".");
+    if (isNaN(la) || isNaN(lo) || Math.abs(la) > 35 || lo > -28 || lo < -75) return null;
+    return [la, lo];
+  }
+  var LMAP = null, LMK = null, LPT = null;
+  function carregarLeaflet() {
+    return new Promise(function (ok, nok) {
+      if (window.L) return ok();
+      var c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
+      var s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = ok;
+      s.onerror = function () { var t = document.createElement("script"); t.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; t.onload = ok; t.onerror = nok; document.head.appendChild(t); };
+      document.head.appendChild(s);
+    });
+  }
+  function marcar(la, lo, voar) {
+    LPT = [la, lo];
+    if (!LMK) { LMK = L.marker(LPT, { draggable: true }).addTo(LMAP); LMK.on("dragend", function () { var q = LMK.getLatLng(); LPT = [q.lat, q.lng]; infoPonto(); }); }
+    else LMK.setLatLng(LPT);
+    if (voar) LMAP.setView(LPT, Math.max(LMAP.getZoom(), 13));
+    infoPonto();
+  }
+  function infoPonto() { var r = maisPerto(LPT[0], LPT[1]); $("tpPInfo").textContent = "Ponto: " + br(LPT[0], 4) + ", " + br(LPT[1], 4) + (r ? " · perto de " + r.n + " (" + r.uf + ")" : "") + ". Fica salvo só neste aparelho."; }
+  function ligarPropriedade() {
+    $("tpProp").addEventListener("click", function () {
+      var box = $("tpPropBox"); box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "start" });
+      carregarLeaflet().then(function () {
+        var c = atual ? [atual.lat, atual.lon] : [-15.8, -52.5];
+        if (!LMAP) {
+          LMAP = L.map("tpPMap", { zoomControl: true }).setView(c, atual ? 12 : 4);
+          var sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Imagens: Esri, Maxar, Earthstar Geographics" });
+          var ruas = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" });
+          var rot = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18 });
+          L.layerGroup([sat, rot]).addTo(LMAP);
+          L.control.layers({ "Satélite": L.layerGroup([sat, rot]), "Mapa": ruas }, null, { position: "topright" }).addTo(LMAP);
+          LMAP.on("click", function (e) { marcar(e.latlng.lat, e.latlng.lng, false); });
+        } else { LMAP.invalidateSize(); LMAP.setView(c, Math.max(LMAP.getZoom(), 12)); }
+        setTimeout(function () { LMAP.invalidateSize(); }, 250);
+        if (atual && atual.prop) { marcar(atual.lat, atual.lon, false); $("tpPNome").value = atual.n; }
+      }).catch(function () { $("tpPInfo").textContent = "Não foi possível carregar o mapa. Cole as coordenadas no campo abaixo."; });
+    });
+    $("tpPropX").addEventListener("click", function () { $("tpPropBox").hidden = true; });
+    $("tpPCoord").addEventListener("change", function () { var c = lerCoord(this.value); if (!c) { $("tpPInfo").textContent = "Não reconheci as coordenadas. Use o formato -27.86, -54.48."; return; } if (LMAP) marcar(c[0], c[1], true); else { LPT = c; infoPonto(); } });
+    $("tpPOk").addEventListener("click", function () {
+      var c = lerCoord($("tpPCoord").value);
+      if (!LPT && c) LPT = c;
+      if (!LPT) { $("tpPInfo").textContent = "Toque no mapa para marcar o ponto, ou cole as coordenadas."; return; }
+      var nome = ($("tpPNome").value || "").trim() || "Minha propriedade", m = ponto(LPT[0], LPT[1], nome);
+      var L2 = (ler("ab_tempo_props") || []).filter(function (q) { return q.n !== nome && slug({ prop: 1, lat: q.lat, lon: q.lon }) !== slug(m); });
+      L2.unshift({ n: nome, lat: m.lat, lon: m.lon }); guardar("ab_tempo_props", L2.slice(0, 4));
+      $("tpPropBox").hidden = true; abrir(m);
+    });
+  }
+
+  // ---------- histórico do clima (ERA5 desde 1991) ----------
+  var HD = null, HS = { ano: null, jan: "verao", ext: "geada" }, hch = [], hReq = 0;
+  var MESC = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var JAN = { verao: { m: [9, 10, 11, 0, 1, 2], vira: true, nome: "Safra de verão" }, safrinha: { m: [1, 2, 3, 4, 5], nome: "Safrinha" }, trigo: { m: [4, 5, 6, 7, 8, 9], nome: "Inverno" } };
+  function addD(s, n) { var d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function historicoAbrir(m) {
+    var id = ++hReq; HD = null;
+    $("tpHS").textContent = "carregando a série desde 1991…";
+    var k = "ab_hist_" + slug(m), c = ler(k);
+    var pr = (c && c.v === 2 && c.em === hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b")) ? Promise.resolve(c.d) :
+      fetch(ARQ + "?latitude=" + m.lat + "&longitude=" + m.lon + "&start_date=1991-01-01&end_date=" + addD(hoje(), -6) + "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=America%2FSao_Paulo")
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { var d = agregar(j.daily); guardar(k, { v: 2, em: hoje().slice(0, 7) + (hoje().slice(8) < "15" ? "a" : "b"), d: d }); return d; });
+    pr.then(function (d) { if (id !== hReq) return; HD = d; if (!HS.ano || d.anos.indexOf(HS.ano) < 0) HS.ano = d.anos[d.anos.length - 1]; histRender(); })
+      .catch(function () { if (id === hReq) $("tpHS").textContent = "não foi possível carregar o histórico agora"; });
+  }
+  function agregar(D) {
+    var ch = {}, ge = {}, ca = {}, fim = D.time[D.time.length - 1], ult = null, mesD = {}, ultT = null;
+    D.time.forEach(function (t, i) {
+      var a = +t.slice(0, 4), mm = +t.slice(5, 7) - 1, p = D.precipitation_sum[i], tn = D.temperature_2m_min[i], tx = D.temperature_2m_max[i];
+      if (p == null && tn == null) return;
+      if (!ch[a]) { ch[a] = Array(12).fill(0); ge[a] = Array(12).fill(0); ca[a] = Array(12).fill(0); }
+      ch[a][mm] += p || 0;
+      if (tn != null && tn <= 2) { ge[a][mm]++; ult = t; ultT = tn; }
+      if (tx != null && tx >= 35) ca[a][mm]++;
+    });
+    var anos = Object.keys(ch).map(Number).sort(), fa = +fim.slice(0, 4), fm = +fim.slice(5, 7) - 1;
+    anos.forEach(function (a) { for (var mm = 0; mm < 12; mm++) { ch[a][mm] = (a > fa || (a === fa && mm > fm)) ? null : Math.round(ch[a][mm] * 10) / 10; if (ch[a][mm] == null) { ge[a][mm] = null; ca[a][mm] = null; } } });
+    return { fim: fim, anos: anos, ch: ch, ge: ge, ca: ca, ult: ult, ultT: ultT };
+  }
+  function normMes() { // média, P10 e P90 de 1991 a 2020 por mês
+    var out = [];
+    for (var mm = 0; mm < 12; mm++) {
+      var v = []; for (var a = 1991; a <= 2020; a++) if (HD.ch[a] && HD.ch[a][mm] != null) v.push(HD.ch[a][mm]);
+      v.sort(function (x, y) { return x - y; });
+      var q = function (p) { var i = (v.length - 1) * p, l = Math.floor(i); return v[l] + (v[Math.min(l + 1, v.length - 1)] - v[l]) * (i - l); };
+      out.push({ m: soma(v) / v.length, p10: q(0.1), p90: q(0.9) });
+    }
+    return out;
+  }
+  function safras(tipo) { // [{rot, a, total, parcial}]
+    var J = JAN[tipo], out = [], fim = HD.fim, fa = +fim.slice(0, 4), fm = +fim.slice(5, 7) - 1, mesIncompleto = fim.slice(8) < "28";
+    HD.anos.forEach(function (a) {
+      var t = 0, n = 0, falta = false;
+      J.m.forEach(function (mm) {
+        var ano = J.vira && mm < 9 ? a + 1 : a, v = HD.ch[ano] ? HD.ch[ano][mm] : null;
+        if (v == null) { falta = true; return; }
+        t += v; n++;
+        if (ano === fa && mm === fm && mesIncompleto) falta = true;
+      });
+      if (n) out.push({ rot: J.vira ? a + "/" + String(a + 1).slice(-2) : String(a), a: a, total: t, parcial: falta });
+    });
+    return out;
+  }
+  function normalPeriodo(ini, fim) { // soma das normais diárias (1991-2020) no período
+    if (!dados || !dados.normal) return null;
+    var t = 0, d = ini; while (d <= fim) { t += nd(dados.normal, d) || 0; d = addD(d, 1); }
+    return t;
+  }
+  function h7() {
+    var N = normMes(), a = HS.ano, v = HD.ch[a] || [];
+    return Object.assign({}, base, {
+      graphic: [marca()], legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: COR.mt, fontSize: 12 }, data: [String(a), "Normal 1991 a 2020"] },
+      grid: { left: 6, right: 8, top: 34, bottom: 6, containLabel: true },
+      xAxis: { type: "category", data: MESC, axisLabel: { color: COR.mt, fontSize: 11.5 }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false } },
+      yAxis: eixoY(),
+      tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var i = ps[0].dataIndex, x = v[i]; return "<b>" + MESC[i] + "/" + a + "</b>" + tl(bola(COR.az), String(a), x == null ? "-" : br(x, 0) + " mm") + tl(bola(COR.mr), "Normal", br(N[i].m, 0) + " mm") + (x != null ? tl("", "Diferença", (x >= N[i].m ? "+" : "") + br(x - N[i].m, 0) + " mm (" + br(x / N[i].m * 100, 0) + "%)") : "") + tl("", "Faixa usual", br(N[i].p10, 0) + " a " + br(N[i].p90, 0) + " mm"); } }),
+      series: [
+        { name: "b0", type: "line", stack: "fx", data: N.map(function (n) { return n.p10; }), symbol: "none", lineStyle: { opacity: 0 }, silent: true, tooltip: { show: false } },
+        { name: "Faixa", type: "line", stack: "fx", data: N.map(function (n) { return n.p90 - n.p10; }), symbol: "none", lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(161,113,73,.13)" }, silent: true },
+        { name: String(a), type: "bar", data: v.map(function (x, i) { return x == null ? null : { value: x, itemStyle: { color: x >= N[i].m ? COR.az : COR.azc, borderRadius: [3, 3, 0, 0] } }; }), barWidth: "56%", itemStyle: { color: COR.az } },
+        { name: "Normal 1991 a 2020", type: "line", data: N.map(function (n) { return Math.round(n.m); }), symbol: "circle", symbolSize: 5, lineStyle: { color: COR.mr, width: 2.2 }, itemStyle: { color: COR.mr } }
+      ]
+    });
+  }
+  function h8() {
+    var S = safras(HS.jan), base9 = S.filter(function (s) { return s.a >= 1991 && s.a <= 2020 && !s.parcial; }), med = soma(base9.map(function (s) { return s.total; })) / Math.max(1, base9.length);
+    return Object.assign({}, base, {
+      graphic: [marca()], grid: { left: 6, right: 8, top: 18, bottom: 6, containLabel: true },
+      xAxis: { type: "category", data: S.map(function (s) { return s.rot; }), axisLabel: { color: COR.mt, fontSize: 11, hideOverlap: true }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false } },
+      yAxis: eixoY(),
+      tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var s = S[ps[0].dataIndex]; return "<b>" + JAN[HS.jan].nome + " " + s.rot + (s.parcial ? " (em andamento)" : "") + "</b>" + tl("", "Chuva", br(s.total, 0) + " mm") + (s.parcial ? "" : tl("", "Contra a média", br(s.total / med * 100, 0) + "%")) + tl("", "Média 1991 a 2020", br(med, 0) + " mm"); } }),
+      series: [{ type: "bar", barWidth: "62%", data: S.map(function (s) { return { value: Math.round(s.total), itemStyle: { color: s.parcial ? "#C9D1CB" : s.total >= med ? COR.vc : COR.mr, borderRadius: [3, 3, 0, 0] } }; }),
+        markLine: { silent: true, symbol: "none", lineStyle: { color: COR.tx, type: [5, 4], width: 1.2 }, label: { formatter: "média " + br(med, 0) + " mm", color: COR.mt, fontSize: 11, position: "insideEndTop" }, data: [{ yAxis: med }] } }]
+    });
+  }
+  function h9() {
+    var ge = HS.ext === "geada", S = [];
+    if (ge) HD.anos.forEach(function (a) { var v = HD.ge[a]; S.push({ rot: String(a), v: soma(v), parcial: v.some(function (x) { return x == null; }) }); });
+    else HD.anos.forEach(function (a) { var t = 0, n = 0; [9, 10, 11, 0, 1, 2].forEach(function (mm) { var ano = mm < 9 ? a + 1 : a, x = HD.ca[ano] ? HD.ca[ano][mm] : null; if (x != null) { t += x; n++; } }); if (n) S.push({ rot: a + "/" + String(a + 1).slice(-2), v: t, parcial: n < 6 }); });
+    var bs = S.filter(function (s) { return !s.parcial && +s.rot.slice(0, 4) <= 2020; }), med = soma(bs.map(function (s) { return s.v; })) / Math.max(1, bs.length), c = ge ? COR.fr : COR.qt;
+    return Object.assign({}, base, {
+      graphic: [marca()], grid: { left: 6, right: 8, top: 18, bottom: 6, containLabel: true },
+      xAxis: { type: "category", data: S.map(function (s) { return s.rot; }), axisLabel: { color: COR.mt, fontSize: 11, hideOverlap: true }, axisLine: { lineStyle: { color: COR.ln } }, axisTick: { show: false } },
+      yAxis: eixoY(),
+      tooltip: Object.assign({}, base.tooltip, { trigger: "axis", formatter: function (ps) { var s = S[ps[0].dataIndex]; return "<b>" + s.rot + (s.parcial ? " (até agora)" : "") + "</b>" + tl("", ge ? "Dias com mínima até 2 °C" : "Dias com máxima de 35 °C ou mais", br(s.v, 0)) + tl("", "Média 1991 a 2020", br(med, 1)); } }),
+      series: [{ type: "bar", barWidth: "62%", data: S.map(function (s) { return { value: s.v, itemStyle: { color: s.parcial ? "#C9D1CB" : c, borderRadius: [3, 3, 0, 0] } }; }),
+        markLine: { silent: true, symbol: "none", lineStyle: { color: COR.tx, type: [5, 4], width: 1.2 }, label: { formatter: "média " + br(med, 1), color: COR.mt, fontSize: 11, position: "insideEndTop" }, data: [{ yAxis: med }] } }]
+    });
+  }
+  function histTabela() {
+    var N = normMes(), h = "<thead><tr><th>Ano</th>" + MESC.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "<th>Total</th></tr></thead><tbody>", tn = soma(N.map(function (n) { return n.m; }));
+    HD.anos.slice().reverse().forEach(function (a) {
+      var v = HD.ch[a], tot = soma(v), parc = v.some(function (x) { return x == null; });
+      h += "<tr><td><b>" + a + (parc ? "*" : "") + "</b></td>" + v.map(function (x, i) {
+        if (x == null) return '<td class="vz"></td>';
+        var r = N[i].m > 3 ? x / N[i].m : 1, cor = r >= 1 ? "rgba(47,109,181," + Math.min(0.55, (r - 1) * 0.5 + 0.06).toFixed(2) + ")" : "rgba(161,113,73," + Math.min(0.55, (1 - r) * 0.6 + 0.06).toFixed(2) + ")";
+        return '<td style="background:' + cor + '">' + br(x, 0) + "</td>";
+      }).join("") + '<td class="t">' + br(tot, 0) + (parc ? "" : '<small class="' + (tot >= tn ? "pos" : "neg") + '">' + br(tot / tn * 100, 0) + "%</small>") + "</td></tr>";
+    });
+    h += '</tbody><tfoot><tr><td><b>Normal</b></td>' + N.map(function (n) { return "<td>" + br(n.m, 0) + "</td>"; }).join("") + '<td class="t">' + br(tn, 0) + "</td></tr></tfoot>";
+    $("hTab").innerHTML = h;
+  }
+  function histKpis() {
+    var N = normMes(), tn = soma(N.map(function (n) { return n.m; })), fim = HD.fim, fa = +fim.slice(0, 4);
+    $("hK1").innerHTML = br(tn, 0) + "<small>mm</small>"; $("hK1s").textContent = "normal de 1991 a 2020";
+    var ano = soma((HD.ch[fa] || []).map(function (x) { return x || 0; })), nA = normalPeriodo(fa + "-01-01", fim);
+    $("hK2l").textContent = "Chuva em " + fa; $("hK2").innerHTML = br(ano, 0) + "<small>mm</small>";
+    $("hK2s").innerHTML = (nA ? '<i class="' + (ano >= nA ? "pos" : "neg") + '">' + br(ano / nA * 100, 0) + "% do normal</i> · " : "") + "até " + dlab(fim);
+    var S = safras("verao"), sa = S[S.length - 1], ini = sa.a + "-10-01", nS = normalPeriodo(ini, fim);
+    if (fim < ini) { sa = S[S.length - 2]; nS = null; }
+    $("hK3l").textContent = "Safra de verão " + sa.rot; $("hK3").innerHTML = br(sa.total, 0) + "<small>mm</small>";
+    $("hK3s").innerHTML = sa.parcial && nS ? '<i class="' + (sa.total >= nS ? "pos" : "neg") + '">' + br(sa.total / nS * 100, 0) + "% do normal</i> · desde 1º/out" : "out a mar";
+    var ng = 0, na = 0; HD.anos.forEach(function (a) { if (a >= 1991 && a <= 2020) { ng += soma(HD.ge[a]); na++; } });
+    $("hK4").textContent = HD.ult ? dlab(HD.ult) + "/" + HD.ult.slice(2, 4) : "nenhuma";
+    $("hK4s").textContent = HD.ult ? "mín. de " + br(HD.ultT, 1) + " °C · média de " + br(ng / na, 1) + " dias por ano" : "sem mínima até 2 °C desde 1991";
+  }
+  function histRender() {
+    if (!HD) return;
+    $("tpHS").textContent = "1991 a " + dlab(HD.fim) + "/" + HD.fim.slice(0, 4) + " · " + rot(atual);
+    var sel = $("hAno"); sel.innerHTML = HD.anos.slice().reverse().map(function (a) { return "<option" + (a === HS.ano ? " selected" : "") + ">" + a + "</option>"; }).join("");
+    if (!hch.length) hch = ["tpG7", "tpG8", "tpG9"].map(function (id) { return echarts.init($(id)); });
+    else hch.forEach(function (c) { c.resize(); });
+    hch[0].setOption(h7(), true); hch[1].setOption(h8(), true); hch[2].setOption(h9(), true);
+    histKpis(); histTabela();
+  }
+  function ligarHist() {
+    $("hAno").addEventListener("change", function () { HS.ano = +this.value; hch[0].setOption(h7(), true); });
+    [["hJan", "j", "jan", 1, h8], ["hExt", "e", "ext", 2, h9]].forEach(function (g) {
+      $(g[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); HS[g[2]] = b.dataset[g[1]]; if (HD) hch[g[3]].setOption(g[4](), true); });
+    });
+  }
+
   function abrir(m, inicial) {
     if (!m) return;
     atual = m; $("tpCidade").value = rot(m);
     window.tpAtual = m; if (window.tpWindy) window.tpWindy(m);
     $("tpTit").textContent = rot(m); $("tpMeta").textContent = "Carregando a previsão…";
-    try { history.replaceState(null, "", location.pathname + "?cidade=" + slug(m)); } catch (e) {}
-    var rec = (ler("ab_tempo_rec") || []).filter(function (s) { return s !== slug(m); }); rec.unshift(slug(m)); guardar("ab_tempo_rec", rec.slice(0, 4)); desenharChips();
+    try { history.replaceState(null, "", location.pathname + (m.prop ? "?lat=" + m.lat.toFixed(4) + "&lon=" + m.lon.toFixed(4) + "&nome=" + encodeURIComponent(m.n) : "?cidade=" + slug(m))); } catch (e) {}
+    if (!m.prop) { var rec = (ler("ab_tempo_rec") || []).filter(function (s) { return s !== slug(m); }); rec.unshift(slug(m)); guardar("ab_tempo_rec", rec.slice(0, 4)); }
+    desenharChips(); historicoAbrir(m);
     MD = null; $("tpMod").hidden = true;
     var pm = modelos(m).catch(function () { return null; });
     Promise.all([previsao(m), normal(m)]).then(function (r) {
       if (atual !== m) return;
-      dados = r[0]; dados.normal = r[1]; render();
+      dados = r[0]; dados.normal = r[1]; render(); if (HD) histKpis();
       pm.then(function (j) { if (atual !== m || !j) return; MD = resumoMod(j, dados.normal); renderMod(); });
       if (!inicial && window.innerWidth < 900) $("tpConteudo").scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function () { $("tpMeta").textContent = "Não foi possível carregar a previsão agora. Tente novamente em instantes."; });
   }
   function baixar(i) {
-    var tit = ["Chuva dia a dia", "Chuva acumulada: previsão x normal", "Temperatura prevista", "Chuva prevista nos polos produtores (15 dias, % do normal)", "", "Chuva prevista por modelo, 7 dias", "Chuva acumulada por modelo, 15 dias"][i];
-    if (i >= 5 && !MD) return;
-    var ch = i === 3 ? mapa : i >= 5 ? chm[i - 5] : charts[i], opt = FN[i](); opt.animation = false;
+    var tit = ["Chuva dia a dia", "Chuva acumulada: previsão x normal", "Temperatura prevista", "Chuva prevista nos polos produtores (15 dias, % do normal)", "", "Chuva prevista por modelo, 7 dias", "Chuva acumulada por modelo, 15 dias", "Chuva por mês em " + HS.ano + " x normal", "Chuva por safra · " + { verao: "verão (out a mar)", safrinha: "safrinha (fev a jun)", trigo: "inverno (mai a out)" }[HS.jan], HS.ext === "geada" ? "Dias com geada por ano (mín. até 2 °C)" : "Dias com máxima de 35 °C ou mais na safra de verão"][i];
+    if (i >= 5 && i <= 6 && !MD) return;
+    if (i >= 7 && !HD) return;
+    var ch = i === 3 ? mapa : i >= 7 ? hch[i - 7] : i >= 5 ? chm[i - 5] : charts[i], opt = FN[i](); opt.animation = false;
     opt.title = { text: tit, subtext: (i === 3 ? "Brasil" : rot(atual)) + " · AgroBasis", left: 8, top: 6, textStyle: { fontFamily: "Sora, Geist, sans-serif", fontSize: 15, fontWeight: 700, color: COR.vd }, subtextStyle: { fontSize: 12, color: COR.mt } };
     if (opt.legend) opt.legend = Object.assign({}, opt.legend, { top: 54, left: 8 });
     if (opt.grid) opt.grid = Object.assign({}, opt.grid, { top: 84, bottom: 30 });
-    opt.graphic = (opt.graphic || []).concat([{ type: "text", right: 12, bottom: 8, style: { text: "agrobasis.com.br · Fonte: Open-Meteo (CC BY 4.0), " + (i >= 5 ? "ECMWF, NOAA, DWD, ECCC, JMA, UK Met Office" : "ERA5"), fill: "#9aa39c", font: "11px Geist, sans-serif" } }]);
+    opt.graphic = (opt.graphic || []).concat([{ type: "text", right: 12, bottom: 8, style: { text: "agrobasis.com.br · Fonte: Open-Meteo (CC BY 4.0), " + (i >= 7 ? "reanálise ERA5 (Copernicus)" : i >= 5 ? "ECMWF, NOAA, DWD, ECCC, JMA, UK Met Office" : "ERA5"), fill: "#9aa39c", font: "11px Geist, sans-serif" } }]);
     ch.setOption(opt, true);
     var url = ch.getDataURL({ type: "png", pixelRatio: 2, backgroundColor: "#fff" });
     ch.setOption(FN[i](), true);
@@ -606,9 +860,10 @@
     $("tpMais").addEventListener("click", function () { var L = $("tpDias"), on = L.classList.toggle("todos"); this.textContent = on ? "Mostrar menos" : "+ " + L.querySelectorAll(".tp-ext").length + " dias"; });
     $("tpJan").addEventListener("click", function (e) { var c = e.target.closest("[data-t]"); if (c) $("tpJinfo").textContent = c.dataset.t; });
     var q = (location.search.match(/[?&]cidade=([a-z0-9-]+)/) || [])[1], rec = ler("ab_tempo_rec") || [];
-    var m = (q && porSlug(q)) || (rec[0] && porSlug(rec[0])) || porNome("Sorriso", "MT");
+    var ql = location.search.match(/[?&]lat=(-?[0-9.]+)&lon=(-?[0-9.]+)(?:&nome=([^&]*))?/), props = ler("ab_tempo_props") || [];
+    var m = ql ? ponto(+ql[1], +ql[2], ql[3] ? decodeURIComponent(ql[3]) : "Ponto marcado") : (q && porSlug(q)) || (!q && props[0] && ponto(props[0].lat, props[0].lon, props[0].n)) || (rec[0] && porSlug(rec[0])) || porNome("Sorriso", "MT");
     abrir(m, true);
-    var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(function () { charts.forEach(function (c) { c.resize(); }); mapa.resize(); rank.resize(); if (MD) renderMod(); }, 150); });
+    var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(function () { charts.forEach(function (c) { c.resize(); }); mapa.resize(); rank.resize(); if (MD) renderMod(); if (HD) histRender(); }, 150); });
   }).catch(function (e) {
     if (window.console) console.error("AgroBasis Tempo:", e);
     $("tpMeta").textContent = "Não foi possível carregar a página agora. Tente novamente em instantes.";
