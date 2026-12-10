@@ -965,7 +965,7 @@
     var pm = modelos(m).catch(function () { return null; });
     Promise.all([previsao(m), normal(m)]).then(function (r) {
       if (atual !== m) return;
-      dados = r[0]; dados.normal = r[1]; render(); if (HD) { histKpis(); lavRender(); }
+      dados = r[0]; dados.normal = r[1]; render(); if (HD) histRender();
       pm.then(function (j) { if (atual !== m || !j) return; MD = resumoMod(j, dados.normal); renderMod(); });
       if (!inicial && window.innerWidth < 900) $("tpConteudo").scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function () { $("tpMeta").textContent = "Não foi possível carregar a previsão agora. Tente novamente em instantes."; });
