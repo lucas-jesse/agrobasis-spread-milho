@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "10/12/2026 07:00",
+  "atualizado_em": "11/12/2026 08:12",
   "fonte": "TradingView (CBOT-ZS1! e BMFBOVESPA-DOL1!), preços de fechamento do dia",
   "unidades": {
     "cbot": "cents de US$ por bushel",
@@ -9,173 +9,173 @@
   "cbot": {
     "ZSF27": {
       "vencimento": "2027-01-14",
-      "cents_bu": 1272.75
+      "cents_bu": 1267.5
     },
     "ZSH27": {
       "vencimento": "2027-03-12",
-      "cents_bu": 1270.0
+      "cents_bu": 1264.0
     },
     "ZSK27": {
       "vencimento": "2027-05-14",
-      "cents_bu": 1271.75
+      "cents_bu": 1266.25
     },
     "ZSN27": {
       "vencimento": "2027-07-14",
-      "cents_bu": 1273.0
+      "cents_bu": 1266.75
     },
     "ZSQ27": {
       "vencimento": "2027-08-13",
-      "cents_bu": 1249.5
+      "cents_bu": 1245.25
     },
     "ZSU27": {
       "vencimento": "2027-09-14",
-      "cents_bu": 1209.0
+      "cents_bu": 1205.25
     },
     "ZSX27": {
       "vencimento": "2027-11-12",
-      "cents_bu": 1202.5
+      "cents_bu": 1198.25
     },
     "ZSF28": {
       "vencimento": "2028-01-14",
-      "cents_bu": 1212.5
+      "cents_bu": 1210.75
     },
     "ZSH28": {
       "vencimento": "2028-03-14",
-      "cents_bu": 1207.5
+      "cents_bu": 1209.75
     },
     "ZSK28": {
       "vencimento": "2028-05-12",
-      "cents_bu": 1210.5
+      "cents_bu": 1212.75
     },
     "ZSN28": {
       "vencimento": "2028-07-14",
-      "cents_bu": 1216.0
+      "cents_bu": 1218.25
     },
     "ZSQ28": {
       "vencimento": "2028-08-14",
-      "cents_bu": 1204.75
+      "cents_bu": 1207.0
     },
     "ZSU28": {
       "vencimento": "2028-09-14",
-      "cents_bu": 1178.25
+      "cents_bu": 1180.0
     },
     "ZSX28": {
       "vencimento": "2028-11-14",
-      "cents_bu": 1176.5
+      "cents_bu": 1174.0
     },
     "ZSF29": {
       "vencimento": "2029-01-12",
-      "cents_bu": 1182.25
+      "cents_bu": 1183.75
     },
     "ZSH29": {
       "vencimento": "2029-03-14",
-      "cents_bu": 1184.0
+      "cents_bu": 1184.75
     },
     "ZSK29": {
       "vencimento": "2029-05-14",
-      "cents_bu": 1190.0
+      "cents_bu": 1189.25
     },
     "ZSN29": {
       "vencimento": "2029-07-13",
-      "cents_bu": 1191.0
+      "cents_bu": 1193.0
     },
     "ZSQ29": {
       "vencimento": "2029-08-14",
-      "cents_bu": 1179.5
+      "cents_bu": 1181.5
     },
     "ZSU29": {
       "vencimento": "2029-09-14",
-      "cents_bu": 1156.0
+      "cents_bu": 1158.0
     },
     "ZSX29": {
       "vencimento": "2029-11-14",
-      "cents_bu": 1161.25
+      "cents_bu": 1162.5
     },
     "ZSN30": {
       "vencimento": "2030-07-12",
-      "cents_bu": 1178.75
+      "cents_bu": 1180.0
     },
     "ZSX30": {
       "vencimento": "2030-11-14",
-      "cents_bu": 1134.0
+      "cents_bu": 1135.25
     }
   },
   "dolar": {
     "DOLF27": {
       "vencimento": "2027-01-04",
-      "brl": 5.714
+      "brl": 5.79
     },
     "DOLG27": {
       "vencimento": "2027-02-01",
-      "brl": 5.7475
+      "brl": 5.8245
     },
     "DOLH27": {
       "vencimento": "2027-03-01",
-      "brl": 5.7745
+      "brl": 5.8515
     },
     "DOLJ27": {
       "vencimento": "2027-04-01",
-      "brl": 5.811
+      "brl": 5.8885
     },
     "DOLK27": {
       "vencimento": "2027-05-03",
-      "brl": 5.8435
+      "brl": 5.9215
     },
     "DOLM27": {
       "vencimento": "2027-06-01",
-      "brl": 5.875
+      "brl": 5.9545
     },
     "DOLN27": {
       "vencimento": "2027-07-01",
-      "brl": 5.912
+      "brl": 5.9925
     },
     "DOLQ27": {
       "vencimento": "2027-08-02",
-      "brl": 5.9455
+      "brl": 6.0265
     },
     "DOLV27": {
       "vencimento": "2027-10-01",
-      "brl": 6.0145
+      "brl": 6.0965
     },
     "DOLF28": {
       "vencimento": "2028-01-03",
-      "brl": 6.111
+      "brl": 6.1945
     },
     "DOLJ28": {
       "vencimento": "2028-04-03",
-      "brl": 6.215
+      "brl": 6.3005
     },
     "DOLN28": {
       "vencimento": "2028-07-03",
-      "brl": 6.3165
+      "brl": 6.404
     },
     "DOLV28": {
       "vencimento": "2028-10-02",
-      "brl": 6.428
+      "brl": 6.517
     },
     "DOLF29": {
       "vencimento": "2029-01-02",
-      "brl": 6.5265
+      "brl": 6.616
     },
     "DOLJ29": {
       "vencimento": "2029-04-02",
-      "brl": 6.6445
+      "brl": 6.74
     },
     "DOLN29": {
       "vencimento": "2029-07-02",
-      "brl": 6.7675
+      "brl": 6.859
     },
     "DOLF30": {
       "vencimento": "2030-01-02",
-      "brl": 7.0145
+      "brl": 7.1075
     },
     "DOLN30": {
       "vencimento": "2030-07-01",
-      "brl": 7.2665
+      "brl": 7.36
     },
     "DOLF31": {
       "vencimento": "2031-01-02",
-      "brl": 7.5435
+      "brl": 7.646
     }
   }
 }
