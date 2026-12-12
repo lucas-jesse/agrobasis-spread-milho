@@ -1,12 +1,12 @@
 {
  "atualizado_em": "2026-12-12",
  "inicio": "2026-11-19",
- "total": 15,
+ "total": 17,
  "resumo": {
   "4s": {
-   "avaliados": 0,
+   "avaliados": 1,
    "acertos": 0,
-   "taxa": null
+   "taxa": 0
   },
   "13s": {
    "avaliados": 0,
@@ -125,7 +125,14 @@
    "percentil": 88.1,
    "regra": "relação esticada em 5 anos",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-11",
+     "valor": 2.7883,
+     "acertou": false,
+     "fechou_pct": -19.0
+    }
+   }
   },
   {
    "id": "basis_milho_ponta_grossa_pr",
@@ -222,6 +229,34 @@
    "lado": "baixo",
    "percentil": 4.0,
    "regra": "extremo para a época",
+   "registrado_em": "2026-12-12",
+   "resultado": {}
+  },
+  {
+   "id": "cbot_soja/cbot_milho",
+   "nome": "Relação soja/milho em Chicago",
+   "unidade": "",
+   "casas": 2,
+   "data": "2026-12-11",
+   "valor": 2.7883,
+   "alvo": 2.4567,
+   "lado": "alto",
+   "percentil": 94.6,
+   "regra": "relação esticada em 5 anos",
+   "registrado_em": "2026-12-12",
+   "resultado": {}
+  },
+  {
+   "id": "soja_reais/milho_b3",
+   "nome": "Relação soja em reais/milho B3",
+   "unidade": "",
+   "casas": 2,
+   "data": "2026-12-11",
+   "valor": 2.3631,
+   "alvo": 2.0073,
+   "lado": "alto",
+   "percentil": 87.7,
+   "regra": "relação esticada em 5 anos",
    "registrado_em": "2026-12-12",
    "resultado": {}
   }
