@@ -1,7 +1,7 @@
 {
- "atualizado_em": "2026-12-11",
+ "atualizado_em": "2026-12-12",
  "inicio": "2026-11-19",
- "total": 12,
+ "total": 15,
  "resumo": {
   "4s": {
    "avaliados": 0,
@@ -181,6 +181,48 @@
    "percentil": 89.3,
    "regra": "relação esticada em 5 anos",
    "registrado_em": "2026-12-05",
+   "resultado": {}
+  },
+  {
+   "id": "basis_soja_santa_rosa",
+   "nome": "Basis da soja em Santa Rosa",
+   "unidade": "c/bu",
+   "casas": 1,
+   "data": "2026-12-10",
+   "valor": 1.6,
+   "alvo": 43.9581,
+   "lado": "baixo",
+   "percentil": 8.9,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-12",
+   "resultado": {}
+  },
+  {
+   "id": "basis_soja_passo_fundo",
+   "nome": "Basis da soja em Passo Fundo",
+   "unidade": "c/bu",
+   "casas": 1,
+   "data": "2026-12-10",
+   "valor": 17.4,
+   "alvo": 62.1613,
+   "lado": "baixo",
+   "percentil": 8.1,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-12",
+   "resultado": {}
+  },
+  {
+   "id": "basis_soja_rondonópolis",
+   "nome": "Basis da soja em Rondonópolis",
+   "unidade": "c/bu",
+   "casas": 1,
+   "data": "2026-12-10",
+   "valor": -125.0,
+   "alvo": -36.9097,
+   "lado": "baixo",
+   "percentil": 4.0,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-12",
    "resultado": {}
   }
  ]
