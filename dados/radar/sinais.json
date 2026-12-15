@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15 05:43",
+ "gerado_em": "2026-12-15 13:13",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,7407, percentil 91 dos últimos 5 anos, com alta de R$ 0,09 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
+    "texto": "O dólar está em R$ 5,7686, percentil 92 dos últimos 5 anos, com queda de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
    },
    {
     "tema": "Relação entre preços",
@@ -40,7 +40,7 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,40/sc a mais que o primeiro, contra R$ 2,60 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,07/sc a mais que o primeiro, contra R$ 2,71 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
@@ -165,14 +165,6 @@
    "texto": "Basis de balcão da soja fraco para a época em 1 praça, em c/bu: Não-Me-Toque RS -113,1 (média da época -23,9)."
   },
   {
-   "tipo": "serie",
-   "id": "carrego_ccm",
-   "painel": "/dashboards/spread-milho-b3/",
-   "data": "2026-12-11",
-   "intensidade": 50.0,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,40 R$/sc, percentil 100 para esta época do ano nos últimos 5 anos (média da época 2,60); percentil 97 em 5 anos."
-  },
-  {
    "tipo": "razao",
    "id": "cbot_soja/cbot_milho",
    "painel": "/dashboards/posicao-fundos-cftc/",
@@ -190,6 +182,14 @@
   },
   {
    "tipo": "serie",
+   "id": "carrego_ccm",
+   "painel": "/dashboards/spread-milho-b3/",
+   "data": "2026-12-15",
+   "intensidade": 48.4,
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,07 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,71); percentil 95 em 5 anos."
+  },
+  {
+   "tipo": "serie",
    "id": "fundos_farelo",
    "painel": "/dashboards/posicao-fundos-cftc/",
    "data": "2026-12-08",
@@ -203,6 +203,14 @@
    "data": "2026-12-10",
    "intensidade": 44.2,
    "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
+  },
+  {
+   "tipo": "serie",
+   "id": "dolar",
+   "painel": "/dashboards/curva-do-dolar/",
+   "data": "2026-12-14",
+   "intensidade": 42.4,
+   "texto": "Dólar (PTAX): 5,7686 R$/US$, percentil 92 em 5 anos."
   },
   {
    "tipo": "basis",
@@ -235,14 +243,6 @@
    "data": "2026-12-08",
    "intensidade": 42,
    "texto": "Soja Chicago em reais: 160,93 R$/sc, máxima de 52 semanas."
-  },
-  {
-   "tipo": "serie",
-   "id": "dolar",
-   "painel": "/dashboards/curva-do-dolar/",
-   "data": "2026-12-11",
-   "intensidade": 41.4,
-   "texto": "Dólar (PTAX): 5,7407 R$/US$, percentil 91 em 5 anos."
   },
   {
    "tipo": "razao",
@@ -439,12 +439,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-11",
-   "valor": 5.7407,
-   "pct_5a": 91.4,
-   "var_1s": 0.0473,
-   "var_4s": 0.0889,
-   "pct_var_4s": 68.2,
+   "data": "2026-12-14",
+   "valor": 5.7686,
+   "pct_5a": 92.4,
+   "var_1s": 0.0279,
+   "var_4s": -0.1203,
+   "pct_var_4s": 23.6,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -507,17 +507,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-11",
-   "valor": 5.4,
-   "pct_5a": 96.6,
-   "var_1s": 1.35,
-   "var_4s": 2.13,
-   "pct_var_4s": 83.8,
-   "var_4s_recorde_desde": "05/2026",
+   "data": "2026-12-15",
+   "valor": 5.07,
+   "pct_5a": 95.2,
+   "var_1s": -0.33,
+   "var_4s": -0.47,
+   "pct_var_4s": 35.7,
+   "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 100.0,
-   "media_epoca": 2.5987
+   "pct_epoca": 98.4,
+   "media_epoca": 2.7084
   },
   {
    "id": "basis_soja_santa_rosa",
@@ -1534,7 +1534,7 @@
    "pct_5a": 75.9,
    "var_1s": 4.889,
    "var_4s": 9.751,
-   "pct_var_4s": 89.9,
+   "pct_var_4s": 90.2,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": true,
    "min_52s": false
