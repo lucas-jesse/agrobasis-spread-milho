@@ -1,51 +1,51 @@
 {
  "data": "2026-12-15",
- "gerado_em_brt": "2026-12-15 12:05",
+ "gerado_em_brt": "2026-12-15 12:08",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
    "compl": "jan/27",
-   "preco": 1241.0,
+   "preco": 1241.75,
    "anterior": 1254.0,
    "formato": "usbu",
-   "var_pct": -1.0367,
+   "var_pct": -0.9769,
    "chave": "soja"
   },
   {
    "nome": "Milho",
    "compl": "mar/27",
-   "preco": 444.0,
+   "preco": 443.75,
    "anterior": 445.0,
    "formato": "usbu",
-   "var_pct": -0.2247,
+   "var_pct": -0.2809,
    "chave": "milho"
   },
   {
    "nome": "Trigo",
    "compl": "mar/27",
-   "preco": 553.5,
+   "preco": 553.25,
    "anterior": 556.5,
    "formato": "usbu",
-   "var_pct": -0.5391,
+   "var_pct": -0.584,
    "chave": "trigo"
   },
   {
    "nome": "Farelo de soja",
    "compl": "jan/27",
-   "preco": 338.5,
+   "preco": 338.8,
    "anterior": 342.8,
    "formato": "ust",
-   "var_pct": -1.2544,
+   "var_pct": -1.1669,
    "chave": "farelo"
   },
   {
    "nome": "Óleo de soja",
    "compl": "jan/27",
-   "preco": 55.35,
+   "preco": 55.23,
    "anterior": 55.67,
    "formato": "uslb",
-   "var_pct": -0.5748,
+   "var_pct": -0.7904,
    "chave": "oleo"
   }
  ],
@@ -53,28 +53,28 @@
   {
    "nome": "Milho B3",
    "compl": "jan/27",
-   "preco": 67.67,
+   "preco": 67.69,
    "anterior": 67.93,
    "formato": "rssc",
-   "var_pct": -0.3827,
+   "var_pct": -0.3533,
    "chave": "milho_b3"
   },
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.776,
+   "preco": 5.773,
    "anterior": 5.7705,
    "formato": "rs4",
-   "var_pct": 0.0953,
+   "var_pct": 0.0433,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 164134.74,
+   "preco": 164609.55,
    "anterior": 163550.43,
    "formato": "pts",
-   "var_pct": 0.3573,
+   "var_pct": 0.6476,
    "chave": "ibov"
   }
  ],
@@ -82,10 +82,10 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 105.898,
+   "preco": 105.916,
    "anterior": 105.927,
    "formato": "pts2",
-   "var_pct": -0.0274,
+   "var_pct": -0.0104,
    "chave": "dxy"
   },
   {
