@@ -1,42 +1,42 @@
 {
  "data": "2026-12-15",
- "gerado_em_brt": "2026-12-15 12:08",
+ "gerado_em_brt": "2026-12-15 12:10",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
    "compl": "jan/27",
-   "preco": 1241.75,
+   "preco": 1242.75,
    "anterior": 1254.0,
    "formato": "usbu",
-   "var_pct": -0.9769,
+   "var_pct": -0.8971,
    "chave": "soja"
   },
   {
    "nome": "Milho",
    "compl": "mar/27",
-   "preco": 443.75,
+   "preco": 444.5,
    "anterior": 445.0,
    "formato": "usbu",
-   "var_pct": -0.2809,
+   "var_pct": -0.1124,
    "chave": "milho"
   },
   {
    "nome": "Trigo",
    "compl": "mar/27",
-   "preco": 553.25,
+   "preco": 554.25,
    "anterior": 556.5,
    "formato": "usbu",
-   "var_pct": -0.584,
+   "var_pct": -0.4043,
    "chave": "trigo"
   },
   {
    "nome": "Farelo de soja",
    "compl": "jan/27",
-   "preco": 338.8,
+   "preco": 339.0,
    "anterior": 342.8,
    "formato": "ust",
-   "var_pct": -1.1669,
+   "var_pct": -1.1085,
    "chave": "farelo"
   },
   {
@@ -62,19 +62,19 @@
   {
    "nome": "Dólar comercial",
    "compl": "venda",
-   "preco": 5.773,
+   "preco": 5.7729,
    "anterior": 5.7705,
    "formato": "rs4",
-   "var_pct": 0.0433,
+   "var_pct": 0.0416,
    "chave": "usdbrl"
   },
   {
    "nome": "Ibovespa",
    "compl": "pontos",
-   "preco": 164609.55,
+   "preco": 164520.8,
    "anterior": 163550.43,
    "formato": "pts",
-   "var_pct": 0.6476,
+   "var_pct": 0.5933,
    "chave": "ibov"
   }
  ],
@@ -82,10 +82,10 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 105.916,
+   "preco": 105.911,
    "anterior": 105.927,
    "formato": "pts2",
-   "var_pct": -0.0104,
+   "var_pct": -0.0151,
    "chave": "dxy"
   },
   {
