@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-12 23:59",
+ "gerado_em": "2026-12-15 05:43",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -43,19 +43,11 @@
     "texto": "Na B3, o segundo vencimento do milho paga R$ 5,40/sc a mais que o primeiro, contra R$ 2,60 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
-  "novidades": [
-   "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5).",
-   "Posição dos fundos em milho: -113.738 contratos, mínima de 52 semanas.",
-   "Milho B3 em dólar: 11,86 US$/sc, mínima de 52 semanas.",
-   "Soja Chicago em reais: 160,93 R$/sc, máxima de 52 semanas.",
-   "Relação soja em reais/milho B3 em 2,36, percentil 88 em 5 anos (média 2,01), esticada para alta."
-  ],
-  "sairam": [
-   "Peso do óleo no valor do esmagamento: 45,1 %, variação de -5,6 em 4 semanas, movimento tão forte não acontecia desde 11/2023."
-  ]
+  "novidades": [],
+  "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-11 08:47",
+  "gerado_em": "2026-12-12 23:59",
   "destaques": [
    {
     "tipo": "basis",
@@ -69,41 +61,41 @@
     "tipo": "serie",
     "id": "carrego_ccm",
     "painel": "/dashboards/spread-milho-b3/",
-    "data": "2026-12-10",
+    "data": "2026-12-11",
     "intensidade": 50.0,
-    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,33 R$/sc, percentil 100 para esta época do ano nos últimos 5 anos (média da época 2,56); percentil 96 em 5 anos."
+    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,40 R$/sc, percentil 100 para esta época do ano nos últimos 5 anos (média da época 2,60); percentil 97 em 5 anos."
    },
    {
     "tipo": "razao",
     "id": "cbot_soja/cbot_milho",
     "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-04",
-    "intensidade": 46.2,
-    "texto": "Relação soja/milho em Chicago em 2,76, percentil 91 em 5 anos (média 2,45), esticada para alta. Nas 11 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 91% dos casos nas 13 semanas seguintes (movimento médio da relação: -5,9%)."
-   },
-   {
-    "tipo": "serie",
-    "id": "peso_oleo",
-    "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-01",
-    "intensidade": 45,
-    "texto": "Peso do óleo no valor do esmagamento: 45,1 %, variação de -5,6 em 4 semanas, movimento tão forte não acontecia desde 11/2023."
-   },
-   {
-    "tipo": "serie",
-    "id": "fundos_farelo",
-    "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-01",
-    "intensidade": 44.6,
-    "texto": "Posição dos fundos em farelo: 149.044 contratos, percentil 95 em 5 anos."
+    "data": "2026-12-11",
+    "intensidade": 49.6,
+    "texto": "Relação soja/milho em Chicago em 2,79, percentil 95 em 5 anos (média 2,46), esticada para alta. Nas 9 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 89% dos casos nas 13 semanas seguintes (movimento médio da relação: -6,2%)."
    },
    {
     "tipo": "basis",
     "id": "/dashboards/basis-soja-brasil/",
     "painel": "/dashboards/basis-soja-brasil/",
-    "data": "2026-11-27",
-    "intensidade": 42.5,
-    "texto": "Basis da soja forte para a época em 1 praça, em c/bu: Paranaguá 149,5 (média da época 91,8)."
+    "data": "2026-12-10",
+    "intensidade": 49.0,
+    "texto": "Basis da soja fraco para a época em 3 praças, em c/bu: Rondonópolis -125,0 (média da época -36,9); Passo Fundo 17,4 (média da época 62,2); Santa Rosa 1,6 (média da época 44,0)."
+   },
+   {
+    "tipo": "serie",
+    "id": "fundos_farelo",
+    "painel": "/dashboards/posicao-fundos-cftc/",
+    "data": "2026-12-08",
+    "intensidade": 44.3,
+    "texto": "Posição dos fundos em farelo: 148.390 contratos, percentil 94 em 5 anos."
+   },
+   {
+    "tipo": "basis",
+    "id": "/dashboards/basis-milho-brasil/",
+    "painel": "/dashboards/basis-milho-brasil/",
+    "data": "2026-12-10",
+    "intensidade": 44.2,
+    "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
    },
    {
     "tipo": "basis",
@@ -115,19 +107,51 @@
    },
    {
     "tipo": "serie",
+    "id": "fundos_milho",
+    "painel": "/dashboards/posicao-fundos-cftc/",
+    "data": "2026-12-08",
+    "intensidade": 42,
+    "texto": "Posição dos fundos em milho: -113.738 contratos, mínima de 52 semanas."
+   },
+   {
+    "tipo": "serie",
+    "id": "milho_b3_usd",
+    "painel": "/dashboards/milho-b3-x-dolar/",
+    "data": "2026-12-11",
+    "intensidade": 42,
+    "texto": "Milho B3 em dólar: 11,86 US$/sc, mínima de 52 semanas."
+   },
+   {
+    "tipo": "serie",
+    "id": "soja_reais",
+    "painel": "/dashboards/termometro-de-venda/",
+    "data": "2026-12-08",
+    "intensidade": 42,
+    "texto": "Soja Chicago em reais: 160,93 R$/sc, máxima de 52 semanas."
+   },
+   {
+    "tipo": "serie",
     "id": "dolar",
     "painel": "/dashboards/curva-do-dolar/",
-    "data": "2026-12-10",
-    "intensidade": 41.1,
-    "texto": "Dólar (PTAX): 5,7344 R$/US$, percentil 91 em 5 anos."
+    "data": "2026-12-11",
+    "intensidade": 41.4,
+    "texto": "Dólar (PTAX): 5,7407 R$/US$, percentil 91 em 5 anos."
    },
    {
     "tipo": "razao",
     "id": "cbot_soja/cbot_trigo",
     "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-04",
-    "intensidade": 39.3,
-    "texto": "Relação soja/trigo em Chicago em 2,15, percentil 89 em 5 anos (média 1,92), esticada para alta."
+    "data": "2026-12-11",
+    "intensidade": 41.2,
+    "texto": "Relação soja/trigo em Chicago em 2,18, percentil 91 em 5 anos (média 1,92), esticada para alta. Nas 9 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 44% dos casos nas 13 semanas seguintes (movimento médio da relação: -0,6%)."
+   },
+   {
+    "tipo": "razao",
+    "id": "soja_reais/milho_b3",
+    "painel": "/dashboards/termometro-de-venda/",
+    "data": "2026-12-11",
+    "intensidade": 37.7,
+    "texto": "Relação soja em reais/milho B3 em 2,36, percentil 88 em 5 anos (média 2,01), esticada para alta."
    }
   ]
  },
