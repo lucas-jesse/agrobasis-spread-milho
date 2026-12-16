@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-16 02:03",
+ "gerado_em": "2026-12-16 06:57",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,7686, percentil 92 dos últimos 5 anos, com queda de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
+    "texto": "O dólar está em R$ 5,7868, percentil 94 dos últimos 5 anos, com queda de R$ 0,10 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
    },
    {
     "tema": "Relação entre preços",
@@ -40,7 +40,7 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,07/sc a mais que o primeiro, contra R$ 2,71 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,94/sc a mais que o primeiro, contra R$ 2,71 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
@@ -186,7 +186,7 @@
    "painel": "/dashboards/spread-milho-b3/",
    "data": "2026-12-15",
    "intensidade": 48.4,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,07 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,71); percentil 95 em 5 anos."
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,94 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,71); percentil 94 em 5 anos."
   },
   {
    "tipo": "serie",
@@ -208,9 +208,9 @@
    "tipo": "serie",
    "id": "dolar",
    "painel": "/dashboards/curva-do-dolar/",
-   "data": "2026-12-14",
-   "intensidade": 42.4,
-   "texto": "Dólar (PTAX): 5,7686 R$/US$, percentil 92 em 5 anos."
+   "data": "2026-12-15",
+   "intensidade": 43.7,
+   "texto": "Dólar (PTAX): 5,7868 R$/US$, percentil 94 em 5 anos."
   },
   {
    "tipo": "basis",
@@ -232,9 +232,9 @@
    "tipo": "serie",
    "id": "milho_b3_usd",
    "painel": "/dashboards/milho-b3-x-dolar/",
-   "data": "2026-12-11",
+   "data": "2026-12-15",
    "intensidade": 42,
-   "texto": "Milho B3 em dólar: 11,86 US$/sc, mínima de 52 semanas."
+   "texto": "Milho B3 em dólar: 11,65 US$/sc, mínima de 52 semanas."
   },
   {
    "tipo": "serie",
@@ -439,12 +439,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-14",
-   "valor": 5.7686,
-   "pct_5a": 92.4,
-   "var_1s": 0.0279,
-   "var_4s": -0.1203,
-   "pct_var_4s": 23.6,
+   "data": "2026-12-15",
+   "valor": 5.7868,
+   "pct_5a": 93.7,
+   "var_1s": 0.0461,
+   "var_4s": -0.1021,
+   "pct_var_4s": 26.9,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -456,12 +456,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-11",
-   "valor": 68.1,
-   "pct_5a": 40.9,
-   "var_1s": -1.0,
-   "var_4s": -2.61,
-   "pct_var_4s": 26.9,
+   "data": "2026-12-15",
+   "valor": 67.42,
+   "pct_5a": 38.1,
+   "var_1s": -0.68,
+   "var_4s": -4.03,
+   "pct_var_4s": 18.1,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -473,13 +473,13 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-11",
-   "valor": 11.86,
-   "pct_5a": 22.3,
-   "var_1s": -0.28,
-   "var_4s": -0.65,
-   "pct_var_4s": 26.9,
-   "var_4s_recorde_desde": "10/2026",
+   "data": "2026-12-15",
+   "valor": 11.65,
+   "pct_5a": 17.8,
+   "var_1s": -0.21,
+   "var_4s": -0.48,
+   "pct_var_4s": 30.4,
+   "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": true
   },
@@ -490,12 +490,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-11",
-   "valor": 1.37,
-   "pct_5a": 35.0,
-   "var_1s": 0.1,
-   "var_4s": -0.62,
-   "pct_var_4s": 28.2,
+   "data": "2026-12-15",
+   "valor": 1.17,
+   "pct_5a": 30.7,
+   "var_1s": -0.2,
+   "var_4s": -0.59,
+   "pct_var_4s": 29.4,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -508,11 +508,11 @@
    "tipo": "spread",
    "casas": 2,
    "data": "2026-12-15",
-   "valor": 5.07,
-   "pct_5a": 95.2,
-   "var_1s": -0.33,
-   "var_4s": -0.47,
-   "pct_var_4s": 35.7,
+   "valor": 4.94,
+   "pct_5a": 94.3,
+   "var_1s": -0.46,
+   "var_4s": -0.6,
+   "pct_var_4s": 33.1,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false,
@@ -1611,9 +1611,9 @@
    "a": "dolar",
    "b": "milho_b3",
    "nome": "dólar e milho B3",
-   "data": "2026-12-11",
+   "data": "2026-12-18",
    "corr_6m": 0.2,
-   "corr_3a": 0.16,
+   "corr_3a": 0.15,
    "quebra_corr": false
   },
   {
