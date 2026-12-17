@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-16 17:19",
+ "gerado_em": "2026-12-16 23:47",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,19 +16,19 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,7868, percentil 94 dos últimos 5 anos, com queda de R$ 0,10 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
+    "texto": "O dólar está em R$ 5,7691, percentil 92 dos últimos 5 anos, com queda de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
    },
    {
     "tema": "Relação entre preços",
-    "texto": "A relação soja/milho em Chicago está em 2,79, contra média de 2,46 em 5 anos: a soja está cara em relação ao milho. Historicamente o padrão é forte: em 89% das 9 vezes anteriores, a relação voltou nas 13 semanas seguintes."
+    "texto": "A relação soja/milho em Chicago está em 2,82, contra média de 2,46 em 5 anos: a soja está cara em relação ao milho. Historicamente o padrão é forte: em 86% das 7 vezes anteriores, a relação voltou nas 13 semanas seguintes."
    },
    {
     "tema": "Relação entre preços",
-    "texto": "A relação soja/trigo em Chicago está em 2,18, contra média de 1,92 em 5 anos: a soja está cara em relação ao trigo. Historicamente o padrão é fraco: em 44% das 9 vezes anteriores, a relação voltou nas 13 semanas seguintes."
+    "texto": "A relação soja/trigo em Chicago está em 2,25, contra média de 1,92 em 5 anos: a soja está cara em relação ao trigo. Historicamente o padrão é fraco: em 50% das 12 vezes anteriores, a relação voltou nas 13 semanas seguintes."
    },
    {
     "tema": "Relação entre preços",
-    "texto": "A relação soja em reais/milho B3 está em 2,36, contra média de 2,01 em 5 anos: a soja em reais está cara em relação ao milho B3."
+    "texto": "A relação soja em reais/milho B3 está em 2,38, contra média de 2,01 em 5 anos: a soja em reais está cara em relação ao milho B3."
    },
    {
     "tema": "Basis do milho",
@@ -40,11 +40,16 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,94/sc a mais que o primeiro, contra R$ 2,71 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,26/sc a mais que o primeiro, contra R$ 2,70 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
-  "novidades": [],
-  "sairam": []
+  "novidades": [
+   "Margem de esmagamento em Chicago: 1,13 US$/bu, mínima de 52 semanas."
+  ],
+  "sairam": [
+   "Carrego do milho B3 (2º menos 1º vencimento): 5,07 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,71); percentil 95 em 5 anos.",
+   "Soja Chicago em reais: 160,93 R$/sc, máxima de 52 semanas."
+  ]
  },
  "anterior_do_dia": {
   "gerado_em": "2026-12-15 13:13",
@@ -157,20 +162,20 @@
  },
  "destaques": [
   {
+   "tipo": "razao",
+   "id": "cbot_soja/cbot_milho",
+   "painel": "/dashboards/posicao-fundos-cftc/",
+   "data": "2026-12-18",
+   "intensidade": 51.2,
+   "texto": "Relação soja/milho em Chicago em 2,82, percentil 96 em 5 anos (média 2,46), esticada para alta. Nas 7 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 86% dos casos nas 13 semanas seguintes (movimento médio da relação: -5,9%)."
+  },
+  {
    "tipo": "basis",
    "id": "/dashboards/basis-balcao-soja/",
    "painel": "/dashboards/basis-balcao-soja/",
    "data": "2026-11-11",
    "intensidade": 51.0,
    "texto": "Basis de balcão da soja fraco para a época em 1 praça, em c/bu: Não-Me-Toque RS -113,1 (média da época -23,9)."
-  },
-  {
-   "tipo": "razao",
-   "id": "cbot_soja/cbot_milho",
-   "painel": "/dashboards/posicao-fundos-cftc/",
-   "data": "2026-12-11",
-   "intensidade": 49.6,
-   "texto": "Relação soja/milho em Chicago em 2,79, percentil 95 em 5 anos (média 2,46), esticada para alta. Nas 9 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 89% dos casos nas 13 semanas seguintes (movimento médio da relação: -6,2%)."
   },
   {
    "tipo": "basis",
@@ -181,20 +186,12 @@
    "texto": "Basis da soja fraco para a época em 3 praças, em c/bu: Rondonópolis -125,0 (média da época -36,9); Passo Fundo 17,4 (média da época 62,2); Santa Rosa 1,6 (média da época 44,0)."
   },
   {
-   "tipo": "serie",
-   "id": "carrego_ccm",
-   "painel": "/dashboards/spread-milho-b3/",
-   "data": "2026-12-15",
-   "intensidade": 48.4,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,94 R$/sc, percentil 98 para esta época do ano nos últimos 5 anos (média da época 2,71); percentil 94 em 5 anos."
-  },
-  {
-   "tipo": "serie",
-   "id": "fundos_farelo",
+   "tipo": "razao",
+   "id": "cbot_soja/cbot_trigo",
    "painel": "/dashboards/posicao-fundos-cftc/",
-   "data": "2026-12-08",
-   "intensidade": 44.3,
-   "texto": "Posição dos fundos em farelo: 148.390 contratos, percentil 94 em 5 anos."
+   "data": "2026-12-18",
+   "intensidade": 45.0,
+   "texto": "Relação soja/trigo em Chicago em 2,25, percentil 95 em 5 anos (média 1,92), esticada para alta. Nas 12 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 50% dos casos nas 13 semanas seguintes (movimento médio da relação: -2,9%)."
   },
   {
    "tipo": "basis",
@@ -208,9 +205,9 @@
    "tipo": "serie",
    "id": "dolar",
    "painel": "/dashboards/curva-do-dolar/",
-   "data": "2026-12-15",
-   "intensidade": 43.7,
-   "texto": "Dólar (PTAX): 5,7868 R$/US$, percentil 94 em 5 anos."
+   "data": "2026-12-16",
+   "intensidade": 42.4,
+   "texto": "Dólar (PTAX): 5,7691 R$/US$, percentil 92 em 5 anos."
   },
   {
    "tipo": "basis",
@@ -222,43 +219,43 @@
   },
   {
    "tipo": "serie",
+   "id": "fundos_farelo",
+   "painel": "/dashboards/posicao-fundos-cftc/",
+   "data": "2026-12-14",
+   "intensidade": 42.3,
+   "texto": "Posição dos fundos em farelo: 139.876 contratos, percentil 92 em 5 anos."
+  },
+  {
+   "tipo": "serie",
    "id": "fundos_milho",
    "painel": "/dashboards/posicao-fundos-cftc/",
-   "data": "2026-12-08",
+   "data": "2026-12-14",
    "intensidade": 42,
-   "texto": "Posição dos fundos em milho: -113.738 contratos, mínima de 52 semanas."
+   "texto": "Posição dos fundos em milho: -149.599 contratos, mínima de 52 semanas."
   },
   {
    "tipo": "serie",
    "id": "milho_b3_usd",
    "painel": "/dashboards/milho-b3-x-dolar/",
-   "data": "2026-12-15",
+   "data": "2026-12-16",
    "intensidade": 42,
-   "texto": "Milho B3 em dólar: 11,65 US$/sc, mínima de 52 semanas."
+   "texto": "Milho B3 em dólar: 11,61 US$/sc, mínima de 52 semanas."
   },
   {
    "tipo": "serie",
-   "id": "soja_reais",
-   "painel": "/dashboards/termometro-de-venda/",
-   "data": "2026-12-08",
-   "intensidade": 42,
-   "texto": "Soja Chicago em reais: 160,93 R$/sc, máxima de 52 semanas."
-  },
-  {
-   "tipo": "razao",
-   "id": "cbot_soja/cbot_trigo",
+   "id": "margem_esmagamento",
    "painel": "/dashboards/posicao-fundos-cftc/",
-   "data": "2026-12-11",
-   "intensidade": 41.2,
-   "texto": "Relação soja/trigo em Chicago em 2,18, percentil 91 em 5 anos (média 1,92), esticada para alta. Nas 9 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 44% dos casos nas 13 semanas seguintes (movimento médio da relação: -0,6%)."
+   "data": "2026-12-14",
+   "intensidade": 42,
+   "texto": "Margem de esmagamento em Chicago: 1,13 US$/bu, mínima de 52 semanas."
   },
   {
    "tipo": "razao",
    "id": "soja_reais/milho_b3",
    "painel": "/dashboards/termometro-de-venda/",
-   "data": "2026-12-11",
-   "intensidade": 37.7,
-   "texto": "Relação soja em reais/milho B3 em 2,36, percentil 88 em 5 anos (média 2,01), esticada para alta."
+   "data": "2026-12-18",
+   "intensidade": 38.5,
+   "texto": "Relação soja em reais/milho B3 em 2,38, percentil 88 em 5 anos (média 2,01), esticada para alta."
   }
  ],
  "series": [
@@ -269,12 +266,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 12.645,
-   "pct_5a": 55.6,
-   "var_1s": -0.065,
-   "var_4s": 0.365,
-   "pct_var_4s": 74.7,
+   "data": "2026-12-14",
+   "valor": 12.54,
+   "pct_5a": 54.8,
+   "var_1s": -0.105,
+   "var_4s": 0.285,
+   "pct_var_4s": 69.0,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -286,13 +283,13 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 4.535,
-   "pct_5a": 41.0,
-   "var_1s": -0.07,
-   "var_4s": 0.045,
-   "pct_var_4s": 54.2,
-   "var_4s_recorde_desde": "09/2026",
+   "data": "2026-12-14",
+   "valor": 4.45,
+   "pct_5a": 33.7,
+   "var_1s": -0.085,
+   "var_4s": -0.0175,
+   "pct_var_4s": 42.7,
+   "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -303,13 +300,13 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 5.7975,
-   "pct_5a": 37.9,
-   "var_1s": -0.12,
-   "var_4s": -0.13,
-   "pct_var_4s": 37.5,
-   "var_4s_recorde_desde": "10/2026",
+   "data": "2026-12-14",
+   "valor": 5.565,
+   "pct_5a": 26.1,
+   "var_1s": -0.2325,
+   "var_4s": -0.5375,
+   "pct_var_4s": 8.8,
+   "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -320,12 +317,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 352.1,
-   "pct_5a": 51.3,
-   "var_1s": -11.3,
-   "var_4s": 25.6,
-   "pct_var_4s": 88.3,
+   "data": "2026-12-14",
+   "valor": 342.8,
+   "pct_5a": 48.3,
+   "var_1s": -9.3,
+   "var_4s": 9.6,
+   "pct_var_4s": 70.5,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -337,12 +334,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "preco",
    "casas": 3,
-   "data": "2026-12-08",
-   "valor": 0.58,
-   "pct_5a": 56.3,
-   "var_1s": -0.0164,
-   "var_4s": -0.0477,
-   "pct_var_4s": 8.0,
+   "data": "2026-12-14",
+   "valor": 0.5567,
+   "pct_5a": 51.0,
+   "var_1s": -0.0233,
+   "var_4s": -0.0646,
+   "pct_var_4s": 4.0,
    "var_4s_recorde_desde": "07/2026",
    "max_52s": false,
    "min_52s": false
@@ -354,12 +351,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "posicao",
    "casas": 0,
-   "data": "2026-12-08",
-   "valor": 133904.0,
-   "pct_5a": 73.9,
-   "var_1s": -12443.0,
-   "var_4s": 16318.0,
-   "pct_var_4s": 65.7,
+   "data": "2026-12-14",
+   "valor": 138020.0,
+   "pct_5a": 74.3,
+   "var_1s": 4116.0,
+   "var_4s": 24390.0,
+   "pct_var_4s": 70.7,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -371,13 +368,13 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "posicao",
    "casas": 0,
-   "data": "2026-12-08",
-   "valor": -113738.0,
-   "pct_5a": 25.7,
-   "var_1s": -28313.0,
-   "var_4s": -91110.0,
-   "pct_var_4s": 16.5,
-   "var_4s_recorde_desde": "10/2026",
+   "data": "2026-12-14",
+   "valor": -149599.0,
+   "pct_5a": 19.9,
+   "var_1s": -35861.0,
+   "var_4s": -115737.0,
+   "pct_var_4s": 11.9,
+   "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": true
   },
@@ -388,12 +385,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "posicao",
    "casas": 0,
-   "data": "2026-12-08",
-   "valor": -76629.0,
-   "pct_5a": 33.7,
-   "var_1s": 7290.0,
-   "var_4s": 4421.0,
-   "pct_var_4s": 60.5,
+   "data": "2026-12-14",
+   "valor": -75518.0,
+   "pct_5a": 35.2,
+   "var_1s": 1111.0,
+   "var_4s": 9318.0,
+   "pct_var_4s": 66.3,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -405,12 +402,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "posicao",
    "casas": 0,
-   "data": "2026-12-08",
-   "valor": 148390.0,
-   "pct_5a": 94.3,
-   "var_1s": -654.0,
-   "var_4s": 81737.0,
-   "pct_var_4s": 96.7,
+   "data": "2026-12-14",
+   "valor": 139876.0,
+   "pct_5a": 92.3,
+   "var_1s": -8514.0,
+   "var_4s": 59266.0,
+   "pct_var_4s": 92.7,
    "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
@@ -422,13 +419,13 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "posicao",
    "casas": 0,
-   "data": "2026-12-08",
-   "valor": 2150.0,
+   "data": "2026-12-14",
+   "valor": 1851.0,
    "pct_5a": 32.6,
-   "var_1s": 3479.0,
-   "var_4s": -17412.0,
-   "pct_var_4s": 29.7,
-   "var_4s_recorde_desde": "10/2026",
+   "var_1s": -299.0,
+   "var_4s": -13283.0,
+   "pct_var_4s": 35.6,
+   "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -439,12 +436,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-15",
-   "valor": 5.7868,
-   "pct_5a": 93.7,
-   "var_1s": 0.0461,
-   "var_4s": -0.1021,
-   "pct_var_4s": 26.9,
+   "data": "2026-12-16",
+   "valor": 5.7691,
+   "pct_5a": 92.4,
+   "var_1s": 0.0284,
+   "var_4s": -0.1198,
+   "pct_var_4s": 23.9,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -456,12 +453,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-15",
-   "valor": 67.42,
-   "pct_5a": 38.1,
-   "var_1s": -0.68,
-   "var_4s": -4.03,
-   "pct_var_4s": 18.1,
+   "data": "2026-12-16",
+   "valor": 67.0,
+   "pct_5a": 35.8,
+   "var_1s": -1.1,
+   "var_4s": -4.45,
+   "pct_var_4s": 14.9,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -473,12 +470,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-15",
-   "valor": 11.65,
-   "pct_5a": 17.8,
-   "var_1s": -0.21,
-   "var_4s": -0.48,
-   "pct_var_4s": 30.4,
+   "data": "2026-12-16",
+   "valor": 11.61,
+   "pct_5a": 16.8,
+   "var_1s": -0.25,
+   "var_4s": -0.52,
+   "pct_var_4s": 30.1,
    "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": true
@@ -490,13 +487,13 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-15",
-   "valor": 1.17,
-   "pct_5a": 30.7,
-   "var_1s": -0.2,
-   "var_4s": -0.59,
-   "pct_var_4s": 29.4,
-   "var_4s_recorde_desde": "09/2026",
+   "data": "2026-12-16",
+   "valor": 1.27,
+   "pct_5a": 33.3,
+   "var_1s": -0.1,
+   "var_4s": -0.49,
+   "pct_var_4s": 33.7,
+   "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -507,17 +504,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-15",
-   "valor": 4.94,
-   "pct_5a": 94.3,
-   "var_1s": -0.46,
-   "var_4s": -0.6,
-   "pct_var_4s": 33.1,
+   "data": "2026-12-16",
+   "valor": 4.26,
+   "pct_5a": 87.9,
+   "var_1s": -1.14,
+   "var_4s": -1.28,
+   "pct_var_4s": 24.0,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 98.4,
-   "media_epoca": 2.7084
+   "pct_epoca": 85.1,
+   "media_epoca": 2.6996
   },
   {
    "id": "basis_soja_santa_rosa",
@@ -1495,15 +1492,15 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 1.4812,
-   "pct_5a": 43.3,
-   "var_1s": -0.364,
-   "var_4s": -0.3265,
-   "pct_var_4s": 9.2,
-   "var_4s_recorde_desde": "09/2026",
+   "data": "2026-12-14",
+   "valor": 1.1253,
+   "pct_5a": 14.6,
+   "var_1s": -0.3559,
+   "var_4s": -0.7844,
+   "pct_var_4s": 2.3,
+   "var_4s_recorde_desde": "07/2026",
    "max_52s": false,
-   "min_52s": false
+   "min_52s": true
   },
   {
    "id": "peso_oleo",
@@ -1512,12 +1509,12 @@
    "painel": "/dashboards/posicao-fundos-cftc/",
    "tipo": "spread",
    "casas": 1,
-   "data": "2026-12-08",
-   "valor": 45.1643,
-   "pct_5a": 64.0,
-   "var_1s": 0.0918,
-   "var_4s": -3.848,
-   "pct_var_4s": 4.4,
+   "data": "2026-12-14",
+   "valor": 44.812,
+   "pct_5a": 61.7,
+   "var_1s": -0.3523,
+   "var_4s": -3.4368,
+   "pct_var_4s": 5.7,
    "var_4s_recorde_desde": "07/2026",
    "max_52s": false,
    "min_52s": false
@@ -1529,14 +1526,14 @@
    "painel": "/dashboards/termometro-de-venda/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-08",
-   "valor": 160.9252,
-   "pct_5a": 75.9,
-   "var_1s": 4.889,
-   "var_4s": 9.751,
-   "pct_var_4s": 90.2,
-   "var_4s_recorde_desde": "09/2026",
-   "max_52s": true,
+   "data": "2026-12-14",
+   "valor": 159.4783,
+   "pct_5a": 73.9,
+   "var_1s": -1.4469,
+   "var_4s": 3.1787,
+   "pct_var_4s": 65.9,
+   "var_4s_recorde_desde": "11/2026",
+   "max_52s": false,
    "min_52s": false
   }
  ],
@@ -1546,15 +1543,15 @@
    "a": "cbot_soja",
    "b": "cbot_milho",
    "nome": "Relação soja/milho em Chicago",
-   "data": "2026-12-11",
-   "valor": 2.7883,
-   "media_5a": 2.4567,
-   "pct_5a": 94.6,
+   "data": "2026-12-18",
+   "valor": 2.818,
+   "media_5a": 2.4593,
+   "pct_5a": 96.2,
    "desde": "2010",
    "teste": {
-    "n": 9,
-    "acerto": 89,
-    "mov_medio_pct": -6.2
+    "n": 7,
+    "acerto": 86,
+    "mov_medio_pct": -5.9
    }
   },
   {
@@ -1562,15 +1559,15 @@
    "a": "cbot_soja",
    "b": "cbot_trigo",
    "nome": "Relação soja/trigo em Chicago",
-   "data": "2026-12-11",
-   "valor": 2.1811,
-   "media_5a": 1.9208,
-   "pct_5a": 91.2,
+   "data": "2026-12-18",
+   "valor": 2.2534,
+   "media_5a": 1.9233,
+   "pct_5a": 95.0,
    "desde": "2010",
    "teste": {
-    "n": 9,
-    "acerto": 44,
-    "mov_medio_pct": -0.6
+    "n": 12,
+    "acerto": 50,
+    "mov_medio_pct": -2.9
    }
   },
   {
@@ -1578,10 +1575,10 @@
    "a": "cbot_trigo",
    "b": "cbot_milho",
    "nome": "Relação trigo/milho em Chicago",
-   "data": "2026-12-11",
-   "valor": 1.2784,
-   "media_5a": 1.2854,
-   "pct_5a": 45.2,
+   "data": "2026-12-18",
+   "valor": 1.2506,
+   "media_5a": 1.2851,
+   "pct_5a": 39.8,
    "desde": "2010"
   },
   {
@@ -1589,10 +1586,10 @@
    "a": "soja_reais",
    "b": "milho_b3",
    "nome": "Relação soja em reais/milho B3",
-   "data": "2026-12-11",
-   "valor": 2.3631,
-   "media_5a": 2.0073,
-   "pct_5a": 87.7,
+   "data": "2026-12-18",
+   "valor": 2.3803,
+   "media_5a": 2.0097,
+   "pct_5a": 88.5,
    "desde": "2020",
    "teste": null
   },
@@ -1601,9 +1598,9 @@
    "a": "dolar",
    "b": "cbot_soja",
    "nome": "dólar e soja em Chicago",
-   "data": "2026-12-11",
-   "corr_6m": -0.27,
-   "corr_3a": -0.16,
+   "data": "2026-12-18",
+   "corr_6m": -0.29,
+   "corr_3a": -0.17,
    "quebra_corr": false
   },
   {
@@ -1621,7 +1618,7 @@
    "a": "cbot_milho",
    "b": "milho_b3",
    "nome": "milho em Chicago e milho B3",
-   "data": "2026-12-11",
+   "data": "2026-12-18",
    "corr_6m": 0.42,
    "corr_3a": 0.31,
    "quebra_corr": false
@@ -1631,8 +1628,8 @@
    "a": "cbot_soja",
    "b": "cbot_milho",
    "nome": "soja e milho em Chicago",
-   "data": "2026-12-11",
-   "corr_6m": 0.83,
+   "data": "2026-12-18",
+   "corr_6m": 0.87,
    "corr_3a": 0.58,
    "quebra_corr": false
   },
@@ -1641,8 +1638,8 @@
    "a": "cbot_oleo",
    "b": "cbot_soja",
    "nome": "óleo e soja em Chicago",
-   "data": "2026-12-11",
-   "corr_6m": 0.44,
+   "data": "2026-12-18",
+   "corr_6m": 0.49,
    "corr_3a": 0.55,
    "quebra_corr": false
   }

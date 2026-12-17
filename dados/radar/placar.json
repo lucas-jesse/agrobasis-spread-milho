@@ -1,12 +1,12 @@
 {
  "atualizado_em": "2026-12-16",
  "inicio": "2026-11-19",
- "total": 17,
+ "total": 18,
  "resumo": {
   "4s": {
-   "avaliados": 1,
-   "acertos": 0,
-   "taxa": 0
+   "avaliados": 3,
+   "acertos": 2,
+   "taxa": 67
   },
   "13s": {
    "avaliados": 0,
@@ -27,7 +27,14 @@
    "percentil": 94.9,
    "regra": "extremo em 5 anos",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-16",
+     "valor": 5.7691,
+     "acertou": true,
+     "fechou_pct": 7.0
+    }
+   }
   },
   {
    "id": "carrego_ccm",
@@ -41,7 +48,14 @@
    "percentil": 96.9,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-16",
+     "valor": 4.26,
+     "acertou": true,
+     "fechou_pct": 23.0
+    }
+   }
   },
   {
    "id": "basis_milho_itapeva_sp",
@@ -258,6 +272,20 @@
    "percentil": 87.7,
    "regra": "relação esticada em 5 anos",
    "registrado_em": "2026-12-12",
+   "resultado": {}
+  },
+  {
+   "id": "dolar",
+   "nome": "Dólar (PTAX)",
+   "unidade": "R$/US$",
+   "casas": 4,
+   "data": "2026-12-16",
+   "valor": 5.7691,
+   "alvo": 5.2155,
+   "lado": "alto",
+   "percentil": 92.4,
+   "regra": "extremo em 5 anos",
+   "registrado_em": "2026-12-16",
    "resultado": {}
   }
  ]
