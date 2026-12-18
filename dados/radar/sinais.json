@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17 22:45",
+ "gerado_em": "2026-12-18 13:49",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -40,12 +40,10 @@
    }
   ],
   "novidades": [],
-  "sairam": [
-   "Milho B3 em dólar: 11,61 US$/sc, mínima de 52 semanas."
-  ]
+  "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-16 23:47",
+  "gerado_em": "2026-12-17 22:45",
   "destaques": [
    {
     "tipo": "razao",
@@ -88,14 +86,6 @@
     "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
    },
    {
-    "tipo": "serie",
-    "id": "dolar",
-    "painel": "/dashboards/curva-do-dolar/",
-    "data": "2026-12-16",
-    "intensidade": 42.4,
-    "texto": "Dólar (PTAX): 5,7691 R$/US$, percentil 92 em 5 anos."
-   },
-   {
     "tipo": "basis",
     "id": "/dashboards/basis-balcao-milho/",
     "painel": "/dashboards/basis-balcao-milho/",
@@ -121,19 +111,19 @@
    },
    {
     "tipo": "serie",
-    "id": "milho_b3_usd",
-    "painel": "/dashboards/milho-b3-x-dolar/",
-    "data": "2026-12-16",
-    "intensidade": 42,
-    "texto": "Milho B3 em dólar: 11,61 US$/sc, mínima de 52 semanas."
-   },
-   {
-    "tipo": "serie",
     "id": "margem_esmagamento",
     "painel": "/dashboards/posicao-fundos-cftc/",
     "data": "2026-12-14",
     "intensidade": 42,
     "texto": "Margem de esmagamento em Chicago: 1,13 US$/bu, mínima de 52 semanas."
+   },
+   {
+    "tipo": "serie",
+    "id": "dolar",
+    "painel": "/dashboards/curva-do-dolar/",
+    "data": "2026-12-17",
+    "intensidade": 40.4,
+    "texto": "Dólar (PTAX): 5,7256 R$/US$, percentil 90 em 5 anos."
    },
    {
     "tipo": "razao",
