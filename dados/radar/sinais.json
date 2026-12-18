@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17 14:14",
+ "gerado_em": "2026-12-17 22:45",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,7691, percentil 92 dos últimos 5 anos, com queda de R$ 0,12 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
+    "texto": "O dólar está em R$ 5,7256, percentil 90 dos últimos 5 anos, com queda de R$ 0,16 em 4 semanas. Para quem vende em dólar, é um patamar historicamente favorável para travar parte do câmbio; para quem tem custo em dólar a pagar, é o lado caro."
    },
    {
     "tema": "Relação entre preços",
@@ -37,14 +37,12 @@
    {
     "tema": "Basis da soja",
     "texto": "O basis da soja está abaixo do normal para a época (no quarto mais fraco dos últimos 5 anos) em 11 de 26 praças acompanhadas, com destaque para Não-Me-Toque RS, Rondonópolis, Passo Fundo. O físico está pagando menos que o normal em relação à bolsa. Se o basis voltar à média, quem pode esperar sai ganhando; para quem compra o grão, é um momento melhor do que a média."
-   },
-   {
-    "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,26/sc a mais que o primeiro, contra R$ 2,70 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
-  "sairam": []
+  "sairam": [
+   "Milho B3 em dólar: 11,61 US$/sc, mínima de 52 semanas."
+  ]
  },
  "anterior_do_dia": {
   "gerado_em": "2026-12-16 23:47",
@@ -189,14 +187,6 @@
    "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
   },
   {
-   "tipo": "serie",
-   "id": "dolar",
-   "painel": "/dashboards/curva-do-dolar/",
-   "data": "2026-12-16",
-   "intensidade": 42.4,
-   "texto": "Dólar (PTAX): 5,7691 R$/US$, percentil 92 em 5 anos."
-  },
-  {
    "tipo": "basis",
    "id": "/dashboards/basis-balcao-milho/",
    "painel": "/dashboards/basis-balcao-milho/",
@@ -222,19 +212,19 @@
   },
   {
    "tipo": "serie",
-   "id": "milho_b3_usd",
-   "painel": "/dashboards/milho-b3-x-dolar/",
-   "data": "2026-12-16",
-   "intensidade": 42,
-   "texto": "Milho B3 em dólar: 11,61 US$/sc, mínima de 52 semanas."
-  },
-  {
-   "tipo": "serie",
    "id": "margem_esmagamento",
    "painel": "/dashboards/posicao-fundos-cftc/",
    "data": "2026-12-14",
    "intensidade": 42,
    "texto": "Margem de esmagamento em Chicago: 1,13 US$/bu, mínima de 52 semanas."
+  },
+  {
+   "tipo": "serie",
+   "id": "dolar",
+   "painel": "/dashboards/curva-do-dolar/",
+   "data": "2026-12-17",
+   "intensidade": 40.4,
+   "texto": "Dólar (PTAX): 5,7256 R$/US$, percentil 90 em 5 anos."
   },
   {
    "tipo": "razao",
@@ -423,13 +413,13 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-16",
-   "valor": 5.7691,
-   "pct_5a": 92.4,
-   "var_1s": 0.0284,
-   "var_4s": -0.1198,
-   "pct_var_4s": 23.9,
-   "var_4s_recorde_desde": "10/2026",
+   "data": "2026-12-17",
+   "valor": 5.7256,
+   "pct_5a": 90.4,
+   "var_1s": -0.0151,
+   "var_4s": -0.1633,
+   "pct_var_4s": 16.2,
+   "var_4s_recorde_desde": "05/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -440,12 +430,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-16",
-   "valor": 67.0,
-   "pct_5a": 35.8,
-   "var_1s": -1.1,
-   "var_4s": -4.45,
-   "pct_var_4s": 14.9,
+   "data": "2026-12-17",
+   "valor": 67.1,
+   "pct_5a": 36.2,
+   "var_1s": -1.0,
+   "var_4s": -4.35,
+   "pct_var_4s": 15.5,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -457,15 +447,15 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-16",
-   "valor": 11.61,
-   "pct_5a": 16.8,
-   "var_1s": -0.25,
-   "var_4s": -0.52,
-   "pct_var_4s": 30.1,
+   "data": "2026-12-17",
+   "valor": 11.72,
+   "pct_5a": 19.6,
+   "var_1s": -0.14,
+   "var_4s": -0.41,
+   "pct_var_4s": 33.3,
    "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
-   "min_52s": true
+   "min_52s": false
   },
   {
    "id": "premio_b3_cbot",
@@ -474,12 +464,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-16",
-   "valor": 1.27,
-   "pct_5a": 33.3,
-   "var_1s": -0.1,
-   "var_4s": -0.49,
-   "pct_var_4s": 33.7,
+   "data": "2026-12-17",
+   "valor": 1.29,
+   "pct_5a": 34.0,
+   "var_1s": -0.08,
+   "var_4s": -0.47,
+   "pct_var_4s": 34.0,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -491,17 +481,17 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-16",
-   "valor": 4.26,
-   "pct_5a": 87.9,
-   "var_1s": -1.14,
-   "var_4s": -1.28,
-   "pct_var_4s": 24.0,
+   "data": "2026-12-17",
+   "valor": 4.08,
+   "pct_5a": 84.3,
+   "var_1s": -1.32,
+   "var_4s": -1.46,
+   "pct_var_4s": 22.0,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 85.1,
-   "media_epoca": 2.6996
+   "pct_epoca": 76.7,
+   "media_epoca": 2.6985
   },
   {
    "id": "basis_soja_santa_rosa",
@@ -1574,7 +1564,7 @@
    "b": "milho_b3",
    "nome": "Relação soja em reais/milho B3",
    "data": "2026-12-18",
-   "valor": 2.3803,
+   "valor": 2.3767,
    "media_5a": 2.0097,
    "pct_5a": 88.5,
    "desde": "2020",
@@ -1587,7 +1577,7 @@
    "nome": "dólar e soja em Chicago",
    "data": "2026-12-18",
    "corr_6m": -0.29,
-   "corr_3a": -0.17,
+   "corr_3a": -0.16,
    "quebra_corr": false
   },
   {
