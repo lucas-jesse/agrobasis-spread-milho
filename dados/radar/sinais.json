@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-18 22:40",
+ "gerado_em": "2026-12-19 12:56",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -43,25 +43,12 @@
     "texto": "Na B3, o segundo vencimento do milho paga R$ 4,53/sc a mais que o primeiro, contra R$ 2,73 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
-  "novidades": [
-   "Carrego do milho B3 (2º menos 1º vencimento): 4,53 R$/sc, percentil 93 para esta época do ano nos últimos 5 anos (média da época 2,73); percentil 91 em 5 anos."
-  ],
-  "sairam": [
-   "Posição dos fundos em farelo: 139.876 contratos, percentil 92 em 5 anos.",
-   "Dólar (PTAX): 5,7256 R$/US$, percentil 90 em 5 anos."
-  ]
+  "novidades": [],
+  "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-17 22:45",
+  "gerado_em": "2026-12-18 22:40",
   "destaques": [
-   {
-    "tipo": "razao",
-    "id": "cbot_soja/cbot_milho",
-    "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-18",
-    "intensidade": 51.2,
-    "texto": "Relação soja/milho em Chicago em 2,82, percentil 96 em 5 anos (média 2,46), esticada para alta. Nas 7 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 86% dos casos nas 13 semanas seguintes (movimento médio da relação: -5,9%)."
-   },
    {
     "tipo": "basis",
     "id": "/dashboards/basis-balcao-soja/",
@@ -80,11 +67,27 @@
    },
    {
     "tipo": "razao",
+    "id": "cbot_soja/cbot_milho",
+    "painel": "/dashboards/posicao-fundos-cftc/",
+    "data": "2026-12-18",
+    "intensidade": 46.9,
+    "texto": "Relação soja/milho em Chicago em 2,84, percentil 97 em 5 anos (média 2,46), esticada para alta."
+   },
+   {
+    "tipo": "razao",
     "id": "cbot_soja/cbot_trigo",
     "painel": "/dashboards/posicao-fundos-cftc/",
     "data": "2026-12-18",
-    "intensidade": 45.0,
-    "texto": "Relação soja/trigo em Chicago em 2,25, percentil 95 em 5 anos (média 1,92), esticada para alta. Nas 12 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 50% dos casos nas 13 semanas seguintes (movimento médio da relação: -2,9%)."
+    "intensidade": 45.8,
+    "texto": "Relação soja/trigo em Chicago em 2,27, percentil 96 em 5 anos (média 1,92), esticada para alta. Nas 13 vezes anteriores desde 2010 em que chegou a esse extremo, voltou em 54% dos casos nas 13 semanas seguintes (movimento médio da relação: -3,3%)."
+   },
+   {
+    "tipo": "serie",
+    "id": "margem_esmagamento",
+    "painel": "/dashboards/posicao-fundos-cftc/",
+    "data": "2026-12-16",
+    "intensidade": 45,
+    "texto": "Margem de esmagamento em Chicago: 1,07 US$/bu, variação de -0,83 em 4 semanas, movimento tão forte não acontecia desde 07/2026; mínima de 52 semanas."
    },
    {
     "tipo": "basis",
@@ -93,6 +96,14 @@
     "data": "2026-12-10",
     "intensidade": 44.2,
     "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
+   },
+   {
+    "tipo": "serie",
+    "id": "carrego_ccm",
+    "painel": "/dashboards/spread-milho-b3/",
+    "data": "2026-12-18",
+    "intensidade": 43.3,
+    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,53 R$/sc, percentil 93 para esta época do ano nos últimos 5 anos (média da época 2,73); percentil 91 em 5 anos."
    },
    {
     "tipo": "basis",
@@ -104,43 +115,19 @@
    },
    {
     "tipo": "serie",
-    "id": "fundos_farelo",
-    "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-14",
-    "intensidade": 42.3,
-    "texto": "Posição dos fundos em farelo: 139.876 contratos, percentil 92 em 5 anos."
-   },
-   {
-    "tipo": "serie",
     "id": "fundos_milho",
     "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-14",
+    "data": "2026-12-16",
     "intensidade": 42,
-    "texto": "Posição dos fundos em milho: -149.599 contratos, mínima de 52 semanas."
-   },
-   {
-    "tipo": "serie",
-    "id": "margem_esmagamento",
-    "painel": "/dashboards/posicao-fundos-cftc/",
-    "data": "2026-12-14",
-    "intensidade": 42,
-    "texto": "Margem de esmagamento em Chicago: 1,13 US$/bu, mínima de 52 semanas."
-   },
-   {
-    "tipo": "serie",
-    "id": "dolar",
-    "painel": "/dashboards/curva-do-dolar/",
-    "data": "2026-12-17",
-    "intensidade": 40.4,
-    "texto": "Dólar (PTAX): 5,7256 R$/US$, percentil 90 em 5 anos."
+    "texto": "Posição dos fundos em milho: -186.190 contratos, mínima de 52 semanas."
    },
    {
     "tipo": "razao",
     "id": "soja_reais/milho_b3",
     "painel": "/dashboards/termometro-de-venda/",
     "data": "2026-12-18",
-    "intensidade": 38.5,
-    "texto": "Relação soja em reais/milho B3 em 2,38, percentil 88 em 5 anos (média 2,01), esticada para alta."
+    "intensidade": 36.6,
+    "texto": "Relação soja em reais/milho B3 em 2,35, percentil 87 em 5 anos (média 2,01), esticada para alta."
    }
   ]
  },
