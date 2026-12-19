@@ -1,7 +1,7 @@
 {
  "atualizado_em": "2026-12-18",
  "inicio": "2026-11-19",
- "total": 18,
+ "total": 19,
  "resumo": {
   "4s": {
    "avaliados": 3,
@@ -286,6 +286,20 @@
    "percentil": 92.4,
    "regra": "extremo em 5 anos",
    "registrado_em": "2026-12-16",
+   "resultado": {}
+  },
+  {
+   "id": "carrego_ccm",
+   "nome": "Carrego do milho B3 (2º menos 1º vencimento)",
+   "unidade": "R$/sc",
+   "casas": 2,
+   "data": "2026-12-18",
+   "valor": 4.53,
+   "alvo": 2.7301,
+   "lado": "alto",
+   "percentil": 93.3,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-18",
    "resultado": {}
   }
  ]
