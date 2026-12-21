@@ -1,0 +1,569 @@
+<!--
+============================================================
+AGROBASIS · ESTUDO: RELAÇÃO SOJA/MILHO E A SAFRA 2027
+============================================================
+URL: /analises/relacao-soja-milho-estudo-safra-2027/
+
+CONFIGURAÇÃO NO PLUGIN DE SEO:
+  Title (SEO): Relação soja/milho: estudo de 15 anos e safra 2027 | AgroBasis
+  Meta description: A relação soja/milho em Chicago chegou a 2,88, percentil 98 em 10 anos. Estudo com 15 anos de dados, estoques, área de 2027 nos EUA e o reflexo no Brasil.
+  Slug: relacao-soja-milho-estudo-safra-2027
+  Frase-chave de foco: relação soja milho
+
+NOTA DE DADOS (conferidos em 21/12/2026):
+  Preços CBOT: dados/interculturas.json (CME via TradingView), fechamento de 18/12/2026. Contínuo 1! de soja e milho desde 31/01/2011;
+    safra nova = ZSX/ZCZ de cada ano; curva por vencimento do mesmo arquivo. Percentis, médias, episódios acima de 2,8 e
+    retornos de 126 pregões calculados pela AgroBasis sobre essa série.
+  Estoque/uso e área colhida: USDA PSD (dados/usda/soja.json e milho.json, WASDE de 10/12/2026). EUA: estoque final ÷ (consumo + exportação);
+    mundo: estoque final ÷ consumo. Modelos: regressão linear da relação média do ano-safra (set-ago) sobre a razão dos estoques, 2011/12 a 2025/26.
+  Área plantada EUA 2025 e 2026: USDA NASS Crop Production, 10/11/2026.
+  Brasil: Conab 3º levantamento 2026/27; preços físicos por praça de 10/12/2026 (dados/basis/soja.json e milho.json).
+  Compras chinesas, vendas dos EUA, fundos, importação chinesa: mesmos números conferidos no roteiro do vídeo de 18/12/2026.
+  farmdoc daily 8/12/2026; Brownfield/CoBank 3/12/2026; Farm Progress/Purdue (média 2,42 desde 2007).
+
+NOTA DE ESTILO: sem travessão, tom sóbrio e direto.
+NOTA DE DESIGN: Design System AgroBasis, Geist + Sora, Lucide, gráficos em SVG puro.
+============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest" defer></script>
+
+<style>
+  .abp-article {
+    font-family:'Geist', Arial, sans-serif;
+    color:#222222;
+    padding:36px 0 56px 0;
+    box-sizing:border-box;
+    background:#ffffff;
+  }
+  .abp-narrow { max-width:800px; margin:0 auto; padding:0 20px; box-sizing:border-box; }
+
+  .abp-breadcrumb { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#7a7a7a; margin-bottom:16px; }
+  .abp-breadcrumb a { color:#1E4812; text-decoration:none; font-weight:600; }
+  .abp-breadcrumb a:hover { text-decoration:underline; }
+
+  .abp-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Sora', Arial, sans-serif;
+    background:#EEF4E7; color:#1E4812; border:1px solid #d7e6c9;
+    border-radius:999px; padding:6px 14px 6px 10px;
+    font-size:12px; font-weight:700; letter-spacing:.2px;
+    margin-bottom:18px;
+  }
+  .abp-badge svg { width:13px; height:13px; stroke-width:2.2; }
+
+  .abp-h1 { font-size:35px; line-height:1.22; color:#222222; font-weight:800; margin:0 0 14px 0; }
+  .abp-lead { font-size:17px; line-height:1.7; color:#4a4a4a; margin:0 0 8px 0; }
+  .abp-meta { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#9a9a9a; margin:14px 0 30px 0; padding-bottom:20px; border-bottom:1px solid #eef1ed; }
+
+  .abp-h2 {
+    font-size:24px; color:#222222; font-weight:800;
+    margin:44px 0 14px 0; padding-left:12px; border-left:4px solid #1E4812;
+  }
+  .abp-h3 { font-size:17px; color:#222222; font-weight:700; margin:26px 0 10px 0; }
+  .abp-p { font-size:15.5px; line-height:1.8; color:#333333; margin:0 0 16px 0; }
+  .abp-p b { color:#1E4812; font-weight:700; }
+  .abp-list { margin:0 0 18px 0; padding-left:22px; }
+  .abp-list li { font-size:15.5px; line-height:1.8; color:#333333; margin-bottom:8px; }
+  .abp-list b { color:#222222; }
+
+  .abp-pullquote {
+    background:#fafbf9; border-left:3px solid #A17149; border-radius:0 14px 14px 0;
+    padding:18px 22px; margin:24px 0; font-family:'Sora', Arial, sans-serif;
+    font-size:16px; line-height:1.6; color:#3f3f3f; font-style:italic;
+  }
+
+  .abp-note {
+    background:#fdf8f4; border:1px solid #ecdccb; border-radius:14px;
+    padding:18px 20px; font-size:14px; line-height:1.65; color:#5b4636; margin:20px 0;
+  }
+  .abp-note b { color:#8a5a34; }
+
+  .abp-table {
+    width:100%; border-collapse:separate; border-spacing:0;
+    margin:14px 0 20px 0; font-size:14px;
+    border:1px solid #e5e7eb; border-radius:14px; overflow:hidden;
+  }
+  .abp-table th, .abp-table td {
+    padding:11px 14px; text-align:left; border-bottom:1px solid #eef1ed;
+  }
+  .abp-table tr:last-child td { border-bottom:none; }
+  .abp-table th {
+    background:#1E4812; color:#ffffff; font-weight:700;
+    font-family:'Sora', Arial, sans-serif; font-size:11.5px;
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .abp-table td { color:#3f3f3f; }
+  .abp-table tr:nth-child(even) td { background:#fafbf9; }
+
+  .abp-formula-box {
+    background:#fafbf9; border:1px solid #e5e7eb; border-left:3px solid #A17149;
+    border-radius:12px; padding:18px 20px; margin:18px 0 22px 0;
+  }
+  .abp-formula-code {
+    font-family:"Courier New", monospace; font-size:14.5px; color:#1E4812;
+    background:#EEF4E7; border-radius:8px; padding:12px 16px; display:block; margin-bottom:4px;
+    text-align:center; font-weight:600;
+  }
+
+  .abp-chart-card {
+    background:#ffffff; border:1px solid #e5e7eb; border-radius:18px;
+    padding:22px; margin:22px 0; box-shadow:0 8px 24px rgba(30,72,18,0.05);
+  }
+  .abp-chart-title { font-family:'Geist', Arial, sans-serif; font-size:15px; font-weight:700; color:#222222; margin-bottom:2px; }
+  .abp-chart-sub { font-family:'Sora', Arial, sans-serif; font-size:12px; color:#8a8a8a; margin-bottom:14px; }
+  .abp-chart-caption { font-family:'Sora', Arial, sans-serif; font-size:11px; color:#9a9a9a; text-align:right; margin-top:8px; }
+  .abp-legend { display:flex; gap:18px; flex-wrap:wrap; font-family:'Sora', Arial, sans-serif; font-size:12px; color:#5b5b5b; margin-bottom:10px; }
+  .abp-legend-item { display:flex; align-items:center; gap:6px; }
+  .abp-legend-dot { width:14px; height:3px; border-radius:2px; display:inline-block; }
+
+  .abp-toc {
+    background:#fafbf9; border:1px solid #e5e7eb; border-radius:14px;
+    padding:18px 22px; margin:24px 0 8px 0;
+  }
+  .abp-toc-title { font-family:'Sora', Arial, sans-serif; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#7a7a7a; margin-bottom:10px; }
+  .abp-toc ol { margin:0; padding-left:20px; }
+  .abp-toc li { font-size:14px; line-height:1.9; }
+  .abp-toc a { color:#1E4812; text-decoration:none; font-weight:600; }
+  .abp-toc a:hover { text-decoration:underline; }
+
+  .abp-cta-box {
+    background:#1E4812; border-radius:20px; padding:32px 28px; margin:36px 0;
+    text-align:center;
+  }
+  .abp-cta-box h3 { color:#ffffff; font-size:20px; font-weight:800; margin:0 0 8px 0; }
+  .abp-cta-box p { color:#d7e6c9; font-size:14.5px; line-height:1.6; margin:0 0 20px 0; max-width:480px; margin-left:auto; margin-right:auto; }
+  .abp-cta-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#ffffff; color:#1E4812 !important; font-family:'Geist', Arial, sans-serif;
+    font-size:14.5px; font-weight:700; padding:13px 24px; border-radius:10px;
+    text-decoration:none !important; transition:background .15s ease;
+  }
+  .abp-cta-btn:hover { background:#EEF4E7; }
+  .abp-cta-btn svg { width:16px; height:16px; stroke-width:2.2; }
+
+  .abp-faq-item {
+    background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;
+    margin-bottom:10px; overflow:hidden;
+  }
+  .abp-faq-item summary {
+    list-style:none; cursor:pointer; padding:16px 18px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-size:15px; font-weight:700; color:#222222;
+  }
+  .abp-faq-item summary::-webkit-details-marker { display:none; }
+  .abp-faq-item summary svg { width:16px; height:16px; color:#A17149; stroke-width:2.2; flex-shrink:0; transition:transform .2s ease; }
+  .abp-faq-item[open] summary svg { transform:rotate(180deg); }
+  .abp-faq-a { padding:0 18px 16px 18px; font-size:14px; line-height:1.65; color:#5b5b5b; margin:0; }
+
+  .abp-sources {
+    background:#fafbf9; border:1px solid #eef1ed; border-radius:14px;
+    padding:16px 20px; margin:30px 0; font-family:'Sora', Arial, sans-serif;
+    font-size:12.5px; line-height:1.8; color:#7a7a7a;
+  }
+  .abp-sources b { color:#5b5b5b; }
+
+  .abp-disclaimer {
+    margin-top:30px; padding-top:14px; border-top:1px solid #f0f0f0;
+    font-family:'Sora', Arial, sans-serif;
+    font-size:11px; color:#a3a3a3; text-align:center; line-height:1.6;
+  }
+
+  .abp-author-box {
+    display:flex; align-items:center; gap:12px; margin:30px 0;
+    background:#fafbf9; border:1px solid #eef1ed; border-radius:14px; padding:16px 18px;
+  }
+  .abp-author-icon { width:38px; height:38px; border-radius:50%; background:#EEF4E7; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .abp-author-icon svg { width:19px; height:19px; color:#1E4812; }
+  .abp-author-text { font-family:'Sora', Arial, sans-serif; font-size:12.5px; color:#7a7a7a; line-height:1.5; }
+  .abp-author-text b { color:#222222; }
+
+  @media (max-width:768px) {
+    .abp-h1 { font-size:25px; }
+    .abp-lead { font-size:15px; }
+    .abp-h2 { font-size:20px; }
+    .abp-narrow { padding:0 14px; }
+    .abp-chart-card { padding:14px; }
+    .abp-cta-box { padding:24px 18px; }
+    .abp-table { font-size:12.5px; }
+    .abp-table th, .abp-table td { padding:8px 10px; }
+  }
+</style>
+
+<div class="abp-article">
+<div class="abp-narrow">
+
+  <div class="abp-breadcrumb">
+    <a href="/">Início</a> &nbsp;›&nbsp;
+    <a href="/analises/">Análises</a> &nbsp;›&nbsp;
+    Relação soja/milho
+  </div>
+
+  <div class="abp-badge"><i data-lucide="scale"></i> Estudo · Soja e Milho</div>
+  <h1 class="abp-h1">Relação soja/milho em 2,88: o que 15 anos de dados dizem sobre a safra 2027</h1>
+  <p class="abp-lead">A soja nunca valeu tanto em relação ao milho desde 2023. Em Chicago, a relação entre as duas chegou a 2,88, e no físico brasileiro o sinal é o mesmo. Este estudo usa 15 anos de preços, os balanços do USDA e a área plantada nos EUA para responder três perguntas: por que a relação subiu, se ela se sustenta e o que muda para a safra 2027.</p>
+  <div class="abp-meta">Por Lucas Jesse · Publicado em 21 de dezembro de 2026 · Dados de 18/12/2026 · Leitura de 12 min</div>
+
+  <div class="abp-toc">
+    <div class="abp-toc-title">Neste artigo</div>
+    <ol>
+      <li><a href="#hoje">A relação soja/milho hoje, em 6 números</a></li>
+      <li><a href="#conceito">O que é a relação soja/milho e como ler</a></li>
+      <li><a href="#historia">15 anos de relação soja/milho em Chicago</a></li>
+      <li><a href="#2026">Por que a relação disparou em 2026</a></li>
+      <li><a href="#fundamentos">O que os estoques dizem: a relação está esticada</a></li>
+      <li><a href="#episodios">O que aconteceu nas outras vezes acima de 2,8</a></li>
+      <li><a href="#area-2027">Safra nova e a briga por área nos EUA em 2027</a></li>
+      <li><a href="#brasil">E no Brasil? A relação nas praças e na safra 2026/27</a></li>
+      <li><a href="#tese">A tese e os cenários para 2027</a></li>
+      <li><a href="#faq">Perguntas frequentes</a></li>
+    </ol>
+  </div>
+
+  <h2 class="abp-h2" id="hoje">A relação soja/milho hoje, em 6 números</h2>
+  <p class="abp-p">Antes da análise, o retrato de 18 de dezembro de 2026. Todos os números de Chicago usam o fechamento da CBOT; os do Brasil, preços físicos de 10 de dezembro.</p>
+
+  <table class="abp-table">
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td><b>Relação no 1º vencimento</b> (março/2027)</td><td>2,88</td><td>Percentil 98 em 10 anos; maior desde nov/2023</td></tr>
+      <tr><td><b>Relação de safra nova</b> (nov/27 ÷ dez/27)</td><td>2,56</td><td>Média de 2,41 na mesma data dos 11 anos anteriores</td></tr>
+      <tr><td><b>Relação da safra 2028</b> (contratos de 2028)</td><td>2,47 a 2,51</td><td>O próprio mercado já precifica a volta à média</td></tr>
+      <tr><td><b>Soja e milho em 12 meses</b> (1º vencimento)</td><td>+19,5% e −0,7%</td><td>A alta veio toda da soja</td></tr>
+      <tr><td><b>Relação "justa" pelos estoques</b></td><td>2,34 a 2,52</td><td>Modelos com estoque/consumo de EUA e mundo</td></tr>
+      <tr><td><b>Relação no físico brasileiro</b></td><td>2,43 a 3,21</td><td>Percentil 88 a 98 por praça desde 2020</td></tr>
+    </tbody>
+  </table>
+
+  <div class="abp-pullquote">A tese deste estudo: a relação em 2,88 é o retrato de duas histórias de demanda opostas, não de escassez de soja. Pelos estoques, ela está esticada, e o próprio mercado futuro já precifica a correção, que tende a vir pela área de soja nos EUA em 2027.</div>
+
+  <h2 class="abp-h2" id="conceito">O que é a relação soja/milho e como ler</h2>
+  <p class="abp-p">A relação soja/milho é o preço da soja dividido pelo preço do milho, os dois em centavos de dólar por bushel. Com a soja a US$ 12,69 e o milho a US$ 4,41, a soja vale 2,88 vezes o milho. Como as duas culturas disputam a mesma terra no Meio-Oeste americano, a relação funciona como termômetro da rentabilidade relativa: quanto maior, mais atraente fica a soja frente ao milho.</p>
+
+  <div class="abp-formula-box">
+    <span class="abp-formula-code">Relação soja/milho = preço da soja ÷ preço do milho</span>
+    <p class="abp-p" style="margin:10px 0 0 0;font-size:14px;">Safra nova americana: soja novembro ÷ milho dezembro do mesmo ano. Primeiro vencimento: contratos mais próximos de cada grão.</p>
+  </div>
+
+  <p class="abp-p">Há duas leituras diferentes, e confundi-las é o erro mais comum:</p>
+  <ul class="abp-list">
+    <li><b>Primeiro vencimento (safra velha):</b> mostra o equilíbrio entre os estoques que existem hoje. Responde à pergunta "qual grão está relativamente mais caro agora".</li>
+    <li><b>Safra nova (novembro sobre dezembro):</b> é a que o produtor americano olha para decidir o que plantar. Responde à pergunta "qual grão vai ganhar área". Os meses que mais pesam são fevereiro e março, antes do plantio.</li>
+  </ul>
+  <p class="abp-p">As faixas de referência variam por fonte, mas convergem. A Universidade de Illinois mostra média do preço anual pouco acima de 2,5 desde a metade dos anos 1970. A Universidade Purdue calcula 2,42 desde 2007. Na série diária da CBOT desde 2011, a mediana é 2,47. Na prática, o mercado trata a faixa de 2,2 a 2,5 como equilíbrio: acima dela, vantagem relativa da soja; abaixo, do milho.</p>
+
+  <h2 class="abp-h2" id="historia">15 anos de relação soja/milho em Chicago</h2>
+  <p class="abp-p">O gráfico abaixo mostra a média de cada ano (traço) e o intervalo entre a mínima e a máxima (linha vertical). Em 15 anos, a relação passou só 9% do tempo acima do nível atual. Os picos anteriores tiveram causas claras: 2013 e 2014 (3,28 em junho de 2014, o recorde da série), com o estoque de soja dos EUA no menor nível em décadas depois da seca de 2012; 2016 e 2017, com a soja puxada pela demanda chinesa e o milho afundado em safras recordes; e 2023, com a safra recorde de milho dos EUA derrubando o milho.</p>
+
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Relação soja/milho em Chicago, 2011 a 2026</div>
+<div class="abp-chart-sub">Média anual (traço), mínima e máxima do ano (linha), 1º vencimento</div>
+<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Relação soja/milho em Chicago, média anual de 2011 a 2026"><rect x="48" y="149.0" width="576" height="43.7" fill="#F3F7EF"/><text x="54" y="187.7" font-size="10.5" fill="#6b7a6b" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">faixa de equilíbrio 2,2 a 2,5</text><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">1,6</text><line x1="48" x2="624" y1="250.9" y2="250.9" stroke="#EEF1ED"/><text x="42" y="254.9" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">1,8</text><line x1="48" x2="624" y1="221.8" y2="221.8" stroke="#EEF1ED"/><text x="42" y="225.8" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,0</text><line x1="48" x2="624" y1="192.7" y2="192.7" stroke="#EEF1ED"/><text x="42" y="196.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,2</text><line x1="48" x2="624" y1="163.6" y2="163.6" stroke="#EEF1ED"/><text x="42" y="167.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,4</text><line x1="48" x2="624" y1="134.4" y2="134.4" stroke="#EEF1ED"/><text x="42" y="138.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,6</text><line x1="48" x2="624" y1="105.3" y2="105.3" stroke="#EEF1ED"/><text x="42" y="109.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,8</text><line x1="48" x2="624" y1="76.2" y2="76.2" stroke="#EEF1ED"/><text x="42" y="80.2" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3,0</text><line x1="48" x2="624" y1="47.1" y2="47.1" stroke="#EEF1ED"/><text x="42" y="51.1" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3,2</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3,4</text><line x1="48" x2="624" y1="153.5" y2="153.5" stroke="#A17149" stroke-dasharray="6 5" stroke-width="1.5"/><text x="620" y="167.5" text-anchor="end" font-size="10.5" font-weight="600" fill="#A17149" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">mediana 2011-2026: 2,47</text><line x1="66.0" x2="66.0" y1="197.5" y2="256.3" stroke="#c9d4c6" stroke-width="2"/><rect x="57.0" y="229.6" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="66.0" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">1,93</text><text x="66.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">11</text><line x1="102.0" x2="102.0" y1="152.3" y2="244.1" stroke="#c9d4c6" stroke-width="2"/><rect x="93.0" y="202.8" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="102.0" y="146.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,11</text><text x="102.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">12</text><line x1="138.0" x2="138.0" y1="50.6" y2="235.1" stroke="#c9d4c6" stroke-width="2"/><rect x="129.0" y="150.9" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="138.0" y="44.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,47</text><text x="138.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">13</text><line x1="174.0" x2="174.0" y1="35.1" y2="146.0" stroke="#c9d4c6" stroke-width="2"/><rect x="165.0" y="88.9" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="174.0" y="29.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,89</text><text x="174.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">14</text><line x1="210.0" x2="210.0" y1="117.5" y2="188.3" stroke="#c9d4c6" stroke-width="2"/><rect x="201.0" y="148.1" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="210.0" y="111.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,49</text><text x="210.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">15</text><line x1="246.0" x2="246.0" y1="53.0" y2="168.9" stroke="#c9d4c6" stroke-width="2"/><rect x="237.0" y="110.3" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="246.0" y="47.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,75</text><text x="246.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">16</text><line x1="282.0" x2="282.0" y1="83.0" y2="160.8" stroke="#c9d4c6" stroke-width="2"/><rect x="273.0" y="114.4" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="282.0" y="77.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,72</text><text x="282.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">17</text><line x1="318.0" x2="318.0" y1="96.6" y2="182.8" stroke="#c9d4c6" stroke-width="2"/><rect x="309.0" y="140.9" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="318.0" y="90.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,54</text><text x="318.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">18</text><line x1="354.0" x2="354.0" y1="146.0" y2="224.7" stroke="#c9d4c6" stroke-width="2"/><rect x="345.0" y="169.5" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="354.0" y="140.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,34</text><text x="354.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">19</text><line x1="390.0" x2="390.0" y1="96.5" y2="179.8" stroke="#c9d4c6" stroke-width="2"/><rect x="381.0" y="128.0" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="390.0" y="90.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,62</text><text x="390.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">20</text><line x1="426.0" x2="426.0" y1="107.0" y2="230.1" stroke="#c9d4c6" stroke-width="2"/><rect x="417.0" y="163.7" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="426.0" y="101.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,38</text><text x="426.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">21</text><line x1="462.0" x2="462.0" y1="148.4" y2="237.0" stroke="#c9d4c6" stroke-width="2"/><rect x="453.0" y="189.4" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="462.0" y="142.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,20</text><text x="462.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">22</text><line x1="498.0" x2="498.0" y1="77.0" y2="217.7" stroke="#c9d4c6" stroke-width="2"/><rect x="489.0" y="142.8" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="498.0" y="71.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,52</text><text x="498.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">23</text><line x1="534.0" x2="534.0" y1="97.2" y2="195.8" stroke="#c9d4c6" stroke-width="2"/><rect x="525.0" y="134.4" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="534.0" y="91.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,58</text><text x="534.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">24</text><line x1="570.0" x2="570.0" y1="106.5" y2="209.1" stroke="#c9d4c6" stroke-width="2"/><rect x="561.0" y="162.5" width="18.0" height="6" rx="2" fill="#7FA968"/><text x="570.0" y="100.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,39</text><text x="570.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">25</text><line x1="606.0" x2="606.0" y1="94.3" y2="166.6" stroke="#c9d4c6" stroke-width="2"/><rect x="597.0" y="128.1" width="18.0" height="6" rx="2" fill="#1E4812"/><text x="606.0" y="88.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">2,62</text><text x="606.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">26</text></svg>
+<div class="abp-chart-caption">Fonte: CME Group (CBOT), fechamentos diários via TradingView · Elaboração: AgroBasis</div>
+</div>
+
+  <p class="abp-p">Duas observações. Primeiro, a relação não tem tendência de longo prazo: ela oscila em torno de 2,5 porque, quando se afasta muito, a área plantada reage. Segundo, a média de 2026, de 2,62, empata com a de 2020 e só fica abaixo de 2014, 2016 e 2017, e o ano termina no ponto mais alto, 2,88.</p>
+
+  <h2 class="abp-h2" id="2026">Por que a relação disparou em 2026</h2>
+  <p class="abp-p">Em fevereiro de 2025, a relação estava em 2,09, o milho relativamente caro. Em 22 meses, subiu para 2,88. O detalhe que importa: nos últimos 12 meses, a soja no primeiro vencimento subiu de US$ 10,62 para US$ 12,69 (+19,5%), enquanto o milho ficou praticamente parado, de US$ 4,45 para US$ 4,41 (−0,7%). Não foi o milho que caiu; foi a soja que andou sozinha.</p>
+
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Relação soja/milho mês a mês</div>
+<div class="abp-chart-sub">Fechamento do último pregão de cada mês, 1º vencimento, jan/2025 a 18/12/2026</div>
+<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Relação soja/milho mês a mês, janeiro de 2025 a dezembro de 2026"><rect x="48" y="149.0" width="576" height="78.6" fill="#F3F7EF"/><text x="54" y="222.6" font-size="10.5" fill="#6b7a6b" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">equilíbrio</text><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,0</text><line x1="48" x2="624" y1="227.6" y2="227.6" stroke="#EEF1ED"/><text x="42" y="231.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,2</text><line x1="48" x2="624" y1="175.2" y2="175.2" stroke="#EEF1ED"/><text x="42" y="179.2" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,4</text><line x1="48" x2="624" y1="122.8" y2="122.8" stroke="#EEF1ED"/><text x="42" y="126.8" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,6</text><line x1="48" x2="624" y1="70.4" y2="70.4" stroke="#EEF1ED"/><text x="42" y="74.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,8</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3,0</text><line x1="48" x2="624" y1="157.1" y2="157.1" stroke="#A17149" stroke-dasharray="6 5" stroke-width="1.5"/><text x="620" y="171.1" text-anchor="end" font-size="10.5" font-weight="600" fill="#A17149" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-family="Sora, Arial, sans-serif">mediana 2,47</text><polyline fill="none" stroke="#1E4812" stroke-width="2.6" points="62.0,237.6 84.3,231.6 106.5,222.6 128.8,228.5 151.0,189.3 173.3,146.5 195.6,146.2 217.8,146.6 240.1,172.3 262.3,126.8 284.6,138.2 306.9,180.6 329.1,152.9 351.4,120.1 373.7,133.8 395.9,144.2 418.2,108.0 440.4,85.0 462.7,98.1 485.0,176.5 507.2,127.5 529.5,81.8 551.7,80.7 574.0,50.5"/><circle cx="62.0" cy="237.6" r="2.6" fill="#1E4812"/><circle cx="84.3" cy="231.6" r="2.6" fill="#1E4812"/><circle cx="106.5" cy="222.6" r="2.6" fill="#1E4812"/><circle cx="128.8" cy="228.5" r="2.6" fill="#1E4812"/><circle cx="151.0" cy="189.3" r="2.6" fill="#1E4812"/><circle cx="173.3" cy="146.5" r="2.6" fill="#1E4812"/><circle cx="195.6" cy="146.2" r="2.6" fill="#1E4812"/><circle cx="217.8" cy="146.6" r="2.6" fill="#1E4812"/><circle cx="240.1" cy="172.3" r="2.6" fill="#1E4812"/><circle cx="262.3" cy="126.8" r="2.6" fill="#1E4812"/><circle cx="284.6" cy="138.2" r="2.6" fill="#1E4812"/><circle cx="306.9" cy="180.6" r="2.6" fill="#1E4812"/><circle cx="329.1" cy="152.9" r="2.6" fill="#1E4812"/><circle cx="351.4" cy="120.1" r="2.6" fill="#1E4812"/><circle cx="373.7" cy="133.8" r="2.6" fill="#1E4812"/><circle cx="395.9" cy="144.2" r="2.6" fill="#1E4812"/><circle cx="418.2" cy="108.0" r="2.6" fill="#1E4812"/><circle cx="440.4" cy="85.0" r="2.6" fill="#1E4812"/><circle cx="462.7" cy="98.1" r="2.6" fill="#1E4812"/><circle cx="485.0" cy="176.5" r="2.6" fill="#1E4812"/><circle cx="507.2" cy="127.5" r="2.6" fill="#1E4812"/><circle cx="529.5" cy="81.8" r="2.6" fill="#1E4812"/><circle cx="551.7" cy="80.7" r="2.6" fill="#1E4812"/><circle cx="574.0" cy="50.5" r="2.6" fill="#1E4812"/><circle cx="574.0" cy="50.5" r="5" fill="#fff" stroke="#1E4812" stroke-width="2.6"/><text x="582.0" y="54.5" font-size="12.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">2,88</text><text x="62.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J/25</text><text x="84.3" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">F</text><text x="106.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">M</text><text x="128.8" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">A</text><text x="151.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">M</text><text x="173.3" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J</text><text x="195.6" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J</text><text x="217.8" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">A</text><text x="240.1" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">S</text><text x="262.3" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">O</text><text x="284.6" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">N</text><text x="306.9" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">D</text><text x="329.1" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J/26</text><text x="351.4" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">F</text><text x="373.7" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">M</text><text x="395.9" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">A</text><text x="418.2" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">M</text><text x="440.4" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J</text><text x="462.7" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">J</text><text x="485.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">A</text><text x="507.2" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">S</text><text x="529.5" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">O</text><text x="551.7" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">N</text><text x="574.0" y="296" text-anchor="middle" font-size="10" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">D</text></svg>
+<div class="abp-chart-caption">Fonte: CME Group (CBOT), fechamentos diários via TradingView · Elaboração: AgroBasis</div>
+</div>
+
+  <h3 class="abp-h3">O lado da soja: a China voltou para os EUA mais cedo</h3>
+  <ul class="abp-list">
+    <li><b>Compras chinesas antecipadas:</b> até 3 de dezembro, a China tinha 19,8 milhões de toneladas de soja americana compradas para 2026/27, contra 4 milhões um ano antes (USDA Export Sales). As vendas totais dos EUA chegavam a 75% da projeção do USDA, contra 66% na média.</li>
+    <li><b>Estoque americano curto mesmo com safra recorde:</b> os EUA colheram 4,57 bilhões de bushels (124,5 milhões de toneladas), recorde, e ainda assim o USDA projeta estoque final de 8,17 milhões de toneladas, só 6,5% do consumo mais exportação.</li>
+    <li><b>Esmagamento e biocombustível:</b> o esmagamento americano segue em expansão, sustentado pela política de biodiesel e diesel renovável.</li>
+  </ul>
+
+  <h3 class="abp-h3">O lado do milho: oferta grande e fundos vendidos</h3>
+  <ul class="abp-list">
+    <li><b>Exportação americana cortada:</b> no WASDE de dezembro, o USDA reduziu a exportação de milho dos EUA em 100 milhões de bushels, para 80,6 milhões de toneladas, e elevou o estoque final para 47,2 milhões (11,5% do uso).</li>
+    <li><b>América do Sul cheia:</b> a Conab projeta 147,6 milhões de toneladas de milho no Brasil em 2026/27, e a Argentina caminha para uma safra grande.</li>
+    <li><b>Fundos do lado vendido:</b> os fundos (managed money, CFTC) estavam vendidos em 186.190 contratos de milho em 16/12, enquanto seguiam comprados em 124.382 contratos de soja.</li>
+  </ul>
+
+  <div class="abp-cta-box">
+<h3>Acompanhe a relação soja/milho todos os dias</h3>
+<p>Primeiro vencimento, safra nova, histórico desde 2011 e a relação por vencimento, atualizados após cada pregão de Chicago.</p>
+<a href="/dashboards/relacao-entre-culturas/" class="abp-cta-btn">Acessar o painel <i data-lucide="arrow-right"></i></a>
+</div>
+
+  <h2 class="abp-h2" id="fundamentos">O que os estoques dizem: a relação está esticada</h2>
+  <p class="abp-p">Se a relação mede qual grão está relativamente mais escasso, ela deveria acompanhar a relação entre os estoques das duas culturas. Testamos isso com o balanço do USDA de 2011/12 a 2025/26: a média da relação em cada ano-safra (setembro a agosto) contra o estoque sobre consumo da soja dividido pelo do milho, nos EUA e no mundo.</p>
+
+  <table class="abp-table">
+    <thead><tr><th>Safra</th><th>Relação média</th><th>Estoque/uso EUA soja · milho</th><th>Estoque/uso mundo soja · milho</th></tr></thead>
+    <tbody>
+      <tr><td>2013/14</td><td>2,98</td><td>2,7% · 9,2%</td><td>22,9% · 22,6%</td></tr>
+      <tr><td>2016/17</td><td>2,74</td><td>7,2% · 15,7%</td><td>28,8% · 32,4%</td></tr>
+      <tr><td>2018/19</td><td>2,33</td><td>23,4% · 15,7%</td><td>33,1% · 29,1%</td></tr>
+      <tr><td>2020/21</td><td>2,53</td><td>5,7% · 8,3%</td><td>26,9% · 25,7%</td></tr>
+      <tr><td>2023/24</td><td>2,71</td><td>8,3% · 11,8%</td><td>30,0% · 25,6%</td></tr>
+      <tr><td>2025/26</td><td>2,56</td><td>7,3% · 12,7%</td><td>28,9% · 23,7%</td></tr>
+      <tr><td><b>2026/27</b> (até 18/12)</td><td><b>2,66</b> (hoje 2,88)</td><td><b>6,5% · 11,5%</b></td><td><b>28,0% · 21,6%</b></td></tr>
+    </tbody>
+  </table>
+
+  <p class="abp-p">A leitura muda conforme o recorte. <b>Nos EUA</b>, a soja está de fato mais apertada que o milho (6,5% contra 11,5%), o que justifica uma relação acima da média. <b>No mundo</b>, o quadro é o inverso: o estoque de milho sobre consumo, de 21,6%, é o menor desde 2012/13, enquanto o de soja, de 28,0%, está perto da média da década. Globalmente, quem está mais justo é o milho.</p>
+  <p class="abp-p">Os dois modelos simples (regressão linear da relação média do ano contra a razão entre os estoques) apontam para uma relação de equilíbrio de <b>2,52 pelo balanço americano</b> (correlação de −0,41) e <b>2,34 pelo balanço mundial</b> (correlação de −0,62). Com 15 safras, são estimativas grosseiras, mas as duas ficam bem abaixo de 2,88.</p>
+
+  <div class="abp-note"><b>Ponto central:</b> a distância entre 2,88 e a faixa de 2,34 a 2,52 não vem dos estoques. Vem do fluxo: a China antecipou compras nos EUA e os fundos se posicionaram comprados em soja e vendidos em milho. Fluxo muda mais rápido que estoque, e é aí que mora o risco de quem trata 2,88 como novo normal.</div>
+
+  <h2 class="abp-h2" id="episodios">O que aconteceu nas outras vezes acima de 2,8</h2>
+  <p class="abp-p">Desde 2011, a relação no primeiro vencimento cruzou 2,8 cinco vezes antes de 2026. Em todas, estava abaixo do ponto de entrada um ano depois, mas o caminho variou bastante.</p>
+
+  <table class="abp-table">
+    <thead><tr><th>Cruzou 2,8 em</th><th>Pico (até 6 meses)</th><th>6 meses depois</th><th>12 meses depois</th><th>Como ajustou</th></tr></thead>
+    <tbody>
+      <tr><td>ago/2013</td><td>3,18</td><td>3,00</td><td>2,81</td><td>Soja seguiu firme; milho caiu</td></tr>
+      <tr><td>mai/2016</td><td>3,16</td><td>2,88</td><td>2,60</td><td>Os dois caíram</td></tr>
+      <tr><td>ago/2017</td><td>2,95</td><td>2,76</td><td>2,44</td><td>Os dois subiram, milho um pouco mais</td></tr>
+      <tr><td>jul/2020</td><td>2,86</td><td>2,53</td><td>2,47</td><td>Alta forte dos dois, milho mais</td></tr>
+      <tr><td>ago/2023</td><td>2,99</td><td>2,76</td><td>2,58</td><td>Soja caiu mais que o milho</td></tr>
+    </tbody>
+  </table>
+
+  <p class="abp-p">Olhando todos os pregões desde 2011, e não só os cruzamentos, o padrão aparece com mais força:</p>
+  <ul class="abp-list">
+    <li><b>Acima de 2,8:</b> seis meses depois, a relação estava menor em 87% dos dias, em média 6,9% abaixo. A soja caiu 5,3% em média e o milho subiu 2,1%.</li>
+    <li><b>Entre 2,5 e 2,8:</b> a relação caiu em 72% dos casos, em média 4,1%, e o ajuste veio mais pela alta do milho (+6,2%).</li>
+    <li><b>Abaixo de 2,2:</b> o inverso. A relação subiu em 76% dos casos, com o milho caindo 8,3% em média.</li>
+  </ul>
+  <p class="abp-p">Uma ressalva de método: dias seguidos se sobrepõem, então o número efetivo de episódios independentes é pequeno (cinco acima de 2,8). A estatística mostra a força da volta à média, não o momento nem o caminho. Em 2013/14, por exemplo, a relação continuou acima de 2,8 por mais de um ano, porque o estoque de soja dos EUA era de apenas 2,7% do uso.</p>
+
+  <h2 class="abp-h2" id="area-2027">Safra nova e a briga por área nos EUA em 2027</h2>
+  <p class="abp-p">O mecanismo que traz a relação de volta é a área plantada. Quando a soja de safra nova paga relativamente mais em fevereiro, o produtor americano troca milho por soja, a oferta de soja cresce no ano seguinte e a relação cede. O gráfico mostra isso de 2016 a 2026: a barra é a variação da área de soja menos a variação da área de milho nos EUA, e o número embaixo é a média da relação de safra nova em fevereiro daquele ano.</p>
+
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Relação de safra nova em fevereiro e troca de área nos EUA</div>
+<div class="abp-chart-sub">Variação da área colhida de soja menos a de milho, em milhões de hectares; abaixo, a relação nov/dez média de fevereiro</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;"></span> Soja ganhou área do milho</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#A17149;"></span> Milho ganhou área da soja</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Variação da área de soja menos milho nos EUA e relação de safra nova em fevereiro"><line x1="48" x2="624" y1="260.0" y2="260.0" stroke="#EEF1ED"/><text x="42" y="264.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">-6</text><line x1="48" x2="624" y1="220.7" y2="220.7" stroke="#EEF1ED"/><text x="42" y="224.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">-4</text><line x1="48" x2="624" y1="181.3" y2="181.3" stroke="#EEF1ED"/><text x="42" y="185.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">-2</text><line x1="48" x2="624" y1="142.0" y2="142.0" stroke="#cfd6cf"/><text x="42" y="146.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">0</text><line x1="48" x2="624" y1="102.7" y2="102.7" stroke="#EEF1ED"/><text x="42" y="106.7" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">+2</text><line x1="48" x2="624" y1="63.3" y2="63.3" stroke="#EEF1ED"/><text x="42" y="67.3" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">+4</text><line x1="48" x2="624" y1="24.0" y2="24.0" stroke="#EEF1ED"/><text x="42" y="28.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">+6</text><rect x="58.5" y="142.0" width="31.4" height="40.1" rx="3" fill="#A17149"/><text x="74.2" y="197.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−2,0</text><text x="74.2" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2016</text><text x="74.2" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">2,29</text><rect x="110.8" y="55.7" width="31.4" height="86.3" rx="3" fill="#1E4812"/><text x="126.5" y="49.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+4,4</text><text x="126.5" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2017</text><text x="126.5" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">2,57</text><rect x="163.2" y="142.0" width="31.4" height="3.1" rx="3" fill="#A17149"/><text x="178.9" y="160.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−0,2</text><text x="178.9" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2018</text><text x="178.9" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">2,57</text><rect x="215.6" y="142.0" width="31.4" height="99.5" rx="3" fill="#A17149"/><text x="231.3" y="256.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−5,1</text><text x="231.3" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2019</text><text x="231.3" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2,39</text><rect x="267.9" y="90.3" width="31.4" height="51.7" rx="3" fill="#1E4812"/><text x="283.6" y="84.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+2,6</text><text x="283.6" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2020</text><text x="283.6" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2,36</text><rect x="320.3" y="135.1" width="31.4" height="6.9" rx="3" fill="#1E4812"/><text x="336.0" y="129.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+0,3</text><text x="336.0" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2021</text><text x="336.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">2,59</text><rect x="372.7" y="92.8" width="31.4" height="49.2" rx="3" fill="#1E4812"/><text x="388.4" y="86.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+2,5</text><text x="388.4" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2022</text><text x="388.4" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2,43</text><rect x="425.0" y="142.0" width="31.4" height="93.2" rx="3" fill="#A17149"/><text x="440.7" y="250.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−4,7</text><text x="440.7" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2023</text><text x="440.7" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">2,33</text><rect x="477.4" y="83.2" width="31.4" height="58.8" rx="3" fill="#1E4812"/><text x="493.1" y="77.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+3,0</text><text x="493.1" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2024</text><text x="493.1" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">2,48</text><rect x="529.7" y="142.0" width="31.4" height="109.0" rx="3" fill="#A17149"/><text x="545.5" y="266.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">−5,5</text><text x="545.5" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2025</text><text x="545.5" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#A17149" font-family="Sora, Arial, sans-serif">2,24</text><rect x="582.1" y="79.1" width="31.4" height="62.9" rx="3" fill="#1E4812"/><text x="597.8" y="73.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E4812" font-family="Sora, Arial, sans-serif">+3,2</text><text x="597.8" y="284" text-anchor="middle" font-size="10.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2026</text><text x="597.8" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">2,40</text><text x="42" y="302" text-anchor="end" font-size="9.5" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">fev.</text></svg>
+<div class="abp-chart-caption">Fonte: USDA PSD (área colhida), CME Group (CBOT) · Elaboração: AgroBasis</div>
+</div>
+
+  <p class="abp-p">A correlação entre as duas séries é de 0,59: positiva e relevante, mas longe de perfeita. As exceções explicam o porquê:</p>
+  <ul class="abp-list">
+    <li><b>2018:</b> relação de 2,57 em fevereiro, mas as tarifas chinesas sobre a soja americana, anunciadas em abril, frearam a expansão.</li>
+    <li><b>2019:</b> as enchentes impediram o plantio em milhões de acres, independentemente da relação.</li>
+    <li><b>2026:</b> relação de apenas 2,40 em fevereiro e, mesmo assim, a área plantada de soja subiu 5,65 milhões de acres, para 86,9 milhões, e a de milho caiu 1,94 milhão, para 96,8 milhões (USDA NASS). Pesaram a rotação depois da safra recorde de milho de 2025 e o custo de fertilizantes, que pune mais o milho.</li>
+  </ul>
+
+  <h3 class="abp-h3">O que o mercado sinaliza para 2027</h3>
+  <p class="abp-p">A relação de safra nova está em 2,56, acima de 8 dos 11 anos anteriores na mesma data (só 2017, 2018 e 2021 estavam mais altos em meados de dezembro). E não é só o preço: o custo ainda favorece a soja.</p>
+  <ul class="abp-list">
+    <li><b>Universidade de Illinois (farmdoc, 8/12/2026):</b> os orçamentos para 2027 projetam retorno negativo para o milho em todas as regiões do estado e vantagem da soja de US$ 114 a 140 por acre, maior que a de agosto (US$ 40 a 79).</li>
+    <li><b>CoBank (3/12/2026):</b> espera até 1 milhão de acres a mais de soja em 2027, com espaço para a soja safrinha depois do trigo de inverno.</li>
+    <li><b>Curva da CBOT:</b> a relação cai de 2,88 nos contratos de março/2027 para 2,56 na safra nova e 2,47 a 2,51 nos contratos de 2028.</li>
+  </ul>
+
+  <div class="abp-chart-card">
+<div class="abp-chart-title">Relação soja/milho por vencimento</div>
+<div class="abp-chart-sub">Fechamento de 18/12/2026; mesmo mês de entrega (X/Z = soja novembro ÷ milho dezembro); linha tracejada em 2,5</div>
+<div class="abp-legend"><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#1E4812;"></span> Safra nova 2027</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#7FA968;"></span> Demais contratos de 2027</span><span class="abp-legend-item"><span class="abp-legend-dot" style="background:#C9D9BE;"></span> Contratos de 2028</span></div><svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="Relação soja/milho por vencimento na CBOT"><line x1="48" x2="624" y1="280.0" y2="280.0" stroke="#EEF1ED"/><text x="42" y="284.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,0</text><line x1="48" x2="624" y1="227.6" y2="227.6" stroke="#EEF1ED"/><text x="42" y="231.6" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,2</text><line x1="48" x2="624" y1="175.2" y2="175.2" stroke="#EEF1ED"/><text x="42" y="179.2" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,4</text><line x1="48" x2="624" y1="122.8" y2="122.8" stroke="#EEF1ED"/><text x="42" y="126.8" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,6</text><line x1="48" x2="624" y1="70.4" y2="70.4" stroke="#EEF1ED"/><text x="42" y="74.4" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">2,8</text><line x1="48" x2="624" y1="18.0" y2="18.0" stroke="#EEF1ED"/><text x="42" y="22.0" text-anchor="end" font-size="11" fill="#8a8a8a" font-family="Sora, Arial, sans-serif">3,0</text><line x1="48" x2="624" y1="149.0" y2="149.0" stroke="#A17149" stroke-dasharray="6 5" stroke-width="1.5"/><rect x="57.9" y="49.2" width="32.5" height="230.8" rx="3" fill="#7FA968"/><text x="74.2" y="44.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,88</text><text x="74.2" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">F/H 27</text><rect x="110.3" y="50.5" width="32.5" height="229.5" rx="3" fill="#7FA968"/><text x="126.5" y="45.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,88</text><text x="126.5" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">H/H 27</text><rect x="162.7" y="64.1" width="32.5" height="215.9" rx="3" fill="#7FA968"/><text x="178.9" y="59.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,82</text><text x="178.9" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">K/K 27</text><rect x="215.0" y="75.4" width="32.5" height="204.6" rx="3" fill="#7FA968"/><text x="231.3" y="70.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,78</text><text x="231.3" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">N/N 27</text><rect x="267.4" y="110.2" width="32.5" height="169.8" rx="3" fill="#7FA968"/><text x="283.6" y="105.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,65</text><text x="283.6" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">U/U 27</text><rect x="319.8" y="133.3" width="32.5" height="146.7" rx="3" fill="#1E4812"/><text x="336.0" y="128.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,56</text><text x="336.0" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">X/Z 27</text><rect x="372.1" y="145.9" width="32.5" height="134.1" rx="3" fill="#C9D9BE"/><text x="388.4" y="140.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,51</text><text x="388.4" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">F/H 28</text><rect x="424.5" y="145.9" width="32.5" height="134.1" rx="3" fill="#C9D9BE"/><text x="440.7" y="140.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,51</text><text x="440.7" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">H/H 28</text><rect x="476.9" y="154.2" width="32.5" height="125.8" rx="3" fill="#C9D9BE"/><text x="493.1" y="149.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,48</text><text x="493.1" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">K/K 28</text><rect x="529.2" y="156.6" width="32.5" height="123.4" rx="3" fill="#C9D9BE"/><text x="545.5" y="151.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,47</text><text x="545.5" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">N/N 28</text><rect x="581.6" y="150.0" width="32.5" height="130.0" rx="3" fill="#C9D9BE"/><text x="597.8" y="145.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Sora, Arial, sans-serif">2,50</text><text x="597.8" y="296" text-anchor="middle" font-size="9.5" fill="#5b5b5b" font-family="Sora, Arial, sans-serif">U/U 28</text></svg>
+<div class="abp-chart-caption">Fonte: CME Group (CBOT), fechamentos diários via TradingView · Elaboração: AgroBasis</div>
+</div>
+
+  <p class="abp-p">A curva descendente é a informação mais importante do estudo: o mercado já embute que a relação de hoje não se sustenta. Quem negocia safra nova não está pagando 2,88; está pagando 2,56, e 2,47 para 2028.</p>
+
+  <h2 class="abp-h2" id="brasil">E no Brasil? A relação nas praças e na safra 2026/27</h2>
+  <p class="abp-p">No físico brasileiro, a relação tem nível próprio em cada praça, porque o milho tem frete e mercado interno diferentes da soja. Em Mato Grosso, longe dos consumidores de milho, a relação normal é mais alta; no Sul, mais baixa. Por isso a comparação certa é de cada praça com o seu próprio histórico.</p>
+
+  <table class="abp-table">
+    <thead><tr><th>Praça</th><th>Soja (R$/sc)</th><th>Milho (R$/sc)</th><th>Relação</th><th>Mediana 2020-26</th><th>Percentil</th></tr></thead>
+    <tbody>
+      <tr><td>Sorriso (MT)</td><td>138,00</td><td>43,00</td><td>3,21</td><td>2,53</td><td>88</td></tr>
+      <tr><td>Rondonópolis (MT)</td><td>145,00</td><td>47,50</td><td>3,05</td><td>2,36</td><td>94</td></tr>
+      <tr><td>Maringá (PR)</td><td>161,00</td><td>60,00</td><td>2,68</td><td>2,13</td><td>96</td></tr>
+      <tr><td>Passo Fundo (RS)</td><td>163,00</td><td>67,00</td><td>2,43</td><td>2,00</td><td>98</td></tr>
+    </tbody>
+  </table>
+  <p class="abp-p" style="font-size:13px;color:#7a7a7a;">Preços físicos de 10/12/2026. Percentil: parcela dos dias desde janeiro de 2020 com relação abaixo da atual. Fonte: planilha de preços físicos AgroBasis.</p>
+
+  <p class="abp-p">O sinal é o mesmo de Chicago: em todas as praças, a soja está entre as leituras mais altas da série frente ao milho. Três implicações práticas:</p>
+  <ul class="abp-list">
+    <li><b>Milho de verão:</b> a Conab projeta a área de milho primeira safra em 4,50 milhões de hectares em 2026/27, alta de 9,7%, contra 1,4% da soja (49,3 milhões de hectares). No Rio Grande do Sul, o milho de verão cresceu 11,8%. Essa área foi decidida no meio de 2026, quando a relação em Passo Fundo estava perto da mediana (2,14 entre junho e setembro). Se a relação atual se mantiver até a próxima decisão, o sinal para 2027/28 vira a favor da soja.</li>
+    <li><b>Milho safrinha:</b> não disputa área com a soja, porque vem depois dela. A relação pesa no pacote tecnológico e na disposição de investir, não na área. A Conab projeta 18,5 milhões de hectares (+3,7%).</li>
+    <li><b>Quem compra milho:</b> para suinocultura, avicultura e etanol de milho, relação alta significa milho barato frente à soja e ao farelo. É o momento em que o custo da ração fica mais favorável em relação à proteína.</li>
+  </ul>
+
+  <h2 class="abp-h2" id="tese">A tese e os cenários para 2027</h2>
+  <p class="abp-p">Juntando as peças: a relação soja/milho em 2,88 está sustentada por fluxo (compras chinesas antecipadas nos EUA e posição dos fundos), enquanto os estoques apontam para algo entre 2,34 e 2,52. O próprio mercado futuro precifica a volta (2,56 na safra nova, 2,47 em 2028), e o mecanismo de correção, a troca de área nos EUA, já está em andamento nos orçamentos para 2027. Historicamente, o ajuste acima de 2,8 veio mais pela soja do que pelo milho.</p>
+
+  <table class="abp-table">
+    <thead><tr><th>Cenário</th><th>O que precisa acontecer</th><th>Relação</th></tr></thead>
+    <tbody>
+      <tr><td><b>Base: correção gradual</b></td><td>Mais soja e menos milho no relatório de intenção de plantio do USDA (fim de março de 2027); safra sul-americana normal; China mantém o ritmo sem acelerar</td><td>2,45 a 2,65 até o plantio americano</td></tr>
+      <tr><td><b>Correção rápida pela soja</b></td><td>China desacelera compras (a importação chinesa de novembro, 6,1 milhões de toneladas, foi a menor para o mês desde 2018) e o Brasil colhe os 181,6 milhões de toneladas da Conab</td><td>Abaixo de 2,45</td></tr>
+      <tr><td><b>Relação segue alta</b></td><td>Quebra relevante de soja na América do Sul (Matopiba sob El Niño forte) ou demanda chinesa nos EUA além do acordo</td><td>Acima de 2,8 por mais tempo</td></tr>
+      <tr><td><b>Correção pelo milho</b></td><td>Área de milho nos EUA cai mais que o esperado, problema na safrinha brasileira ou fundos zeram a posição vendida</td><td>Queda da relação com alta do milho</td></tr>
+    </tbody>
+  </table>
+
+  <p class="abp-p">O que invalidaria a tese: estoque de soja americano caindo para perto de 2013/14 (menos de 4% do uso) ou uma quebra de oferta que torne a soja escassa de fato, e não só disputada. Hoje, nenhum dos dois aparece nos números.</p>
+
+  <div class="abp-note"><b>Como usar este estudo:</b> a relação não diz se a soja ou o milho vão subir ou cair em reais; isso depende também do dólar e do prêmio. Ela diz qual dos dois está relativamente caro. Com a relação no percentil 98, a pergunta útil para quem tem soja e milho para negociar é se as decisões de venda e de proteção estão considerando essa assimetria. Com essas premissas, faz sentido acompanhar de perto a relação de safra nova até o relatório de intenção de plantio do USDA, no fim de março de 2027.</div>
+
+  <div class="abp-cta-box">
+<h3>Relação entre culturas: soja, milho e trigo</h3>
+<p>O painel mostra a relação de hoje contra os últimos 15 anos, a safra nova contra a mesma data dos anos anteriores e a curva por vencimento.</p>
+<a href="/dashboards/relacao-entre-culturas/" class="abp-cta-btn">Acessar o painel <i data-lucide="arrow-right"></i></a>
+</div>
+
+  <h2 class="abp-h2" id="faq">Perguntas frequentes</h2>
+  <details class="abp-faq-item">
+    <summary>O que é a relação soja/milho? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">É o preço da soja dividido pelo preço do milho, com os dois na mesma unidade (centavos de dólar por bushel em Chicago, ou reais por saca no físico). Ela mede quantas vezes a soja vale mais que o milho e serve como indicador da rentabilidade relativa das duas culturas. Para a decisão de plantio nos EUA, usa-se a safra nova: soja novembro dividida por milho dezembro do mesmo ano.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Qual é a relação soja/milho hoje? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">No fechamento de 18/12/2026, a relação no primeiro vencimento da CBOT (março/2027) estava em 2,88, percentil 98 dos últimos 10 anos e a maior desde novembro de 2023. Na safra nova americana (soja novembro/2027 dividida por milho dezembro/2027), estava em 2,56, contra média de 2,41 na mesma data dos 11 anos anteriores.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Relação acima de 2,5 significa que a soja vai cair? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Não necessariamente. Desde 2011, quando a relação esteve acima de 2,8, ela estava menor seis meses depois em 87% dos dias, e o ajuste veio mais pela queda da soja (−5,3% em média) do que pela alta do milho (+2,1%). Mas houve exceções, como 2013/14, quando o estoque de soja dos EUA era o mais apertado em décadas e a relação seguiu alta por mais de um ano. É uma estatística histórica, não uma previsão.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Como a relação soja/milho afeta a área plantada nos EUA em 2027? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Relações de safra nova acima de 2,45 em fevereiro costumam vir com aumento da área de soja em relação à de milho. Em dezembro de 2026, a relação de safra nova está em 2,56, os orçamentos da Universidade de Illinois mostram vantagem de US$ 114 a 140 por acre para a soja e a CoBank fala em até 1 milhão de acres a mais de soja. A confirmação vem com o Prospective Plantings do USDA, no fim de março de 2027.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>A relação de Chicago vale para o Brasil? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">Vale como direção, não como número. No físico brasileiro, o milho tem frete e mercado próprios, então cada praça tem seu nível normal: perto de 2,0 em Passo Fundo e 2,5 em Sorriso. Em 10/12/2026, a relação estava no percentil 88 a 98 das praças acompanhadas pelo AgroBasis desde 2020, o mesmo sinal de Chicago.</p>
+  </details>
+  <details class="abp-faq-item">
+    <summary>Onde acompanhar a relação soja/milho todos os dias? <i data-lucide="chevron-down"></i></summary>
+    <p class="abp-faq-a">No painel Relação entre culturas do AgroBasis, atualizado a cada pregão após o fechamento de Chicago. Ele traz a relação no primeiro vencimento e na safra nova, o histórico desde 2011, a comparação com a mesma data dos anos anteriores e a relação por vencimento.</p>
+  </details>
+
+  <p class="abp-p" style="margin-top:26px;">Leia também: <a href="/analises/termometro-de-venda-soja-milho/" style="color:#1E4812;font-weight:600;">o Termômetro de Venda da soja e do milho</a>, e acompanhe a <a href="/dashboards/posicao-fundos-cftc/" style="color:#1E4812;font-weight:600;">posição dos fundos em Chicago</a> e os balanços do <a href="/dashboards/usda-milho/" style="color:#1E4812;font-weight:600;">USDA para o milho</a> e para a <a href="/dashboards/usda-complexo-soja/" style="color:#1E4812;font-weight:600;">soja</a>.</p>
+
+  <div class="abp-sources">
+    <b>Fontes consultadas para este artigo:</b> CME Group (CBOT), fechamentos diários de soja e milho de jan/2011 a 18/12/2026 via TradingView; USDA WASDE e PSD Online (dezembro/2026); USDA NASS, Crop Production (10/11/2026); USDA FAS, Export Sales; CFTC, Commitments of Traders (16/12/2026); Conab, 3º levantamento da safra 2026/27 (dezembro/2026); Administração Geral de Alfândegas da China; farmdoc daily, Universidade de Illinois, "Update on Relative Corn and Soybean Returns for 2027" (8/12/2026); CoBank via Brownfield Ag News (3/12/2026); Universidade Purdue via Farm Progress; planilha de preços físicos AgroBasis.
+  </div>
+
+  <div class="abp-author-box">
+    <div class="abp-author-icon"><i data-lucide="pen-line"></i></div>
+    <div class="abp-author-text"><b>Lucas Jesse</b> · CNPI-P | CFP | Ancord Agro 100<br>AgroBasis: inteligência de mercado para o agronegócio, com dashboards, análises e conteúdo educacional baseados em dados oficiais.</div>
+  </div>
+
+  <div class="abp-disclaimer">
+    Fonte dos dados: CME Group, USDA, Conab, CFTC e AgroBasis. Estatísticas históricas não garantem resultados futuros. Conteúdo referencial para acompanhamento de mercado, elaborado pela equipe AgroBasis. Não constitui recomendação de investimento, compra ou venda.
+  </div>
+
+</div>
+</div>
+
+<script>
+  if (window.lucide) { lucide.createIcons(); } else { window.addEventListener('load', () => lucide.createIcons()); }
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Relação soja/milho em 2,88: o que 15 anos de dados dizem sobre a safra 2027",
+  "description": "A relação soja/milho em Chicago chegou a 2,88, percentil 98 em 10 anos. Estudo com 15 anos de dados, estoques, área de 2027 nos EUA e o reflexo no Brasil.",
+  "author": {
+    "@type": "Person",
+    "name": "Lucas Jesse"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AgroBasis"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "mainEntityOfPage": "https://agrobasis.com.br/analises/relacao-soja-milho-estudo-safra-2027/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://agrobasis.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Análises",
+      "item": "https://agrobasis.com.br/analises/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Relação soja/milho",
+      "item": "https://agrobasis.com.br/analises/relacao-soja-milho-estudo-safra-2027/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é a relação soja/milho?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É o preço da soja dividido pelo preço do milho, com os dois na mesma unidade (centavos de dólar por bushel em Chicago, ou reais por saca no físico). Ela mede quantas vezes a soja vale mais que o milho e serve como indicador da rentabilidade relativa das duas culturas. Para a decisão de plantio nos EUA, usa-se a safra nova: soja novembro dividida por milho dezembro do mesmo ano."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é a relação soja/milho hoje?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No fechamento de 18/12/2026, a relação no primeiro vencimento da CBOT (março/2027) estava em 2,88, percentil 98 dos últimos 10 anos e a maior desde novembro de 2023. Na safra nova americana (soja novembro/2027 dividida por milho dezembro/2027), estava em 2,56, contra média de 2,41 na mesma data dos 11 anos anteriores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Relação acima de 2,5 significa que a soja vai cair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não necessariamente. Desde 2011, quando a relação esteve acima de 2,8, ela estava menor seis meses depois em 87% dos dias, e o ajuste veio mais pela queda da soja (−5,3% em média) do que pela alta do milho (+2,1%). Mas houve exceções, como 2013/14, quando o estoque de soja dos EUA era o mais apertado em décadas e a relação seguiu alta por mais de um ano. É uma estatística histórica, não uma previsão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a relação soja/milho afeta a área plantada nos EUA em 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Relações de safra nova acima de 2,45 em fevereiro costumam vir com aumento da área de soja em relação à de milho. Em dezembro de 2026, a relação de safra nova está em 2,56, os orçamentos da Universidade de Illinois mostram vantagem de US$ 114 a 140 por acre para a soja e a CoBank fala em até 1 milhão de acres a mais de soja. A confirmação vem com o Prospective Plantings do USDA, no fim de março de 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A relação de Chicago vale para o Brasil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vale como direção, não como número. No físico brasileiro, o milho tem frete e mercado próprios, então cada praça tem seu nível normal: perto de 2,0 em Passo Fundo e 2,5 em Sorriso. Em 10/12/2026, a relação estava no percentil 88 a 98 das praças acompanhadas pelo AgroBasis desde 2020, o mesmo sinal de Chicago."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Onde acompanhar a relação soja/milho todos os dias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No painel Relação entre culturas do AgroBasis, atualizado a cada pregão após o fechamento de Chicago. Ele traz a relação no primeiro vencimento e na safra nova, o histórico desde 2011, a comparação com a mesma data dos anos anteriores e a relação por vencimento."
+      }
+    }
+  ]
+}
+</script>
