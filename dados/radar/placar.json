@@ -1,12 +1,12 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-22",
  "inicio": "2026-11-19",
  "total": 19,
  "resumo": {
   "4s": {
-   "avaliados": 3,
-   "acertos": 2,
-   "taxa": 67
+   "avaliados": 7,
+   "acertos": 6,
+   "taxa": 86
   },
   "13s": {
    "avaliados": 0,
@@ -69,7 +69,14 @@
    "percentil": 2.2,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-18",
+     "valor": -5.36,
+     "acertou": true,
+     "fechou_pct": 91.0
+    }
+   }
   },
   {
    "id": "basis_milho_rio_verde_go",
@@ -83,7 +90,14 @@
    "percentil": 9.5,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-18",
+     "valor": -10.76,
+     "acertou": true,
+     "fechou_pct": 172.0
+    }
+   }
   },
   {
    "id": "basis_milho_santa_rosa_rs",
@@ -97,7 +111,14 @@
    "percentil": 3.6,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-19",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-18",
+     "valor": 0.64,
+     "acertou": true,
+     "fechou_pct": 131.0
+    }
+   }
   },
   {
    "id": "basis_balcao_soja_não-me-toque_rs",
@@ -160,7 +181,14 @@
    "percentil": 8.0,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-24",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-18",
+     "valor": -2.96,
+     "acertou": true,
+     "fechou_pct": 130.0
+    }
+   }
   },
   {
    "id": "basis_milho_vilhena_ro",
