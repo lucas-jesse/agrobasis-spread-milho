@@ -66,9 +66,37 @@ planilha = client.open(NOME_PLANILHA)
 aba = planilha.sheet1
 
 cabecalho = aba.row_values(1)
-nova_linha = [linha.get(coluna, "") for coluna in cabecalho]
-
 datas_existentes = aba.col_values(1)
+
+# Vencimentos novos (que entraram em negociação depois que a planilha foi criada)
+# ganham coluna própria no fim do cabeçalho e o histórico diário preenchido
+# a partir do TradingView. Sem isso, a curva ficava presa nos contratos antigos.
+novas = [c for c in linha if c != "Data" and c not in cabecalho]
+if novas:
+    from gspread.utils import rowcol_to_a1
+    if aba.col_count < len(cabecalho) + len(novas):
+        aba.add_cols(len(cabecalho) + len(novas) - aba.col_count)
+    for c in novas:
+        cabecalho.append(c)
+        col = len(cabecalho)
+        valores = [c] + [""] * (len(datas_existentes) - 1)
+        try:
+            from tv_historico import historico
+            sim = [s for s in df["Símbolo"].astype(str) if f"{s[:4]}{s[6:8]}" == c][0]
+            serie = historico(f"BMFBOVESPA:{sim[:8]}", "D", 1500)
+            serie.index = pd.to_datetime(serie.index).normalize()
+            if serie.median() > 300:  # cotação em centavos
+                serie = serie / 100
+            por_data = {d.strftime("%d/%m/%y"): round(float(v), 2) for d, v in serie.items()}
+            valores = [c] + [por_data.get(str(d).strip(), "") for d in datas_existentes[1:]]
+            print(f"{c}: histórico do TradingView com {sum(v != '' for v in valores[1:])} pregões")
+        except Exception as e:
+            print(f"Aviso: sem histórico para {c} ({e}); a coluna começa vazia.")
+        fim = rowcol_to_a1(len(valores), col)
+        aba.update(range_name=f"{rowcol_to_a1(1, col)}:{fim}", values=[[v] for v in valores])
+        print(f"Coluna {c} criada na planilha.")
+
+nova_linha = [linha.get(coluna, "") for coluna in cabecalho]
 
 # Procura a data do pregão na coluna A
 numero_linha = None
