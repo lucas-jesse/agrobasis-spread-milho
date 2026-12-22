@@ -1,12 +1,12 @@
 {
  "atualizado_em": "2026-12-22",
  "inicio": "2026-11-19",
- "total": 19,
+ "total": 20,
  "resumo": {
   "4s": {
-   "avaliados": 7,
-   "acertos": 6,
-   "taxa": 86
+   "avaliados": 8,
+   "acertos": 7,
+   "taxa": 88
   },
   "13s": {
    "avaliados": 0,
@@ -202,7 +202,14 @@
    "percentil": 91.2,
    "regra": "extremo para a época",
    "registrado_em": "2026-11-26",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2026-12-18",
+     "valor": -17.13,
+     "acertou": true,
+     "fechou_pct": 69.0
+    }
+   }
   },
   {
    "id": "basis_soja_paranaguá",
@@ -328,6 +335,20 @@
    "percentil": 93.3,
    "regra": "extremo para a época",
    "registrado_em": "2026-12-18",
+   "resultado": {}
+  },
+  {
+   "id": "basis_soja_sorriso",
+   "nome": "Basis da soja em Sorriso",
+   "unidade": "c/bu",
+   "casas": 1,
+   "data": "2026-12-18",
+   "valor": -177.3,
+   "alvo": -90.7833,
+   "lado": "baixo",
+   "percentil": 10.0,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-22",
    "resultado": {}
   }
  ]
