@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-22 14:59",
+ "gerado_em": "2026-12-22 23:54",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -16,7 +16,7 @@
   "paragrafos": [
    {
     "tema": "Câmbio",
-    "texto": "O dólar está em R$ 5,6759, percentil 88 dos últimos 5 anos, com alta de R$ 0,13 em 4 semanas."
+    "texto": "O dólar está em R$ 5,6635, percentil 86 dos últimos 5 anos, com alta de R$ 0,12 em 4 semanas."
    },
    {
     "tema": "Relação entre preços",
@@ -40,13 +40,12 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,41/sc a mais que o primeiro, contra R$ 2,82 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 4,84/sc a mais que o primeiro, contra R$ 2,82 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
   "sairam": [
-   "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5).",
-   "Carrego do milho B3 (2º menos 1º vencimento): 4,53 R$/sc, percentil 93 para esta época do ano nos últimos 5 anos (média da época 2,73); percentil 91 em 5 anos."
+   "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
   ]
  },
  "anterior_do_dia": {
@@ -158,6 +157,14 @@
    "data": "2026-12-18",
    "intensidade": 46.9,
    "texto": "Relação soja/milho em Chicago em 2,84, percentil 97 em 5 anos (média 2,46), esticada para alta."
+  },
+  {
+   "tipo": "serie",
+   "id": "carrego_ccm",
+   "painel": "/dashboards/spread-milho-b3/",
+   "data": "2026-12-22",
+   "intensidade": 46.6,
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,84 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,82); percentil 93 em 5 anos."
   },
   {
    "tipo": "razao",
@@ -378,12 +385,12 @@
    "painel": "/dashboards/curva-do-dolar/",
    "tipo": "preco",
    "casas": 4,
-   "data": "2026-12-21",
-   "valor": 5.6759,
-   "pct_5a": 87.6,
-   "var_1s": -0.0048,
-   "var_4s": 0.1329,
-   "pct_var_4s": 80.3,
+   "data": "2026-12-22",
+   "valor": 5.6635,
+   "pct_5a": 86.5,
+   "var_1s": -0.0172,
+   "var_4s": 0.1205,
+   "pct_var_4s": 76.7,
    "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false
@@ -395,12 +402,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-21",
-   "valor": 67.55,
-   "pct_5a": 39.1,
-   "var_1s": 0.42,
-   "var_4s": -2.5,
-   "pct_var_4s": 28.2,
+   "data": "2026-12-22",
+   "valor": 67.7,
+   "pct_5a": 39.5,
+   "var_1s": 0.57,
+   "var_4s": -2.35,
+   "pct_var_4s": 29.8,
    "var_4s_recorde_desde": "10/2026",
    "max_52s": false,
    "min_52s": false
@@ -412,12 +419,12 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "preco",
    "casas": 2,
-   "data": "2026-12-21",
-   "valor": 11.9,
-   "pct_5a": 23.3,
-   "var_1s": 0.08,
-   "var_4s": -0.74,
-   "pct_var_4s": 24.9,
+   "data": "2026-12-22",
+   "valor": 11.95,
+   "pct_5a": 24.5,
+   "var_1s": 0.13,
+   "var_4s": -0.69,
+   "pct_var_4s": 26.2,
    "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false
@@ -429,13 +436,13 @@
    "painel": "/dashboards/milho-b3-x-dolar/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-21",
-   "valor": 1.3,
-   "pct_5a": 34.3,
-   "var_1s": -0.09,
-   "var_4s": -0.78,
-   "pct_var_4s": 23.3,
-   "var_4s_recorde_desde": "08/2026",
+   "data": "2026-12-22",
+   "valor": 1.5,
+   "pct_5a": 39.1,
+   "var_1s": 0.11,
+   "var_4s": -0.58,
+   "pct_var_4s": 29.4,
+   "var_4s_recorde_desde": "09/2026",
    "max_52s": false,
    "min_52s": false
   },
@@ -447,15 +454,15 @@
    "tipo": "spread",
    "casas": 2,
    "data": "2026-12-22",
-   "valor": 4.41,
-   "pct_5a": 89.5,
-   "var_1s": -0.12,
-   "var_4s": -0.61,
-   "pct_var_4s": 33.1,
+   "valor": 4.84,
+   "pct_5a": 93.0,
+   "var_1s": 0.31,
+   "var_4s": -0.18,
+   "pct_var_4s": 43.6,
    "var_4s_recorde_desde": "11/2026",
    "max_52s": false,
    "min_52s": false,
-   "pct_epoca": 86.3,
+   "pct_epoca": 96.6,
    "media_epoca": 2.8153
   },
   {
