@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-22 23:54",
+ "gerado_em": "2026-12-23 14:55",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -44,12 +44,10 @@
    }
   ],
   "novidades": [],
-  "sairam": [
-   "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
-  ]
+  "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-21 17:17",
+  "gerado_em": "2026-12-22 23:54",
   "destaques": [
    {
     "tipo": "basis",
@@ -63,9 +61,9 @@
     "tipo": "basis",
     "id": "/dashboards/basis-soja-brasil/",
     "painel": "/dashboards/basis-soja-brasil/",
-    "data": "2026-12-10",
-    "intensidade": 49.0,
-    "texto": "Basis da soja fraco para a época em 3 praças, em c/bu: Rondonópolis -125,0 (média da época -36,9); Passo Fundo 17,4 (média da época 62,2); Santa Rosa 1,6 (média da época 44,0)."
+    "data": "2026-12-18",
+    "intensidade": 50.5,
+    "texto": "Basis da soja fraco para a época em 3 praças, em c/bu: Rondonópolis -125,4 (média da época -47,0); Passo Fundo -9,6 (média da época 55,6); Sorriso -177,3 (média da época -90,8)."
    },
    {
     "tipo": "razao",
@@ -74,6 +72,14 @@
     "data": "2026-12-18",
     "intensidade": 46.9,
     "texto": "Relação soja/milho em Chicago em 2,84, percentil 97 em 5 anos (média 2,46), esticada para alta."
+   },
+   {
+    "tipo": "serie",
+    "id": "carrego_ccm",
+    "painel": "/dashboards/spread-milho-b3/",
+    "data": "2026-12-22",
+    "intensidade": 46.6,
+    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,84 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,82); percentil 93 em 5 anos."
    },
    {
     "tipo": "razao",
@@ -90,22 +96,6 @@
     "data": "2026-12-16",
     "intensidade": 45,
     "texto": "Margem de esmagamento em Chicago: 1,07 US$/bu, variação de -0,83 em 4 semanas, movimento tão forte não acontecia desde 07/2026; mínima de 52 semanas."
-   },
-   {
-    "tipo": "basis",
-    "id": "/dashboards/basis-milho-brasil/",
-    "painel": "/dashboards/basis-milho-brasil/",
-    "data": "2026-12-10",
-    "intensidade": 44.2,
-    "texto": "Basis do milho fraco para a época em 1 praça, em R$/sc: Rio Verde GO -17,4 (média da época -12,5)."
-   },
-   {
-    "tipo": "serie",
-    "id": "carrego_ccm",
-    "painel": "/dashboards/spread-milho-b3/",
-    "data": "2026-12-18",
-    "intensidade": 43.3,
-    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 4,53 R$/sc, percentil 93 para esta época do ano nos últimos 5 anos (média da época 2,73); percentil 91 em 5 anos."
    },
    {
     "tipo": "basis",
