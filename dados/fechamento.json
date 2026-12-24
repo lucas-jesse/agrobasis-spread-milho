@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "gerado_em_brt": "2026-12-23 21:55",
+ "gerado_em_brt": "2026-12-23 21:59",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
@@ -82,10 +82,10 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 106.335,
+   "preco": 106.329,
    "anterior": 106.352,
    "formato": "pts2",
-   "var_pct": -0.016,
+   "var_pct": -0.0216,
    "chave": "dxy"
   },
   {
