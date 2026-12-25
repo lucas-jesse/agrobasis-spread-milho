@@ -1,6 +1,6 @@
 {
- "data": "2026-12-24",
- "gerado_em_brt": "2026-12-24 20:12",
+ "data": "2026-12-25",
+ "gerado_em_brt": "2026-12-25 15:35",
  "fonte": "TradingView (CBOT, B3, câmbio e índices), com 10 a 15 minutos de atraso",
  "cbot": [
   {
@@ -63,9 +63,9 @@
    "nome": "Dólar comercial",
    "compl": "venda",
    "preco": 5.6487,
-   "anterior": 5.6453,
+   "anterior": 5.6487,
    "formato": "rs4",
-   "var_pct": 0.0602,
+   "var_pct": 0.0,
    "chave": "usdbrl"
   },
   {
