@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "23/12/2026 22:59",
+  "atualizado_em": "24/12/2026 22:56",
   "fonte": "TradingView (CBOT-ZS1! e BMFBOVESPA-DOL1!), preços de fechamento do dia",
   "unidades": {
     "cbot": "cents de US$ por bushel",
@@ -9,95 +9,95 @@
   "cbot": {
     "ZSF27": {
       "vencimento": "2027-01-14",
-      "cents_bu": 1285.75
+      "cents_bu": 1279.0
     },
     "ZSH27": {
       "vencimento": "2027-03-12",
-      "cents_bu": 1285.25
+      "cents_bu": 1276.5
     },
     "ZSK27": {
       "vencimento": "2027-05-14",
-      "cents_bu": 1290.75
+      "cents_bu": 1282.25
     },
     "ZSN27": {
       "vencimento": "2027-07-14",
-      "cents_bu": 1294.25
+      "cents_bu": 1287.25
     },
     "ZSQ27": {
       "vencimento": "2027-08-13",
-      "cents_bu": 1271.5
+      "cents_bu": 1265.25
     },
     "ZSU27": {
       "vencimento": "2027-09-14",
-      "cents_bu": 1233.25
+      "cents_bu": 1228.5
     },
     "ZSX27": {
       "vencimento": "2027-11-12",
-      "cents_bu": 1229.0
+      "cents_bu": 1224.0
     },
     "ZSF28": {
       "vencimento": "2028-01-14",
-      "cents_bu": 1239.5
+      "cents_bu": 1233.75
     },
     "ZSH28": {
       "vencimento": "2028-03-14",
-      "cents_bu": 1236.0
+      "cents_bu": 1232.5
     },
     "ZSK28": {
       "vencimento": "2028-05-12",
-      "cents_bu": 1243.0
+      "cents_bu": 1235.25
     },
     "ZSN28": {
       "vencimento": "2028-07-14",
-      "cents_bu": 1244.75
+      "cents_bu": 1239.75
     },
     "ZSQ28": {
       "vencimento": "2028-08-14",
-      "cents_bu": 1232.5
+      "cents_bu": 1226.75
     },
     "ZSU28": {
       "vencimento": "2028-09-14",
-      "cents_bu": 1203.25
+      "cents_bu": 1198.25
     },
     "ZSX28": {
       "vencimento": "2028-11-14",
-      "cents_bu": 1196.0
+      "cents_bu": 1191.75
     },
     "ZSF29": {
       "vencimento": "2029-01-12",
-      "cents_bu": 1205.75
+      "cents_bu": 1202.0
     },
     "ZSH29": {
       "vencimento": "2029-03-14",
-      "cents_bu": 1206.75
+      "cents_bu": 1203.0
     },
     "ZSK29": {
       "vencimento": "2029-05-14",
-      "cents_bu": 1212.25
+      "cents_bu": 1208.5
     },
     "ZSN29": {
       "vencimento": "2029-07-13",
-      "cents_bu": 1214.5
+      "cents_bu": 1210.5
     },
     "ZSQ29": {
       "vencimento": "2029-08-14",
-      "cents_bu": 1203.0
+      "cents_bu": 1199.0
     },
     "ZSU29": {
       "vencimento": "2029-09-14",
-      "cents_bu": 1179.5
+      "cents_bu": 1175.5
     },
     "ZSX29": {
       "vencimento": "2029-11-14",
-      "cents_bu": 1183.5
+      "cents_bu": 1179.5
     },
     "ZSN30": {
       "vencimento": "2030-07-12",
-      "cents_bu": 1205.5
+      "cents_bu": 1201.5
     },
     "ZSX30": {
       "vencimento": "2030-11-14",
-      "cents_bu": 1177.5
+      "cents_bu": 1173.5
     }
   },
   "dolar": {
