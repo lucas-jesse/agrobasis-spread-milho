@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-24 23:45",
+ "gerado_em": "2026-12-25 14:49",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -51,7 +51,7 @@
   "sairam": []
  },
  "anterior_do_dia": {
-  "gerado_em": "2026-12-23 23:55",
+  "gerado_em": "2026-12-24 23:45",
   "destaques": [
    {
     "tipo": "basis",
@@ -89,9 +89,9 @@
     "tipo": "serie",
     "id": "carrego_ccm",
     "painel": "/dashboards/spread-milho-b3/",
-    "data": "2026-12-23",
+    "data": "2026-12-24",
     "intensidade": 46.6,
-    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,01 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,83); percentil 95 em 5 anos."
+    "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,01 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,85); percentil 95 em 5 anos."
    },
    {
     "tipo": "basis",
