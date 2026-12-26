@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-25 14:49",
+ "gerado_em": "2026-12-25 23:38",
  "metodo": {
   "anos_ref": 5,
   "extremo": 10,
@@ -44,7 +44,7 @@
    },
    {
     "tema": "Curva do milho",
-    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,01/sc a mais que o primeiro, contra R$ 2,85 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
+    "texto": "Na B3, o segundo vencimento do milho paga R$ 5,01/sc a mais que o primeiro, contra R$ 2,87 em média para a época: o mercado remunera bem quem consegue guardar o milho e vender mais à frente."
    }
   ],
   "novidades": [],
@@ -164,9 +164,9 @@
    "tipo": "serie",
    "id": "carrego_ccm",
    "painel": "/dashboards/spread-milho-b3/",
-   "data": "2026-12-24",
+   "data": "2026-12-25",
    "intensidade": 46.6,
-   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,01 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,85); percentil 95 em 5 anos."
+   "texto": "Carrego do milho B3 (2º menos 1º vencimento): 5,01 R$/sc, percentil 97 para esta época do ano nos últimos 5 anos (média da época 2,87); percentil 95 em 5 anos."
   },
   {
    "tipo": "basis",
@@ -431,11 +431,11 @@
    "tipo": "spread",
    "casas": 2,
    "data": "2026-12-24",
-   "valor": 1.38,
-   "pct_5a": 35.9,
-   "var_1s": -0.01,
-   "var_4s": -0.7,
-   "pct_var_4s": 25.6,
+   "valor": 1.35,
+   "pct_5a": 35.1,
+   "var_1s": -0.04,
+   "var_4s": -0.73,
+   "pct_var_4s": 24.4,
    "var_4s_recorde_desde": "08/2026",
    "max_52s": false,
    "min_52s": false
@@ -447,9 +447,9 @@
    "painel": "/dashboards/spread-milho-b3/",
    "tipo": "spread",
    "casas": 2,
-   "data": "2026-12-24",
+   "data": "2026-12-25",
    "valor": 5.01,
-   "pct_5a": 94.7,
+   "pct_5a": 94.6,
    "var_1s": 0.48,
    "var_4s": -0.01,
    "pct_var_4s": 46.9,
@@ -457,7 +457,7 @@
    "max_52s": false,
    "min_52s": false,
    "pct_epoca": 96.6,
-   "media_epoca": 2.8546
+   "media_epoca": 2.8663
   },
   {
    "id": "basis_soja_santa_rosa",
