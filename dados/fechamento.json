@@ -1,6 +1,6 @@
 {
  "data": "2026-12-29",
- "gerado_em_brt": "2026-12-29 00:16",
+ "gerado_em_brt": "2026-12-29 00:18",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
@@ -82,19 +82,19 @@
   {
    "nome": "Índice dólar (DXY)",
    "compl": "",
-   "preco": 106.45,
+   "preco": 106.453,
    "anterior": 106.42,
    "formato": "pts2",
-   "var_pct": 0.0282,
+   "var_pct": 0.031,
    "chave": "dxy"
   },
   {
    "nome": "Petróleo Brent",
    "compl": "US$/barril",
-   "preco": 88.87,
+   "preco": 88.91,
    "anterior": 87.99,
    "formato": "usd",
-   "var_pct": 1.0001,
+   "var_pct": 1.0456,
    "chave": "brent"
   }
  ]
