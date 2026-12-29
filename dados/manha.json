@@ -1,5 +1,5 @@
 {
-  "gerado_em_brt": "2026-12-29 13:00",
+  "gerado_em_brt": "2026-12-29 13:32",
   "fonte_cotacoes": "TradingView (atraso de 10 a 15 min)",
   "cbot": {
     "soja": {
@@ -9,10 +9,10 @@
         {
           "ticker": "CBOT:ZSF2027",
           "descricao": "Soybean Futures (Jan 2027)",
-          "preco": 1266.5,
+          "preco": 1262.75,
           "ajuste_anterior": 1256.75,
-          "variacao": 9.75,
-          "variacao_pct": 0.78,
+          "variacao": 6,
+          "variacao_pct": 0.48,
           "maxima": 1273.75,
           "minima": 1257.5,
           "modo": "delayed_streaming_600",
@@ -22,10 +22,10 @@
         {
           "ticker": "CBOT:ZSH2027",
           "descricao": "Soybean Futures (Mar 2027)",
-          "preco": 1263,
+          "preco": 1260,
           "ajuste_anterior": 1253.75,
-          "variacao": 9.25,
-          "variacao_pct": 0.74,
+          "variacao": 6.25,
+          "variacao_pct": 0.5,
           "maxima": 1270,
           "minima": 1253.75,
           "modo": "delayed_streaming_600",
@@ -40,10 +40,10 @@
         {
           "ticker": "CBOT:ZCH2027",
           "descricao": "Corn Futures (Mar 2027)",
-          "preco": 446.5,
+          "preco": 446,
           "ajuste_anterior": 437.5,
-          "variacao": 9,
-          "variacao_pct": 2.06,
+          "variacao": 8.5,
+          "variacao_pct": 1.94,
           "maxima": 447,
           "minima": 437.25,
           "modo": "delayed_streaming_600",
@@ -53,10 +53,10 @@
         {
           "ticker": "CBOT:ZCK2027",
           "descricao": "Corn Futures (May 2027)",
-          "preco": 457.25,
+          "preco": 456.75,
           "ajuste_anterior": 448.0,
-          "variacao": 9.25,
-          "variacao_pct": 2.06,
+          "variacao": 8.75,
+          "variacao_pct": 1.95,
           "maxima": 457.75,
           "minima": 448,
           "modo": "delayed_streaming_600",
@@ -71,10 +71,10 @@
         {
           "ticker": "CBOT:ZWH2027",
           "descricao": "Chicago SRW Wheat Futures (Mar 2027)",
-          "preco": 552.75,
+          "preco": 548.5,
           "ajuste_anterior": 538.0,
-          "variacao": 14.75,
-          "variacao_pct": 2.74,
+          "variacao": 10.5,
+          "variacao_pct": 1.95,
           "maxima": 553,
           "minima": 537.5,
           "modo": "delayed_streaming_600",
@@ -84,10 +84,10 @@
         {
           "ticker": "CBOT:ZWK2027",
           "descricao": "Chicago SRW Wheat Futures (May 2027)",
-          "preco": 561.5,
+          "preco": 557.75,
           "ajuste_anterior": 547.0,
-          "variacao": 14.5,
-          "variacao_pct": 2.65,
+          "variacao": 10.75,
+          "variacao_pct": 1.97,
           "maxima": 561.75,
           "minima": 546.75,
           "modo": "delayed_streaming_600",
@@ -102,10 +102,10 @@
         {
           "ticker": "CBOT:ZMF2027",
           "descricao": "Soybean Meal Futures (Jan 2027)",
-          "preco": 338,
+          "preco": 337.5,
           "ajuste_anterior": 334.1,
-          "variacao": 3.9,
-          "variacao_pct": 1.17,
+          "variacao": 3.4,
+          "variacao_pct": 1.02,
           "maxima": 339.6,
           "minima": 333.1,
           "modo": "delayed_streaming_600",
@@ -115,10 +115,10 @@
         {
           "ticker": "CBOT:ZMH2027",
           "descricao": "Soybean Meal Futures (Mar 2027)",
-          "preco": 341.3,
+          "preco": 340.8,
           "ajuste_anterior": 337.5,
-          "variacao": 3.8,
-          "variacao_pct": 1.13,
+          "variacao": 3.3,
+          "variacao_pct": 0.98,
           "maxima": 342.7,
           "minima": 336.4,
           "modo": "delayed_streaming_600",
@@ -133,12 +133,12 @@
         {
           "ticker": "CBOT:ZLF2027",
           "descricao": "Soybean Oil Futures (Jan 2027)",
-          "preco": 58.26,
+          "preco": 57.97,
           "ajuste_anterior": 58.09,
-          "variacao": 0.17,
-          "variacao_pct": 0.29,
+          "variacao": -0.12,
+          "variacao_pct": -0.21,
           "maxima": 58.79,
-          "minima": 58.12,
+          "minima": 57.91,
           "modo": "delayed_streaming_600",
           "contrato": "ZLF27",
           "movimento_ontem": 0.1
@@ -146,12 +146,12 @@
         {
           "ticker": "CBOT:ZLH2027",
           "descricao": "Soybean Oil Futures (Mar 2027)",
-          "preco": 58.84,
+          "preco": 58.58,
           "ajuste_anterior": 58.68,
-          "variacao": 0.16,
-          "variacao_pct": 0.27,
+          "variacao": -0.1,
+          "variacao_pct": -0.17,
           "maxima": 59.37,
-          "minima": 58.7,
+          "minima": 58.5,
           "modo": "delayed_streaming_600",
           "contrato": "ZLH27"
         }
@@ -162,10 +162,10 @@
     "usdbrl": {
       "ticker": "FX_IDC:USDBRL",
       "descricao": "U.S. DOLLAR / BRAZILIAN REAL",
-      "preco": 5.6758,
+      "preco": 5.6795,
       "ajuste_anterior": 5.6805,
-      "variacao": -0.0047,
-      "variacao_pct": -0.08,
+      "variacao": -0.001,
+      "variacao_pct": -0.02,
       "maxima": 5.6926,
       "minima": 5.6671,
       "modo": "streaming",
@@ -174,11 +174,11 @@
     "dxy": {
       "ticker": "TVC:DXY",
       "descricao": "U.S. Dollar Currency Index",
-      "preco": 106.515,
+      "preco": 106.669,
       "ajuste_anterior": 106.42,
-      "variacao": 0.095,
-      "variacao_pct": 0.09,
-      "maxima": 106.515,
+      "variacao": 0.249,
+      "variacao_pct": 0.23,
+      "maxima": 106.69,
       "minima": 106.267,
       "modo": "streaming",
       "nome": "Índice dólar DXY"
@@ -186,10 +186,10 @@
     "brent": {
       "ticker": "ICEEUR:BRN1!",
       "descricao": "Brent Crude Futures",
-      "preco": 88.28,
+      "preco": 87.9,
       "ajuste_anterior": 87.99,
-      "variacao": 0.29,
-      "variacao_pct": 0.33,
+      "variacao": -0.09,
+      "variacao_pct": -0.1,
       "maxima": 89.15,
       "minima": 87.69,
       "modo": "delayed_streaming_600",
@@ -198,22 +198,22 @@
     "sp500_fut": {
       "ticker": "CME_MINI:ES1!",
       "descricao": "E-mini S&P 500 Futures",
-      "preco": 7462.75,
+      "preco": 7459.25,
       "ajuste_anterior": 7480.25,
-      "variacao": -17.5,
-      "variacao_pct": -0.23,
+      "variacao": -21,
+      "variacao_pct": -0.28,
       "maxima": 7488,
-      "minima": 7459,
+      "minima": 7455,
       "modo": "delayed_streaming_600",
       "nome": "S&P 500 futuro"
     },
     "ibov": {
       "ticker": "BMFBOVESPA:IBOV",
       "descricao": "Bovespa Index",
-      "preco": 167951.31,
+      "preco": 168177.27,
       "ajuste_anterior": 166996.88,
-      "variacao": 954.43,
-      "variacao_pct": 0.57,
+      "variacao": 1180.39,
+      "variacao_pct": 0.71,
       "maxima": 168513.65,
       "minima": 166998.56,
       "modo": "delayed_streaming_900",
@@ -223,16 +223,16 @@
   "bcb": {
     "ptax": [
       {
-        "data": "2026-12-23",
-        "venda": 5.6568
-      },
-      {
         "data": "2026-12-24",
         "venda": 5.6779
       },
       {
         "data": "2026-12-28",
         "venda": 5.6691
+      },
+      {
+        "data": "2026-12-29",
+        "venda": 5.6797
       }
     ],
     "selic": {
