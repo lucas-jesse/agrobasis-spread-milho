@@ -1,12 +1,12 @@
 {
- "atualizado_em": "2026-12-30",
+ "atualizado_em": "2026-12-31",
  "inicio": "2026-11-19",
- "total": 20,
+ "total": 22,
  "resumo": {
   "4s": {
-   "avaliados": 8,
+   "avaliados": 9,
    "acertos": 7,
-   "taxa": 88
+   "taxa": 78
   },
   "13s": {
    "avaliados": 0,
@@ -237,7 +237,14 @@
    "percentil": 89.3,
    "regra": "relação esticada em 5 anos",
    "registrado_em": "2026-12-05",
-   "resultado": {}
+   "resultado": {
+    "4s": {
+     "data": "2027-01-01",
+     "valor": 2.3304,
+     "acertou": false,
+     "fechou_pct": -79.0
+    }
+   }
   },
   {
    "id": "basis_soja_santa_rosa",
@@ -349,6 +356,34 @@
    "percentil": 10.0,
    "regra": "extremo para a época",
    "registrado_em": "2026-12-22",
+   "resultado": {}
+  },
+  {
+   "id": "basis_milho_vilhena_ro",
+   "nome": "Basis do milho em Vilhena RO",
+   "unidade": "R$/sc",
+   "casas": 1,
+   "data": "2026-12-25",
+   "valor": -6.42,
+   "alvo": -22.6802,
+   "lado": "alto",
+   "percentil": 100.0,
+   "regra": "extremo para a época",
+   "registrado_em": "2026-12-31",
+   "resultado": {}
+  },
+  {
+   "id": "cbot_soja/cbot_trigo",
+   "nome": "Relação soja/trigo em Chicago",
+   "unidade": "",
+   "casas": 2,
+   "data": "2027-01-01",
+   "valor": 2.3304,
+   "alvo": 1.9282,
+   "lado": "alto",
+   "percentil": 97.7,
+   "regra": "relação esticada em 5 anos",
+   "registrado_em": "2026-12-31",
    "resultado": {}
   }
  ]
