@@ -1,15 +1,15 @@
 {
- "data": "2026-12-31",
- "gerado_em_brt": "2026-12-31 22:44",
+ "data": "2027-01-01",
+ "gerado_em_brt": "2027-01-01 22:33",
  "fonte": "TradingView (CBOT, B3, câmbio e índices)",
  "cbot": [
   {
    "nome": "Soja",
-   "compl": "jan/27",
-   "preco": 1278.5,
-   "anterior": 1266.25,
+   "compl": "mar/27",
+   "preco": 1269.5,
+   "anterior": 1260.25,
    "formato": "usbu",
-   "var_pct": 0.9674,
+   "var_pct": 0.734,
    "chave": "soja"
   },
   {
@@ -32,31 +32,31 @@
   },
   {
    "nome": "Farelo de soja",
-   "compl": "jan/27",
-   "preco": 341.0,
-   "anterior": 341.7,
+   "compl": "mar/27",
+   "preco": 342.8,
+   "anterior": 342.7,
    "formato": "ust",
-   "var_pct": -0.2049,
+   "var_pct": 0.0292,
    "chave": "farelo"
   },
   {
    "nome": "Óleo de soja",
-   "compl": "jan/27",
-   "preco": 59.11,
-   "anterior": 57.58,
+   "compl": "mar/27",
+   "preco": 59.54,
+   "anterior": 58.08,
    "formato": "uslb",
-   "var_pct": 2.6572,
+   "var_pct": 2.5138,
    "chave": "oleo"
   }
  ],
  "brasil": [
   {
    "nome": "Milho B3",
-   "compl": "jan/27",
-   "preco": 67.81,
-   "anterior": 67.89,
+   "compl": "mar/27",
+   "preco": 73.75,
+   "anterior": 73.66,
    "formato": "rssc",
-   "var_pct": -0.1178,
+   "var_pct": 0.1222,
    "chave": "milho_b3"
   },
   {
